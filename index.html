@@ -1731,6 +1731,9 @@
     }
     .wf-param input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .wf-param.empty input { border-color: var(--amber); }
+    .wf-param select { font-family: var(--mono); font-size: .84rem; color: var(--navy); background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: .4rem .45rem; min-width: 0; width: 100%; }
+    .wf-param select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .wf-param-schema input:not([hidden]) { margin-top: .3rem; }
     .wf-param-res { font-family: var(--mono); font-size: .66rem; color: var(--accent); word-break: break-all; }
     .wf-body { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: .9rem; align-items: start; }
     @media (max-width: 900px) { .wf-body { grid-template-columns: minmax(0, 1fr); } }
@@ -4018,7 +4021,7 @@ if (dbExpandAllBtn) {
 var XL_COLS = {
   faq: { id: ["id", "no", "sno", "srno", "slno"], category: ["category", "categories", "group", "topic", "module"],
          question: ["question", "questions", "q", "issue", "title", "scenario"], answer: ["answer", "answers", "a", "reply", "response", "template", "replytemplate", "resolution"] },
-  wfmeta: { journey: ["journey", "journeyname", "product", "workflow"], idprefix: ["idprefix", "prefix", "applicationidprefix"], iddigits: ["iddigits", "digits", "idlength", "idwidth"], schema: ["schema", "defaultschema"] },
+  wfmeta: { journey: ["journey", "journeyname", "product", "workflow"], idprefix: ["idprefix", "prefix", "applicationidprefix"], iddigits: ["iddigits", "digits", "idlength", "idwidth"], schema: ["schema", "defaultschema"], schemas: ["otherschemas", "schemas", "moreschemas"] },
   wf:  { journey: ["journey", "journeyname", "product", "workflow", "process", "loantype"], stage: ["stage", "stagename", "queue", "activity", "step"], tab: ["tab", "tabname", "screen"],
          section: ["section", "sectionname"], subsection: ["subsection", "subsectionname", "subsec"], name: ["name", "queryname", "title"],
          sql: ["sql", "query", "sqlquery", "querytext", "statement"], notes: ["notes", "note", "description", "desc", "remarks"] },
@@ -4037,7 +4040,7 @@ function xlParseSheet(ws) {
   var F = pick(XL_COLS.faq), D = pick(XL_COLS.db), W = pick(XL_COLS.wf), WM = pick(XL_COLS.wfmeta);
   if (WM.journey && (WM.idprefix || WM.schema) && !W.sql) {
     var ms = [];
-    raw.forEach(function(r) { var j = val(r, WM.journey); if (j) ms.push({ journey: j, idPrefix: val(r, WM.idprefix), idWidth: Number(val(r, WM.iddigits)) || 0, schema: val(r, WM.schema) }); });
+    raw.forEach(function(r) { var j = val(r, WM.journey); if (j) ms.push({ journey: j, idPrefix: val(r, WM.idprefix), idWidth: Number(val(r, WM.iddigits)) || 0, schema: val(r, WM.schema), schemas: val(r, WM.schemas).split(/[,;\s]+/).filter(Boolean) }); });
     return ms.length ? { kind: "wfmeta", rows: ms } : null;
   }
   if (W.tab && W.sql && (W.section || W.journey)) {
@@ -4096,7 +4099,7 @@ mainExcelInput.addEventListener("change", function(e) {
         if (res.kind === "wfmeta") {
           res.rows.forEach(function(m) {
             var o = WF_META[m.journey] = WF_META[m.journey] || {};
-            if (m.idPrefix) o.idPrefix = m.idPrefix; if (m.idWidth) o.idWidth = m.idWidth; if (m.schema) o.schema = m.schema;
+            if (m.idPrefix) o.idPrefix = m.idPrefix; if (m.idWidth) o.idWidth = m.idWidth; if (m.schema) o.schema = m.schema; if (m.schemas.length) o.schemas = m.schemas;
           });
           wfSaveData(); if (wf.on) wfRender();
           loaded.push("workflow settings for " + res.rows.map(function(m) { return m.journey; }).join(", "));
@@ -7165,7 +7168,21 @@ function wfParams(rows) {
   rows.forEach(function(r) { var re = /\{([a-z_][\w]*)\}/gi, m; while ((m = re.exec(r.sql))) { var k = m[1].toLowerCase(); if (o.indexOf(k) < 0) o.push(k); } });
   return o.sort(function(a, b) { var A = { app_id: 0, schema: 9 }; return (A[a] === undefined ? 5 : A[a]) - (A[b] === undefined ? 5 : A[b]); });
 }
+/* Schema: the journey's default (candlp), another from the list, "__none__" for no prefix, or one typed in */
+function wfSchemaVal(j) {
+  var v = (wf.vals[j] || {}).schema, meta = WF_META[j] || {};
+  if (v === "__none__") return "";
+  v = v === undefined || v === null ? "" : String(v).trim();
+  return v || meta.schema || "";
+}
+function wfSchemaOpts(j) {
+  var meta = WF_META[j] || {}, o = [];
+  [meta.schema].concat(meta.schemas || []).forEach(function(x) { if (x && o.indexOf(x) < 0) o.push(x); });
+  return o;
+}
+function wfStageShown(j) { return wfUniq(wfRowsOf(j), "stage").filter(Boolean).length > 1; }
 function wfVal(j, k) {
+  if (k === "schema") return wfSchemaVal(j);
   var v = ((wf.vals[j] || {})[k]), meta = WF_META[j] || {};
   if (v === undefined || v === "") { if (k === "schema" && meta.schema) return meta.schema; return ""; }
   v = String(v).trim();
@@ -7179,9 +7196,10 @@ function wfVal(j, k) {
 }
 function wfResolve(r) {
   if (wf.edits[r.id] !== undefined) return wf.edits[r.id];
-  return r.sql.replace(/\{([a-z_][\w]*)\}/gi, function(m, k) { var v = wfVal(r.journey, k.toLowerCase()); return v === "" ? m : k.toLowerCase() === "schema" ? v : v.replace(/'/g, "''"); });
+  var sch = wfSchemaVal(r.journey);
+  return r.sql.replace(/\{schema\}\./gi, sch ? sch + "." : "").replace(/\{([a-z_][\w]*)\}/gi, function(m, k) { var v = wfVal(r.journey, k.toLowerCase()); return v === "" ? m : k.toLowerCase() === "schema" ? v : v.replace(/'/g, "''"); });
 }
-function wfMissing(r) { var o = []; var re = /\{([a-z_][\w]*)\}/gi, m; while ((m = re.exec(r.sql))) { var k = m[1].toLowerCase(); if (wfVal(r.journey, k) === "" && o.indexOf(k) < 0) o.push(k); } return o; }
+function wfMissing(r) { var o = []; var re = /\{([a-z_][\w]*)\}/gi, m; while ((m = re.exec(r.sql))) { var k = m[1].toLowerCase(); if (k !== "schema" && wfVal(r.journey, k) === "" && o.indexOf(k) < 0) o.push(k); } return o; }
 function wfTables(sql) { var o = [], re = /\b(?:from|join)\s+([A-Za-z_{][\w.{}$#]*)/gi, m; while ((m = re.exec(sql))) if (o.indexOf(m[1]) < 0) o.push(m[1]); return o; }
 function wfChecks(r) {
   var c = [], s = r.sql;
@@ -7195,7 +7213,9 @@ function wfLabel(k) { return WF_PARAM_LABEL[k] || k.replace(/_/g, " ").replace(/
 
 /* ── SQL with colours, and the filled-in values marked ── */
 function wfHlSql(r) {
-  var sql = wf.edits[r.id] !== undefined ? wf.edits[r.id] : r.sql, out = "", i = 0, n = sql.length;
+  var sql = wf.edits[r.id] !== undefined ? wf.edits[r.id] : r.sql, out = "", i = 0;
+  if (!wfSchemaVal(r.journey)) sql = sql.replace(/\{schema\}\./gi, "");
+  var n = sql.length;
   function ph(text) {
     return escapeHtml(text).replace(/\{([a-z_][\w]*)\}/gi, function(m, k) {
       var v = wf.edits[r.id] !== undefined ? "" : wfVal(r.journey, k.toLowerCase());
@@ -7293,7 +7313,7 @@ function wfRender() {
   h += '<div class="wf-top">' +
     '<div class="wf-pickers">' +
       (P.js.length > 1 ? '<label class="tt-field">Journey <select id="wfJourney">' + P.js.map(function(j) { return '<option' + (j === wf.journey ? ' selected' : '') + '>' + escapeHtml(j) + '</option>'; }).join("") + '</select></label>' : '<span class="wf-jname">' + escapeHtml(wf.journey) + '</span>') +
-      (P.sts.length > 1 || P.sts[0] ? '<div class="wf-stages" role="group" aria-label="Stage">' + P.sts.map(function(st) { return '<button class="wf-stage' + (st === wf.stage ? ' on' : '') + '" data-wf="stage" data-st="' + escapeHtml(st) + '" aria-pressed="' + (st === wf.stage) + '">' + escapeHtml(st || "No stage") + '</button>'; }).join('<span class="wf-arrow" aria-hidden="true">›</span>') + '</div>' : '') +
+      (P.sts.length > 1 ? '<div class="wf-stages" role="group" aria-label="Stage">' + P.sts.map(function(st) { return '<button class="wf-stage' + (st === wf.stage ? ' on' : '') + '" data-wf="stage" data-st="' + escapeHtml(st) + '" aria-pressed="' + (st === wf.stage) + '">' + escapeHtml(st || "No stage") + '</button>'; }).join('<span class="wf-arrow" aria-hidden="true">›</span>') + '</div>' : '') +
     '</div>' +
     '<div class="wf-top-act">' +
       '<details class="tt-menu wf-menu"><summary class="la-btn">More</summary><div class="tt-menu-list" role="menu">' +
@@ -7306,6 +7326,16 @@ function wfRender() {
   if (params.length) {
     var meta = WF_META[wf.journey] || {};
     h += '<div class="wf-params" role="group" aria-label="Values used in the queries">' + params.map(function(k) {
+      if (k === "schema") {
+        var raw = (wf.vals[wf.journey] || {}).schema, opts = wfSchemaOpts(wf.journey);
+        var sel = raw === "__none__" ? "__none__" : raw === undefined || raw === null || opts.indexOf(raw) > -1 ? (raw || opts[0] || "__other__") : String(raw).trim() === "" ? (opts[0] || "__other__") : "__other__";
+        var other = sel === "__other__";
+        return '<label class="wf-param wf-param-schema"><span>Schema</span><select data-wf-schema>' +
+          opts.map(function(o, i) { return '<option value="' + escapeHtml(o) + '"' + (sel === o ? ' selected' : '') + '>' + escapeHtml(o) + (i === 0 ? ' (default)' : '') + '</option>'; }).join("") +
+          '<option value="__none__"' + (sel === "__none__" ? ' selected' : '') + '>No schema (table name only)</option>' +
+          '<option value="__other__"' + (other ? ' selected' : '') + '>Other schema…</option></select>' +
+          '<input type="text" data-wf-param="schema" value="' + (other ? escapeHtml(raw || "") : '') + '" placeholder="Type the schema" spellcheck="false" autocomplete="off"' + (other ? '' : ' hidden') + '></label>';
+      }
       var v = (wf.vals[wf.journey] || {})[k] || "", res = wfVal(wf.journey, k);
       var ph = k === "app_id" ? (meta.idPrefix ? meta.idPrefix + "…, or just the number" : "Application ID") : k === "schema" ? meta.schema || "schema" : (meta.examples && meta.examples[k] ? "e.g. " + meta.examples[k] : "value");
       return '<label class="wf-param' + (res === "" ? ' empty' : '') + '"><span>' + escapeHtml(wfLabel(k)) + '</span><input type="text" data-wf-param="' + k + '" value="' + escapeHtml(v) + '" placeholder="' + escapeHtml(ph) + '" spellcheck="false" autocomplete="off">' +
@@ -7319,7 +7349,7 @@ function wfRender() {
     dbResultsMeta.textContent = hits.length + " quer" + (hits.length === 1 ? "y" : "ies") + " match “" + dbState.query + "”";
     h += hits.length ? hits.slice(0, 150).map(function(r) {
       return '<div class="wf-hit"><button class="wf-crumb" data-wf="go" data-j="' + escapeHtml(r.journey) + '" data-st="' + escapeHtml(r.stage || "") + '" data-tab="' + escapeHtml(r.tab) + '" data-sec="' + escapeHtml(r.section || "") + '" data-sub="' + escapeHtml(r.subsection || "") + '" data-q="1">' +
-        [r.journey, r.stage, r.tab, r.section, r.subsection].filter(Boolean).map(function(x) { return highlightText(x, dbState.query); }).join(' <span aria-hidden="true">›</span> ') + '</button>' + wfQueryHtml(r, "") + '</div>';
+        [r.journey, wfStageShown(r.journey) ? r.stage : "", r.tab, r.section, r.subsection].filter(Boolean).map(function(x) { return highlightText(x, dbState.query); }).join(' <span aria-hidden="true">›</span> ') + '</button>' + wfQueryHtml(r, "") + '</div>';
     }).join("") + (hits.length > 150 ? '<p class="la-hint">Showing 150 of ' + hits.length + '. Type more to narrow down.</p>' : '')
       : '<div class="empty-state" role="status"><p class="empty-state__title">No queries match “' + escapeHtml(dbState.query) + '”</p><p class="empty-state__sub">Search looks at journey, tab, section and subsection names, table names and the SQL.</p></div>';
   } else {
@@ -7330,7 +7360,7 @@ function wfRender() {
       return '<button class="wf-tab' + (tb === wf.tab ? ' on' : '') + '" role="tab" aria-selected="' + (tb === wf.tab) + '" data-wf="tab" data-tab="' + escapeHtml(tb) + '">' + escapeHtml(tb) + ' <span class="wf-count">' + n + '</span></button>';
     }).join("") + '</div>';
     var secNames = wfUniq(tabRows, "section");
-    h += '<div class="wf-tabbar"><span class="wf-path">' + [wf.journey, wf.stage, wf.tab].filter(Boolean).map(escapeHtml).join(' <span aria-hidden="true">›</span> ') + '<span class="wf-count"> · ' + secNames.length + ' section' + (secNames.length === 1 ? '' : 's') + '</span></span>' +
+    h += '<div class="wf-tabbar"><span class="wf-path">' + [wf.journey, wfStageShown(wf.journey) ? wf.stage : "", wf.tab].filter(Boolean).map(escapeHtml).join(' <span aria-hidden="true">›</span> ') + '<span class="wf-count"> · ' + secNames.length + ' section' + (secNames.length === 1 ? '' : 's') + '</span></span>' +
       '<span class="la-actions"><button class="la-btn la-btn-sm" data-wf="expand">Expand all</button><button class="la-btn la-btn-sm" data-wf="collapse">Collapse all</button>' +
       '<button class="la-btn la-btn-sm" data-wf="copy-tab">' + LA_ICON.copy + 'Copy all ' + tabRows.length + ' in this tab</button></span></div>';
     h += '<div class="wf-secs" role="tabpanel">' + wfUniq(tabRows, "section").map(function(sec) { return wfSectionHtml(tabRows, sec); }).join("") + '</div>';
@@ -7352,7 +7382,7 @@ function wfRefreshSql() {
     if (!miss.length && p) p.remove();
     else if (miss.length) { var html = 'Fill ' + miss.map(function(k) { return '<b>' + escapeHtml(wfLabel(k)) + '</b>'; }).join(" and ") + ' above to complete this query.'; if (p) p.innerHTML = html; else { p = document.createElement("p"); p.className = "wf-miss"; p.innerHTML = html; div.querySelector(".wf-sql").after(p); } }
   });
-  wfView.querySelectorAll(".wf-param").forEach(function(l) {
+  wfView.querySelectorAll(".wf-param:not(.wf-param-schema)").forEach(function(l) {
     var k = l.querySelector("input").getAttribute("data-wf-param"), v = l.querySelector("input").value, res = wfVal(wf.journey, k);
     l.classList.toggle("empty", res === "");
     var sm = l.querySelector(".wf-param-res");
@@ -7412,15 +7442,15 @@ function wfDownloadExcel(rows, name) {
   var wb = XLSX.utils.book_new(), ws = XLSX.utils.json_to_sheet(wfToRows(rows), { header: ["Journey", "Stage", "Tab", "Section", "Subsection", "Name", "SQL", "Notes"] });
   ws["!cols"] = [{ wch: 14 }, { wch: 16 }, { wch: 16 }, { wch: 22 }, { wch: 22 }, { wch: 22 }, { wch: 80 }, { wch: 30 }];
   XLSX.utils.book_append_sheet(wb, ws, "Workflow Queries");
-  var js = wfUniq(rows, "journey"), set = XLSX.utils.json_to_sheet(js.map(function(j) { var m = WF_META[j] || {}; return { Journey: j, "ID prefix": m.idPrefix || "", "ID digits": m.idWidth || "", Schema: m.schema || "" }; }), { header: ["Journey", "ID prefix", "ID digits", "Schema"] });
-  set["!cols"] = [{ wch: 18 }, { wch: 12 }, { wch: 10 }, { wch: 18 }];
+  var js = wfUniq(rows, "journey"), set = XLSX.utils.json_to_sheet(js.map(function(j) { var m = WF_META[j] || {}; return { Journey: j, "ID prefix": m.idPrefix || "", "ID digits": m.idWidth || "", Schema: m.schema || "", "Other schemas": (m.schemas || []).join(", ") }; }), { header: ["Journey", "ID prefix", "ID digits", "Schema", "Other schemas"] });
+  set["!cols"] = [{ wch: 18 }, { wch: 12 }, { wch: 10 }, { wch: 18 }, { wch: 30 }];
   XLSX.utils.book_append_sheet(wb, set, "Workflow Settings");
   var help = XLSX.utils.aoa_to_sheet([["Queries by workflow"], [""],
     ["One row per query. Journey, Tab and SQL are required; Stage, Section and Subsection are optional."],
     ["Write IDs as {app_id}: the Application ID box fills it in (typing 4041 gives the full ID). Other values like {f_key} get their own box."],
     ["{schema}. in front of a table name follows the Schema box, so one change switches UAT and production."],
     ["Real IDs such as 'HLOS-0000000000004041' are also accepted; they are turned into {app_id} when loaded."],
-    ["Workflow Settings: per journey, the ID prefix and number of digits (HLOS- and 16 make 4041 into HLOS-0000000000004041) and the default schema."],
+    ["Workflow Settings: per journey, the ID prefix and number of digits (HLOS- and 16 make 4041 into HLOS-0000000000004041), the default schema, and other schemas to offer in the Schema list (comma separated)."],
     ["Load this file with Load File at the top of the page."]]);
   help["!cols"] = [{ wch: 110 }];
   XLSX.utils.book_append_sheet(wb, help, "How to use");
@@ -7458,12 +7488,22 @@ wfView.addEventListener("input", function(e) {
   if (k) {
     (wf.vals[wf.journey] = wf.vals[wf.journey] || {})[k] = t.value;
     wfSaveVals(); wfRefreshSql();
+    if (k === "schema") wfView.querySelectorAll(".wf-q").forEach(function(div) {
+      var r = WF_DATA.filter(function(x) { return x.id === +div.id.slice(5); })[0], ts = r ? wfTables(wfResolve(r)) : [];
+      div.querySelectorAll(".wf-table").forEach(function(btn, i) { if (ts[i]) btn.textContent = ts[i]; });
+    });
   } else if (t.classList && t.classList.contains("wf-ta") && t.hasAttribute("data-id")) {
     t.style.height = "auto"; t.style.height = Math.min(600, t.scrollHeight + 4) + "px";
   }
 });
 wfView.addEventListener("toggle", function(e) { var d = e.target; if (d.getAttribute && d.getAttribute("data-key")) wf.open[d.getAttribute("data-key")] = d.open; }, true);
 wfView.addEventListener("change", function(e) {
+  if (e.target.hasAttribute && e.target.hasAttribute("data-wf-schema")) {
+    var v = e.target.value, vals = wf.vals[wf.journey] = wf.vals[wf.journey] || {};
+    if (v === "__other__") { vals.schema = ""; wfSaveVals(); wfRender(); var inp = wfView.querySelector('.wf-param-schema input'); if (inp) { inp.hidden = false; inp.focus(); } wfView.querySelector('[data-wf-schema]').value = "__other__"; return; }
+    vals.schema = v; wfSaveVals(); wfRender();
+    return;
+  }
   if (e.target.id === "wfJourney") { wf.journey = e.target.value; wf.stage = ""; wf.tab = ""; wfSaveUi(); wfRender(); }
   else if (e.target.id === "wfImpFile") {
     var f = e.target.files[0]; if (!f) return;
@@ -7489,7 +7529,7 @@ wfView.addEventListener("click", function(e) {
     (el || wfView.querySelector(".wf-tabs") || wfView).scrollIntoView({ behavior: "smooth", block: "start" });
   }
   else if (a === "copy") { wfCopy(wfResolve(r), "Query", wf.edits[r.id] === undefined ? wfMissing(r) : []); var bt = b; bt.classList.add("is-copied"); setTimeout(function() { bt.classList.remove("is-copied"); }, 1200); }
-  else if (a === "copy-table") { var tb = b.getAttribute("data-t").replace(/\{schema\}/i, wfVal(r.journey, "schema") || "{schema}"); writeClipboard(tb, function() { showToast("Copied " + tb); }); }
+  else if (a === "copy-table") { var sv = wfSchemaVal(r.journey), tb = b.getAttribute("data-t").replace(/\{schema\}\./i, sv ? sv + "." : ""); writeClipboard(tb, function() { showToast("Copied " + tb); }); }
   else if (a === "edit") { wf.editing[id] = true; wfRender(); var ta = wfView.querySelector('.wf-ta[data-id="' + id + '"]'); if (ta) { ta.style.height = Math.min(600, ta.scrollHeight + 4) + "px"; ta.focus(); } }
   else if (a === "copy-edit" || a === "keep") {
     var t2 = wfView.querySelector('.wf-ta[data-id="' + id + '"]').value;
@@ -7507,8 +7547,8 @@ wfView.addEventListener("click", function(e) {
   }
   else if (a === "cancel") { delete wf.editing[id]; wfRender(); }
   else if (a === "reset") { delete wf.edits[id]; wfRender(); }
-  else if (a === "copy-sec") { var rs = wfRowsOf(wf.journey, wf.stage, wf.tab).filter(function(x) { return (x.section || "") === b.getAttribute("data-sec"); }); var sc = wfScript(rs, [wf.journey, wf.stage].filter(Boolean).join(" › ")); wfCopy(sc.text, rs.length + " queries", sc.miss); }
-  else if (a === "copy-tab") { var rt = wfRowsOf(wf.journey, wf.stage, wf.tab), st2 = wfScript(rt, [wf.journey, wf.stage].filter(Boolean).join(" › ")); wfCopy(st2.text, rt.length + " queries", st2.miss); }
+  else if (a === "copy-sec") { var rs = wfRowsOf(wf.journey, wf.stage, wf.tab).filter(function(x) { return (x.section || "") === b.getAttribute("data-sec"); }); var sc = wfScript(rs, [wf.journey, wfStageShown(wf.journey) ? wf.stage : ""].filter(Boolean).join(" › ")); wfCopy(sc.text, rs.length + " queries", sc.miss); }
+  else if (a === "copy-tab") { var rt = wfRowsOf(wf.journey, wf.stage, wf.tab), st2 = wfScript(rt, [wf.journey, wfStageShown(wf.journey) ? wf.stage : ""].filter(Boolean).join(" › ")); wfCopy(st2.text, rt.length + " queries", st2.miss); }
   else if (a === "copy-journey") { var rj = wfRowsOf(wf.journey), sj = wfScript(rj, wf.journey); wfCopy(sj.text, rj.length + " queries", sj.miss); }
   else if (a === "expand" || a === "collapse") {
     wfView.querySelectorAll(".wf-sec, .wf-sub").forEach(function(d) { d.open = a === "expand"; wf.open[d.getAttribute("data-key")] = a === "expand"; });

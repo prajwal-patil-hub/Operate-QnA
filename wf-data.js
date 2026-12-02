@@ -36,6 +36,9 @@ var WF_META = {
     "examples": {
       "f_key": "32365"
     },
-    "schema": "candlp_uat"
+    "schema": "candlp",
+    "schemas": [
+      "candlp_uat"
+    ]
   }
 };
