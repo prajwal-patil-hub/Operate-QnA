@@ -1694,6 +1694,130 @@
     .log-drop-zone.ds-loading { opacity: .7; pointer-events: none; }
     .la-fsep { color: var(--navy-60); }
     .la-stack { display: flex; flex-direction: column; gap: .85rem; }
+    /* ── Queries by workflow ───────────────────────────────────────────── */
+    .db-modes-top { padding-top: 1.4rem; }
+    .wf { display: flex; flex-direction: column; gap: .85rem; padding: .35rem 0 3rem; }
+    .wf[hidden], #dbSavedView[hidden] { display: none; }
+    .wf-top { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; justify-content: space-between; }
+    .wf-pickers { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; min-width: 0; }
+    .wf-jname { font-size: 1.15rem; font-weight: 800; color: var(--navy); letter-spacing: .01em; }
+    .wf-pickers .tt-field select { font-size: .86rem; font-weight: 700; padding: .35rem .6rem; border: 1.5px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--navy); font-family: var(--font); }
+    .wf-stages { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+    .wf-arrow { color: var(--navy-30); font-weight: 700; }
+    .wf-stage {
+      font-family: var(--font); font-size: .76rem; font-weight: 700; letter-spacing: .04em; color: var(--navy-60);
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 999px; padding: .3rem .8rem; cursor: pointer;
+    }
+    .wf-stage:hover { border-color: var(--navy-30); color: var(--navy); }
+    .wf-stage.on { background: var(--navy); border-color: var(--navy); color: var(--bg); }
+    .wf-menu .tt-menu-list { left: auto; right: 0; }
+    .wf-params {
+      position: sticky; top: 52px; z-index: 30; display: flex; flex-wrap: wrap; gap: .55rem .9rem; align-items: flex-end;
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: .6rem .8rem;
+      box-shadow: 0 6px 18px rgba(10,15,40,.06);
+    }
+    .wf-param { display: flex; flex-direction: column; gap: .2rem; min-width: 0; flex: 0 1 15rem; }
+    .wf-param > span { font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-60); }
+    .wf-param input {
+      font-family: var(--mono); font-size: .84rem; color: var(--navy); background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 8px; padding: .4rem .55rem; min-width: 0; width: 100%;
+    }
+    .wf-param input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .wf-param.empty input { border-color: var(--amber); }
+    .wf-param-res { font-family: var(--mono); font-size: .66rem; color: var(--accent); word-break: break-all; }
+    .wf-body { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: .9rem; align-items: start; }
+    @media (max-width: 900px) { .wf-body { grid-template-columns: minmax(0, 1fr); } }
+    .wf-side { position: sticky; top: 150px; max-height: calc(100vh - 170px); overflow: auto; min-width: 0; }
+    @media (max-width: 900px) {
+      .wf-side { position: static; max-height: none; }
+      .wf-params { position: static; box-shadow: none; }
+      .wf-param { flex: 1 1 9rem; }
+      .wf-side-box > summary { font-size: .74rem; padding: .3rem; }
+    }
+    .wf-side-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: .5rem .55rem; }
+    .wf-side-box > summary { cursor: pointer; font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-60); padding: .15rem .3rem; }
+    @media (min-width: 901px) { .wf-side-box > summary { pointer-events: none; list-style: none; } .wf-side-box > summary::-webkit-details-marker { display: none; } }
+    .wf-tree { font-size: .76rem; }
+    .wf-tree ul { list-style: none; margin: 0; padding: 0 0 0 .7rem; border-left: 1px solid var(--border); margin-left: .45rem; }
+    .wf-tree details > summary { cursor: pointer; padding: .25rem .3rem; border-radius: 6px; color: var(--navy); display: flex; gap: .4rem; align-items: center; justify-content: space-between; }
+    .wf-tree details > summary:hover { background: var(--navy-06); }
+    .wf-ts > summary { font-weight: 700; font-size: .7rem; letter-spacing: .05em; color: var(--navy-60) !important; }
+    .wf-tn {
+      display: block; width: 100%; text-align: left; border: 0; background: transparent; border-radius: 6px; cursor: pointer;
+      font-family: var(--font); font-size: .74rem; color: var(--navy); padding: .2rem .4rem; line-height: 1.35;
+    }
+    .wf-tn:hover { background: var(--accent-light); }
+    .wf-tn:focus-visible, .wf-tab:focus-visible, .wf-stage:focus-visible, .wf-crumb:focus-visible, .wf-table:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .wf-tn-tab { font-weight: 700; }
+    .wf-tn-tab.on { background: var(--navy); color: var(--bg); }
+    .wf-tn-sub { color: var(--navy-60); }
+    .wf-count { font-size: .64rem; font-weight: 700; color: var(--navy-60); font-variant-numeric: tabular-nums; }
+    .wf-main { min-width: 0; display: flex; flex-direction: column; gap: .75rem; }
+    .wf-tabs { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 1.5px solid var(--border); scrollbar-width: thin; }
+    .wf-tab {
+      flex-shrink: 0; font-family: var(--font); font-size: .8rem; font-weight: 700; color: var(--navy-60); background: transparent;
+      border: 0; border-bottom: 3px solid transparent; padding: .55rem .85rem .5rem; cursor: pointer; white-space: nowrap; margin-bottom: -1.5px;
+    }
+    .wf-tab:hover { color: var(--navy); background: var(--navy-06); border-radius: 8px 8px 0 0; }
+    .wf-tab.on { color: var(--navy); border-bottom-color: var(--accent); }
+    .wf-tab .wf-count { margin-left: .25rem; }
+    .wf-tabbar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: space-between; }
+    .wf-path { font-size: .74rem; color: var(--navy-60); font-weight: 600; }
+    .wf-secs { display: flex; flex-direction: column; gap: .75rem; }
+    .wf-sec { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: .8rem .9rem; display: flex; flex-direction: column; gap: .6rem; scroll-margin-top: 160px; }
+    .wf-sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .wf-sec-head h4 { margin: 0; font-size: .95rem; font-weight: 800; color: var(--navy); }
+    .wf-sec-head .la-btn { margin-left: auto; }
+    .wf-sub { position: relative; margin-left: .4rem; padding-left: 1rem; border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: .45rem; scroll-margin-top: 160px; }
+    .wf-sub-head { display: flex; align-items: center; gap: .45rem; margin-left: -1.38rem; }
+    .wf-sub-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); flex-shrink: 0; }
+    .wf-sub-head h5 { margin: 0; font-size: .82rem; font-weight: 700; color: var(--navy); }
+    .wf-q { border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: .5rem .6rem; display: flex; flex-direction: column; gap: .4rem; min-width: 0; scroll-margin-top: 160px; }
+    .wf-q.editing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .wf-q-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
+    .wf-q-name { font-size: .78rem; font-weight: 700; color: var(--navy); }
+    .wf-table {
+      font-family: var(--mono); font-size: .7rem; color: var(--accent); background: var(--accent-light); border: 0; border-radius: 6px;
+      padding: .12rem .45rem; cursor: pointer; word-break: break-all; text-align: left;
+    }
+    .wf-table:hover { text-decoration: underline; }
+    .wf-flag { font-size: .62rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border-radius: 5px; padding: .1rem .4rem; cursor: help; }
+    .wf-flag-nowhere, .wf-flag-dml { color: var(--amber); background: var(--amber-light); }
+    .wf-flag-noschema { color: var(--navy-60); background: var(--navy-06); }
+    .wf-flag-edited { color: var(--accent); background: var(--accent-light); }
+    .wf-q-act { display: flex; flex-wrap: wrap; gap: .3rem; margin-left: auto; }
+    .wf-q-act .action-pill { font-size: .72rem; padding: .25rem .65rem; }
+    .wf-sql { margin: 0; font-family: var(--mono); font-size: .76rem; line-height: 1.6; color: var(--navy); white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+    .wf-sql .wf-k { color: var(--syn-kw); font-weight: 700; }
+    .wf-sql .wf-s { color: var(--syn-str); }
+    .wf-sql .wf-n { color: var(--syn-num); }
+    .wf-sql .wf-c { color: var(--syn-com); font-style: italic; }
+    mark.wf-pv { background: var(--accent-light); color: var(--accent); font-weight: 700; border-radius: 3px; padding: 0 2px; }
+    mark.wf-pv.empty { background: var(--amber-light); color: var(--amber); }
+    .wf-ta {
+      width: 100%; min-height: 6rem; resize: vertical; font-family: var(--mono); font-size: .78rem; line-height: 1.6; color: var(--navy);
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; padding: .5rem .6rem;
+    }
+    .wf-ta:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .wf-miss { margin: 0; font-size: .72rem; color: var(--amber); }
+    .wf-notes { margin: 0; font-size: .74rem; color: var(--navy-60); }
+    .wf-hit { display: flex; flex-direction: column; gap: .3rem; }
+    .wf-crumb { align-self: flex-start; border: 0; background: transparent; padding: 0; cursor: pointer; font-family: var(--font); font-size: .72rem; font-weight: 700; color: var(--accent); text-align: left; }
+    .wf-crumb:hover { text-decoration: underline; }
+    .flash { animation: wfFlash 1.6s ease-out 1; }
+    @keyframes wfFlash { 0%, 30% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+    @media (prefers-reduced-motion: reduce) { .flash { animation: none; outline: 2px solid var(--accent); } }
+    .wf-empty p, .wf-empty li { font-size: .86rem; color: var(--navy); line-height: 1.6; max-width: 72ch; }
+    .wf-empty ol { padding-left: 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
+    .wf-empty code, .wf-prev code { font-family: var(--mono); font-size: .76rem; background: var(--navy-06); padding: 0 .25rem; border-radius: 4px; }
+    .wf-import { display: flex; flex-direction: column; gap: .7rem; }
+    .wf-imp-ta { min-height: 14rem; }
+    .wf-imp-sp { flex: 1; }
+    .wf-prev p { margin: 0 0 .5rem; font-size: .82rem; color: var(--navy); }
+    .wf-prev-list { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .wf-prev-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: .6rem; padding: .3rem .55rem; border-bottom: 1px solid var(--navy-06); font-size: .72rem; color: var(--navy); }
+    @media (max-width: 640px) { .wf-prev-list li { grid-template-columns: minmax(0, 1fr); } }
+    .wf-prev-list code { word-break: break-all; }
     /* Search in files */
     .fs[hidden], #ttCol[hidden], .fs-sum-act[hidden] { display: none; }
     /* Trace an ID */
@@ -2440,7 +2564,14 @@
     <!-- ── View: DB Query Manager ────────────────────────────────────── -->
     <div id="view-db" class="section-view">
 
-      <div class="faq-toolbar" style="padding-top:1.75rem">
+      <div class="tt-top db-modes-top">
+        <div class="tt-modes" role="tablist" aria-label="Query view">
+          <button class="tt-mode active" id="dbModeSaved" role="tab" aria-selected="true">Saved queries</button>
+          <button class="tt-mode" id="dbModeWf" role="tab" aria-selected="false">Queries by workflow</button>
+        </div>
+      </div>
+
+      <div class="faq-toolbar" style="padding-top:.75rem">
         <p class="results-meta" id="dbResultsMeta" aria-live="polite" aria-atomic="true"></p>
         <div class="toolbar-right">
           <button class="expand-all-btn" id="dbExpandAllBtn" aria-label="Expand all DB query groups">
@@ -2453,7 +2584,8 @@
         </div>
       </div>
 
-      <div id="dbList" style="padding-top:.5rem"></div>
+      <div id="dbSavedView"><div id="dbList" style="padding-top:.5rem"></div></div>
+      <div id="wfView" class="wf" hidden></div>
 
     </div><!-- /view-db -->
 
@@ -3439,11 +3571,11 @@ function renderFAQs() {
           '<div class="faq-actions">' +
 
             /* Copy */
-            '<button class="action-pill copy-btn" data-faq-id="'+item.id+'" aria-label="Copy Q&amp;A">' +
+            '<button class="action-pill copy-btn" data-faq-id="'+item.id+'" aria-label="Copy answer">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CLIPBOARD_SVG+'</svg>' +
               '<span>Copy</span>' +
               (copyCounts[item.id] > 0 ? '<span class="copy-count">×'+copyCounts[item.id]+'</span>' : '') +
-              '<span class="action-tooltip" aria-hidden="true">Copy Q&amp;A</span>' +
+              '<span class="action-tooltip" aria-hidden="true">Copy answer</span>' +
             '</button>' +
 
             /* Edit & Copy */
@@ -3484,7 +3616,7 @@ function renderFAQs() {
       el.querySelector(".faq-trigger").addEventListener("click", function(){ toggleItem(faqId); });
     })(item.id);
 
-    /* Copy Q&A */
+    /* Copy the answer only (the full Q&A is still available in Edit & Copy) */
     (function(faqItem){
       var btn = el.querySelector(".copy-btn");
       var ico = btn.querySelector("svg");
@@ -3492,9 +3624,9 @@ function renderFAQs() {
       var tip = btn.querySelector(".action-tooltip");
       btn.addEventListener("click", function(e){
         e.stopPropagation();
-        writeClipboard("Q: "+faqItem.question+"\n\nA: "+faqItem.answer, function(){
+        writeClipboard(faqItem.answer, function(){
           morphCopyBtn(btn, ico, lbl, "Copied!", "Copy", CLIPBOARD_SVG);
-          if (tip) { tip.textContent="Copied!"; setTimeout(function(){ tip.textContent="Copy Q&A"; },1800); }
+          if (tip) { tip.textContent="Copied!"; setTimeout(function(){ tip.textContent="Copy answer"; },1800); }
           trackCopy("faq", faqItem.id);
         });
       });
@@ -3591,7 +3723,7 @@ function switchSection(section) {
   heroBadgeText.textContent = cfg.badge;
   heroTitle.innerHTML = cfg.title;
   heroSub.textContent = cfg.sub;
-  searchInput.placeholder = cfg.placeholder;
+  searchInput.placeholder = section === "db" && typeof wf !== "undefined" && wf && wf.on ? "Search tables, sections, SQL…" : cfg.placeholder;
   searchInput.value = "";
   state.query = "";
   dbState.query = "";
@@ -3606,7 +3738,7 @@ function switchSection(section) {
   viewSan.classList.toggle("active", section === "sanitize");
   snavSan.classList.toggle("active", section === "sanitize");
   snavSan.setAttribute("aria-selected", String(section === "sanitize"));
-  document.querySelector("main .content").classList.toggle("is-wide", section === "tools" || section === "sanitize");
+  document.querySelector("main .content").classList.toggle("is-wide", section === "tools" || section === "sanitize" || (section === "db" && typeof wf !== "undefined" && wf && wf.on));
   document.querySelector(".search-wrap").hidden = section === "tools" || section === "sanitize";
   snavTickets.classList.toggle("active", section === "tickets");
   snavDB.classList.toggle("active", section === "db");
@@ -3640,6 +3772,7 @@ function getDBFiltered() {
 
 /* ─── DB render ───────────────────────────────────────────────────────── */
 function renderDB() {
+  if (typeof wf !== "undefined" && wf && wf.on) { wfRender(); return; }
   var items = getDBFiltered();
   dbList.innerHTML = "";
 
@@ -3865,6 +3998,10 @@ if (dbExpandAllBtn) {
 var XL_COLS = {
   faq: { id: ["id", "no", "sno", "srno", "slno"], category: ["category", "categories", "group", "topic", "module"],
          question: ["question", "questions", "q", "issue", "title", "scenario"], answer: ["answer", "answers", "a", "reply", "response", "template", "replytemplate", "resolution"] },
+  wfmeta: { journey: ["journey", "journeyname", "product", "workflow"], idprefix: ["idprefix", "prefix", "applicationidprefix"], iddigits: ["iddigits", "digits", "idlength", "idwidth"], schema: ["schema", "defaultschema"] },
+  wf:  { journey: ["journey", "journeyname", "product", "workflow", "process", "loantype"], stage: ["stage", "stagename", "queue", "activity", "step"], tab: ["tab", "tabname", "screen"],
+         section: ["section", "sectionname"], subsection: ["subsection", "subsectionname", "subsec"], name: ["name", "queryname", "title"],
+         sql: ["sql", "query", "sqlquery", "querytext", "statement"], notes: ["notes", "note", "description", "desc", "remarks"] },
   db:  { id: ["id", "no", "sno", "srno", "slno"], header: ["header", "group", "module", "section", "application", "app"], subheader: ["subheader", "subgroup", "subsection", "submodule"],
          category: ["category", "type", "querytype", "operation"], database: ["database", "db", "dbtype", "engine", "schema"],
          name: ["name", "queryname", "title"], description: ["description", "desc", "purpose", "details", "usage", "notes"], sql: ["sql", "query", "sqlquery", "querytext", "statement"] }
@@ -3877,7 +4014,22 @@ function xlParseSheet(ws) {
   keys.forEach(function(k) { norm[xlKey(k)] = k; });
   function pick(map) { var m = {}; Object.keys(map).forEach(function(f) { for (var i = 0; i < map[f].length; i++) if (norm[map[f][i]] !== undefined) { m[f] = norm[map[f][i]]; break; } }); return m; }
   function val(row, col) { return col === undefined ? "" : String(row[col] === undefined || row[col] === null ? "" : row[col]).replace(/\r\n?/g, "\n").trim(); }
-  var F = pick(XL_COLS.faq), D = pick(XL_COLS.db);
+  var F = pick(XL_COLS.faq), D = pick(XL_COLS.db), W = pick(XL_COLS.wf), WM = pick(XL_COLS.wfmeta);
+  if (WM.journey && (WM.idprefix || WM.schema) && !W.sql) {
+    var ms = [];
+    raw.forEach(function(r) { var j = val(r, WM.journey); if (j) ms.push({ journey: j, idPrefix: val(r, WM.idprefix), idWidth: Number(val(r, WM.iddigits)) || 0, schema: val(r, WM.schema) }); });
+    return ms.length ? { kind: "wfmeta", rows: ms } : null;
+  }
+  if (W.tab && W.sql && (W.section || W.journey)) {
+    var wout = [], wsk = 0;
+    raw.forEach(function(r) {
+      var o = { journey: val(r, W.journey) || "Journey", stage: val(r, W.stage), tab: val(r, W.tab), section: val(r, W.section), subsection: val(r, W.subsection), name: val(r, W.name), sql: val(r, W.sql), notes: val(r, W.notes) };
+      if (!o.tab || !o.sql) { if (o.tab || o.sql) wsk++; return; }
+      if (!o.name) o.name = o.subsection || o.section || o.tab;
+      wout.push(o);
+    });
+    return wout.length ? { kind: "wf", rows: wout, skipped: wsk } : null;
+  }
   if (D.sql && D.name) {
     var used = {}, out = [], skipped = 0;
     raw.forEach(function(r, i) {
@@ -3921,7 +4073,19 @@ mainExcelInput.addEventListener("change", function(e) {
       workbook.SheetNames.forEach(function(name) {
         var res = xlParseSheet(workbook.Sheets[name]);
         if (!res) return;
-        if (res.kind === "faq") {
+        if (res.kind === "wfmeta") {
+          res.rows.forEach(function(m) {
+            var o = WF_META[m.journey] = WF_META[m.journey] || {};
+            if (m.idPrefix) o.idPrefix = m.idPrefix; if (m.idWidth) o.idWidth = m.idWidth; if (m.schema) o.schema = m.schema;
+          });
+          wfSaveData(); if (wf.on) wfRender();
+          loaded.push("workflow settings for " + res.rows.map(function(m) { return m.journey; }).join(", "));
+        } else if (res.kind === "wf") {
+          var wj = wfIngest(res.rows, true);
+          wfSaveData();
+          if (wf.on) wfRender();
+          loaded.push(res.rows.length + " workflow queries (" + wj.join(", ") + ")" + (res.skipped ? " (" + res.skipped + (res.skipped > 1 ? " rows" : " row") + " skipped: no tab or SQL)" : ""));
+        } else if (res.kind === "faq") {
           FAQ_DATA = res.rows;
           rebuildCategories();
           state.openIds = {}; state.activeCategory = "All"; state.query = "";
@@ -3936,7 +4100,7 @@ mainExcelInput.addEventListener("change", function(e) {
       });
 
       if (!loaded.length) {
-        showToast("No data found. Ticket replies need Question and Answer columns; DB queries need Name and SQL columns.", 5000);
+        showToast("No data found. Ticket replies need Question and Answer columns; DB queries need Name and SQL columns; workflow queries need Tab, Section and SQL columns.", 6000);
         return;
       }
       searchInput.value = ""; updateClearBtn();
@@ -4258,6 +4422,8 @@ document.getElementById("saveDataBtn").addEventListener("click", function() {
       "// Re-download this file any time you update your Excel.\n\n" +
       "var FAQ_DATA = " + JSON.stringify(FAQ_DATA, null, 2) + ";\n\n" +
       "var DB_DATA = "  + JSON.stringify(DB_DATA,  null, 2) + ";\n\n" +
+      "var WF_DATA = " + JSON.stringify(WF_DATA, null, 2) + ";\n\n" +
+      "var WF_META = " + JSON.stringify(WF_META, null, 2) + ";\n\n" +
       "var OHB_SAVED_AT = " + Date.now() + "; // when this file was saved\n";
 
     var blob = new Blob([content], { type: "text/javascript;charset=utf-8" });
@@ -6841,6 +7007,549 @@ trOut.addEventListener("click", function(e) {
   }
 });
 document.getElementById("trMask").addEventListener("change", function() { logState.mask = this.checked; trRender(); });
+
+/* ═══════════════════════════════════════════════════════════════════════
+   QUERIES BY WORKFLOW
+   One flat row per query: journey › stage › tab › section › subsection › SQL.
+   IDs inside SQL are kept as {placeholders}; the values come from the parameter bar.
+   ═══════════════════════════════════════════════════════════════════════ */
+if (typeof WF_DATA === "undefined") var WF_DATA = [];
+if (typeof WF_META === "undefined") var WF_META = {};
+var wf = { on: false, journey: "", stage: "", tab: "", edits: {}, editing: {}, vals: {}, flash: "" };
+try { wf.vals = JSON.parse(localStorage.getItem("ohb-wf-vals") || "{}") || {}; } catch (e) { wf.vals = {}; }
+try { var wfUi = JSON.parse(localStorage.getItem("ohb-wf-ui") || "{}") || {}; wf.on = !!wfUi.on; wf.journey = wfUi.journey || ""; wf.stage = wfUi.stage || ""; wf.tab = wfUi.tab || ""; } catch (e) {}
+var WF_LEVELS = ["journey", "stage", "tab", "section", "subsection"];
+var WF_PARAM_LABEL = { app_id: "Application ID", schema: "Schema" };
+var WF_SQL_KW = /^(select|from|where|and|or|not|in|is|null|like|between|order|by|group|having|join|left|right|inner|outer|full|on|as|distinct|union|all|insert|into|values|update|set|delete|merge|with|case|when|then|else|end|exists|asc|desc|count|sum|min|max|avg|nvl|to_char|to_date|trunc|sysdate|rownum|fetch|first|rows|only|limit|offset)$/i;
+
+function wfSaveUi() { try { localStorage.setItem("ohb-wf-ui", JSON.stringify({ on: wf.on, journey: wf.journey, stage: wf.stage, tab: wf.tab })); } catch (e) {} }
+function wfSaveVals() { try { localStorage.setItem("ohb-wf-vals", JSON.stringify(wf.vals)); } catch (e) {} }
+function wfSaveData() {
+  try { localStorage.setItem("ohb-wf", JSON.stringify({ rows: WF_DATA, meta: WF_META, at: Date.now() })); }
+  catch (e) { showToast("Could not keep the workflow queries in this browser (storage full or blocked). Use Save Data.", 4000); }
+}
+
+/* ── Turning literal values into {placeholders} ── */
+function wfTemplate(sql, meta) {
+  var s = String(sql || "").replace(/\r\n?/g, "\n").trim();
+  /* application / case IDs, whatever the column is called (pid, wi_name, processinstanceid ...) */
+  s = s.replace(/'([A-Z][A-Z0-9]{1,9}-)(\d{5,})'/g, function(_, pre, num) {
+    if (!meta.idPrefix) { meta.idPrefix = pre; meta.idWidth = num.length; }
+    return "'{app_id}'";
+  });
+  /* numeric keys: f_key='32365', cust_id = '123' */
+  s = s.replace(/\b([A-Za-z_][\w]*?(?:key|_id|id))(\s*=\s*)'(\d+)'/gi, function(m, col, eq, v) {
+    var name = col.toLowerCase();
+    if (name === "app_id" || name === "schema") return m;
+    if (!meta.examples) meta.examples = {};
+    if (!meta.examples[name]) meta.examples[name] = v;
+    return col + eq + "'{" + name + "}'";
+  });
+  return s;
+}
+/* The schema most queries use (e.g. app_uat.) becomes {schema}. so one field switches UAT and production */
+function wfTemplateSchema(rows, meta) {
+  var cnt = {}, best = "", n = 0;
+  rows.forEach(function(r) {
+    var re = /\b(?:from|join|into|update)\s+([A-Za-z_][\w$#]*)\.[A-Za-z_]/gi, m;
+    while ((m = re.exec(r.sql))) { var k = m[1].toLowerCase(); if (k !== "{schema}") cnt[k] = (cnt[k] || 0) + 1; }
+  });
+  Object.keys(cnt).forEach(function(k) { if (cnt[k] > n) { n = cnt[k]; best = k; } });
+  if (!best) return;
+  if (!meta.schema) meta.schema = best;
+  var re2 = new RegExp("(\\b(?:from|join|into|update)\\s+)" + best.replace(/[$#]/g, "\\$&") + "\\.", "gi");
+  rows.forEach(function(r) { r.sql = r.sql.replace(re2, "$1{schema}."); });
+}
+
+/* ── Paste / .txt import: the Notepad++ layout ──
+   HOME LOAN
+       LEAD CAPTURE (STAGE)
+           DEAL INFO (TAB)
+               Sourcing Info (Section)
+                   select * from ...;
+               Party Details (Section)
+                   Party details (Sub Section)
+                       select ...;
+   Lines without a marker are placed by their indentation. */
+function wfParseText(text) {
+  var lines = String(text).replace(/\r\n?/g, "\n").split("\n"), rows = [], cur = { journey: "", stage: "", tab: "", section: "", subsection: "" }, ind = {}, warn = [];
+  var MARK = /\(\s*(journey|product|stage|tab|section|sub[\s_-]*section)\s*\)\s*:?\s*$/i;
+  var SQL0 = /^(select|with|update|insert|delete|merge|begin|declare|exec|execute|call)\b/i;
+  function width(l) { var w = 0; for (var i = 0; i < l.length; i++) { var c = l.charAt(i); if (c === " ") w++; else if (c === "\t") w += 4; else break; } return w; }
+  /* remove up to n columns of indentation (a tab counts as 4), keeping deeper indentation */
+  function dedent(l, n) { var col = 0, k = 0; while (k < l.length && col < n) { var c = l.charAt(k); if (c === " ") col++; else if (c === "\t") col += 4; else break; k++; } return l.slice(k); }
+  function set(level, name, w) {
+    var i = WF_LEVELS.indexOf(level);
+    cur[level] = name; ind[level] = w;
+    for (var j = i + 1; j < WF_LEVELS.length; j++) { cur[WF_LEVELS[j]] = ""; delete ind[WF_LEVELS[j]]; }
+  }
+  for (var i = 0; i < lines.length; i++) {
+    var raw = lines[i], t = raw.trim();
+    if (!t || /^[-=_*#~]{4,}$/.test(t) || /^(--|\/\/)/.test(t) && !SQL0.test(t.replace(/^(--|\/\/)\s*/, "")) && !MARK.test(t)) continue;
+    var w = width(raw);
+    if (SQL0.test(t)) {
+      var sql = [t];
+      while (!/;\s*$/.test(sql[sql.length - 1]) && i + 1 < lines.length) {
+        var nx = lines[i + 1], nt = nx.trim();
+        if (!nt || MARK.test(nt) || SQL0.test(nt) && /;\s*$/.test(sql.join(" ")) ) break;
+        if (width(nx) <= w && !/^(from|where|and|or|join|left|inner|order|group|union|on|set|values|\)|,)/i.test(nt)) break;
+        sql.push(dedent(nx.replace(/\s+$/, ""), w)); i++;
+      }
+      var leaf = cur.subsection || cur.section || cur.tab || cur.stage || cur.journey || "Query";
+      rows.push({ journey: cur.journey || "Imported", stage: cur.stage, tab: cur.tab || "General", section: cur.section || (cur.tab ? "" : "Queries"), subsection: cur.subsection, name: leaf, sql: sql.join("\n"), notes: "" });
+      continue;
+    }
+    var m = MARK.exec(t);
+    if (m) {
+      var kind = m[1].toLowerCase().replace(/[\s_-]+/g, ""), name = t.slice(0, m.index).replace(/[:\-\s]+$/, "").trim();
+      var lvl = kind === "product" ? "journey" : kind === "subsection" ? "subsection" : kind;
+      set(lvl, name, w);
+      continue;
+    }
+    /* label without a marker: decide from indentation */
+    var label = t.replace(/:\s*$/, "");
+    if (!cur.journey || w <= (ind.journey || 0)) set("journey", label, w);
+    else if (cur.section && w > ind.section + 1) set("subsection", label, w);
+    else if (cur.tab && w > ind.tab) set("section", label, w);
+    else if (cur.stage && w > ind.stage) set("tab", label, w);
+    else if (cur.stage) set("stage", label, w);
+    else set("tab", label, w);
+  }
+  return rows;
+}
+
+/* Rows from any source → templated, numbered rows; meta per journey */
+function wfIngest(rows, replace) {
+  var byJ = {};
+  rows.forEach(function(r) { (byJ[r.journey] = byJ[r.journey] || []).push(r); });
+  Object.keys(byJ).forEach(function(j) {
+    var meta = WF_META[j] = Object.assign({}, WF_META[j] || {});
+    byJ[j].forEach(function(r) { r.sql = wfTemplate(r.sql, meta); });
+    wfTemplateSchema(byJ[j], meta);
+  });
+  if (replace) {
+    var js = Object.keys(byJ);
+    WF_DATA = WF_DATA.filter(function(r) { return js.indexOf(r.journey) < 0; });
+  }
+  var max = 0; WF_DATA.forEach(function(r) { max = Math.max(max, r.id || 0); });
+  rows.forEach(function(r) { r.id = ++max; WF_DATA.push(r); });
+  return Object.keys(byJ);
+}
+
+/* ── Tree helpers ── */
+function wfJourneys() { var o = []; WF_DATA.forEach(function(r) { if (o.indexOf(r.journey) < 0) o.push(r.journey); }); return o; }
+function wfUniq(rows, k) { var o = []; rows.forEach(function(r) { var v = r[k] || ""; if (o.indexOf(v) < 0) o.push(v); }); return o; }
+function wfRowsOf(j, st, tab) { return WF_DATA.filter(function(r) { return r.journey === j && (st === undefined || (r.stage || "") === st) && (tab === undefined || r.tab === tab); }); }
+function wfParams(rows) {
+  var o = [];
+  rows.forEach(function(r) { var re = /\{([a-z_][\w]*)\}/gi, m; while ((m = re.exec(r.sql))) { var k = m[1].toLowerCase(); if (o.indexOf(k) < 0) o.push(k); } });
+  return o.sort(function(a, b) { var A = { app_id: 0, schema: 9 }; return (A[a] === undefined ? 5 : A[a]) - (A[b] === undefined ? 5 : A[b]); });
+}
+function wfVal(j, k) {
+  var v = ((wf.vals[j] || {})[k]), meta = WF_META[j] || {};
+  if (v === undefined || v === "") { if (k === "schema" && meta.schema) return meta.schema; return ""; }
+  v = String(v).trim();
+  if (k === "app_id" && meta.idPrefix) {
+    var m = /^(?:([A-Za-z]{2,10})-?)?0*(\d+)$/.exec(v);
+    if (m && (!m[1] || (m[1] + "-").toUpperCase() === meta.idPrefix.toUpperCase())) {
+      var w = meta.idWidth || m[2].length; v = meta.idPrefix + (m[2].length >= w ? m[2] : ("0".repeat(w) + m[2]).slice(-w));
+    }
+  }
+  return v;
+}
+function wfResolve(r) {
+  if (wf.edits[r.id] !== undefined) return wf.edits[r.id];
+  return r.sql.replace(/\{([a-z_][\w]*)\}/gi, function(m, k) { var v = wfVal(r.journey, k.toLowerCase()); return v === "" ? m : k.toLowerCase() === "schema" ? v : v.replace(/'/g, "''"); });
+}
+function wfMissing(r) { var o = []; var re = /\{([a-z_][\w]*)\}/gi, m; while ((m = re.exec(r.sql))) { var k = m[1].toLowerCase(); if (wfVal(r.journey, k) === "" && o.indexOf(k) < 0) o.push(k); } return o; }
+function wfTables(sql) { var o = [], re = /\b(?:from|join)\s+([A-Za-z_{][\w.{}$#]*)/gi, m; while ((m = re.exec(sql))) if (o.indexOf(m[1]) < 0) o.push(m[1]); return o; }
+function wfChecks(r) {
+  var c = [], s = r.sql;
+  if (/^\s*select\b/i.test(s) && !/\bwhere\b/i.test(s) && !/\b(fetch\s+first|rownum)\b/i.test(s)) c.push({ k: "nowhere", t: "whole table", tip: "No WHERE condition: returns every row of the table. Add a filter, or FETCH FIRST 100 ROWS ONLY, on large tables." });
+  var meta = WF_META[r.journey] || {};
+  if (meta.schema && wfTables(s).some(function(t) { return t.indexOf(".") < 0; })) c.push({ k: "noschema", t: "no schema", tip: "This table has no schema prefix, so it runs in whatever schema you are logged in to; the Schema field does not change it. Write it as {schema}.table to follow the Schema field." });
+  if (/^\s*(update|delete|insert|merge)\b/i.test(s)) c.push({ k: "dml", t: "changes data", tip: "This statement changes data. Check the WHERE condition before running it." });
+  return c;
+}
+function wfLabel(k) { return WF_PARAM_LABEL[k] || k.replace(/_/g, " ").replace(/\b\w/g, function(c) { return c.toUpperCase(); }); }
+
+/* ── SQL with colours, and the filled-in values marked ── */
+function wfHlSql(r) {
+  var sql = wf.edits[r.id] !== undefined ? wf.edits[r.id] : r.sql, out = "", i = 0, n = sql.length;
+  function ph(text) {
+    return escapeHtml(text).replace(/\{([a-z_][\w]*)\}/gi, function(m, k) {
+      var v = wf.edits[r.id] !== undefined ? "" : wfVal(r.journey, k.toLowerCase());
+      return v === "" ? '<mark class="wf-pv empty" title="Fill ' + escapeHtml(wfLabel(k.toLowerCase())) + ' above">' + m + '</mark>' : '<mark class="wf-pv" title="' + escapeHtml(wfLabel(k.toLowerCase())) + '">' + escapeHtml(v) + '</mark>';
+    });
+  }
+  while (i < n) {
+    var c = sql.charAt(i), j;
+    if (c === "-" && sql.charAt(i + 1) === "-") { j = sql.indexOf("\n", i); if (j < 0) j = n; out += '<span class="wf-c">' + escapeHtml(sql.slice(i, j)) + '</span>'; i = j; }
+    else if (c === "'") { j = i + 1; while (j < n && !(sql.charAt(j) === "'" && sql.charAt(j + 1) !== "'")) { if (sql.charAt(j) === "'" ) j++; j++; } j = Math.min(n, j + 1); out += '<span class="wf-s">' + ph(sql.slice(i, j)) + '</span>'; i = j; }
+    else if (c === "{") { j = sql.indexOf("}", i); if (j < 0) j = n - 1; out += ph(sql.slice(i, j + 1)); i = j + 1; }
+    else if (/[A-Za-z_]/.test(c)) { j = i; while (j < n && /[\w$#]/.test(sql.charAt(j))) j++; var wd = sql.slice(i, j); out += WF_SQL_KW.test(wd) ? '<span class="wf-k">' + wd + '</span>' : escapeHtml(wd); i = j; }
+    else if (/\d/.test(c)) { j = i; while (j < n && /[\d.]/.test(sql.charAt(j))) j++; out += '<span class="wf-n">' + sql.slice(i, j) + '</span>'; i = j; }
+    else { out += escapeHtml(c); i++; }
+  }
+  return out;
+}
+
+/* ── Rendering ── */
+var wfView = document.getElementById("wfView");
+function wfSetMode(on) {
+  wf.on = on; wfSaveUi();
+  document.getElementById("dbModeSaved").classList.toggle("active", !on);
+  document.getElementById("dbModeWf").classList.toggle("active", on);
+  document.getElementById("dbModeSaved").setAttribute("aria-selected", String(!on));
+  document.getElementById("dbModeWf").setAttribute("aria-selected", String(on));
+  document.getElementById("dbSavedView").hidden = on;
+  wfView.hidden = !on;
+  document.getElementById("dbExpandAllBtn").style.visibility = on ? "hidden" : "";
+  if (currentSection === "db") document.querySelector("main .content").classList.toggle("is-wide", on);
+  if (searchInput) searchInput.placeholder = on ? "Search tables, sections, SQL…" : (SECTION_CONFIGS.db && SECTION_CONFIGS.db.placeholder) || searchInput.placeholder;
+  if (on) wfRender(); else renderDB();
+}
+function wfPick() {
+  var js = wfJourneys();
+  if (js.indexOf(wf.journey) < 0) wf.journey = js[0] || "";
+  var sts = wfUniq(wfRowsOf(wf.journey), "stage");
+  if (sts.indexOf(wf.stage) < 0) wf.stage = sts[0] || "";
+  var tabs = wfUniq(wfRowsOf(wf.journey, wf.stage), "tab");
+  if (tabs.indexOf(wf.tab) < 0) wf.tab = tabs[0] || "";
+  return { js: js, sts: sts, tabs: tabs };
+}
+function wfId(s) { return "wf-" + String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+
+function wfQueryHtml(r, label) {
+  var ed = wf.editing[r.id], miss = wfMissing(r), checks = wfChecks(r), tables = wfTables(wfResolve(r));
+  var h = '<div class="wf-q' + (ed ? ' editing' : '') + (wf.flash === "q" + r.id ? ' flash' : '') + '" id="wf-q-' + r.id + '">' +
+    '<div class="wf-q-head">' +
+      (label ? '<span class="wf-q-name">' + highlightText(label, dbState.query) + '</span>' : '') +
+      tables.slice(0, 2).map(function(t) { return '<button class="wf-table" data-wf="copy-table" data-id="' + r.id + '" data-t="' + escapeHtml(t) + '" title="Copy the table name">' + highlightText(t, dbState.query) + '</button>'; }).join("") +
+      checks.map(function(c) { return '<span class="wf-flag wf-flag-' + c.k + '" title="' + escapeHtml(c.tip) + '">' + c.t + '</span>'; }).join("") +
+      (wf.edits[r.id] !== undefined && !ed ? '<span class="wf-flag wf-flag-edited" title="Changed here; Reset brings back the saved query">edited</span>' : '') +
+      '<span class="wf-q-act">' +
+        (ed ? '<button class="action-pill copy-btn" data-wf="copy-edit" data-id="' + r.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CLIPBOARD_SVG + '</svg><span>Copy</span></button>' +
+              '<button class="action-pill edit-copy-btn" data-wf="keep" data-id="' + r.id + '" title="Use this text until you reset or reload">Done</button>' +
+              '<button class="action-pill edit-copy-btn" data-wf="save" data-id="' + r.id + '" title="Store this change in the workflow (IDs become placeholders again)">Save to tree</button>' +
+              '<button class="action-pill edit-copy-btn" data-wf="cancel" data-id="' + r.id + '">Cancel</button>'
+            : '<button class="action-pill copy-btn" data-wf="copy" data-id="' + r.id + '" aria-label="Copy SQL' + (label ? ' for ' + escapeHtml(label) : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CLIPBOARD_SVG + '</svg><span>Copy</span></button>' +
+              '<button class="action-pill edit-copy-btn" data-wf="edit" data-id="' + r.id + '" title="Change the WHERE condition or anything else, then copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Edit</span></button>' +
+              (wf.edits[r.id] !== undefined ? '<button class="action-pill edit-copy-btn" data-wf="reset" data-id="' + r.id + '">Reset</button>' : '')) +
+      '</span></div>' +
+    (ed ? '<textarea class="wf-ta" data-id="' + r.id + '" spellcheck="false" aria-label="SQL to edit">' + escapeHtml(wfResolve(r)) + '</textarea>'
+        : '<pre class="wf-sql"><code>' + wfHlSql(r) + '</code></pre>') +
+    (miss.length && !ed && wf.edits[r.id] === undefined ? '<p class="wf-miss">Fill ' + miss.map(function(k) { return '<b>' + escapeHtml(wfLabel(k)) + '</b>'; }).join(" and ") + ' above to complete this query.</p>' : '') +
+    (r.notes ? '<p class="wf-notes">' + highlightText(r.notes, dbState.query) + '</p>' : '') +
+  '</div>';
+  return h;
+}
+
+function wfSectionHtml(tabRows, sec) {
+  var rows = tabRows.filter(function(r) { return (r.section || "") === sec; });
+  var own = rows.filter(function(r) { return !r.subsection; }), subs = wfUniq(rows.filter(function(r) { return r.subsection; }), "subsection");
+  var id = wfId(wf.journey + "-" + wf.stage + "-" + wf.tab + "-" + sec);
+  var h = '<section class="wf-sec' + (wf.flash === id ? ' flash' : '') + '" id="' + id + '" aria-label="' + escapeHtml(sec || wf.tab) + '">' +
+    '<div class="wf-sec-head"><h4>' + highlightText(sec || "Tab queries", dbState.query) + '</h4><span class="wf-count">' + rows.length + ' quer' + (rows.length === 1 ? 'y' : 'ies') + '</span>' +
+      (rows.length > 1 ? '<button class="la-btn la-btn-sm" data-wf="copy-sec" data-sec="' + escapeHtml(sec) + '" title="Copy every query in this section as one script">' + LA_ICON.copy + 'Copy section</button>' : '') + '</div>';
+  own.forEach(function(r) { h += wfQueryHtml(r, r.name && r.name !== sec ? r.name : ""); });
+  subs.forEach(function(sub) {
+    var sr = rows.filter(function(r) { return r.subsection === sub; }), sid = wfId(id + "-" + sub);
+    h += '<div class="wf-sub' + (wf.flash === sid ? ' flash' : '') + '" id="' + sid + '"><div class="wf-sub-head"><span class="wf-sub-dot" aria-hidden="true"></span><h5>' + highlightText(sub, dbState.query) + '</h5></div>';
+    sr.forEach(function(r) { h += wfQueryHtml(r, r.name && r.name !== sub ? r.name : ""); });
+    h += '</div>';
+  });
+  return h + '</section>';
+}
+
+function wfTreeHtml() {
+  var h = '<nav class="wf-tree" aria-label="Workflow tree">';
+  wfJourneys().forEach(function(j) {
+    var jr = wfRowsOf(j), sts = wfUniq(jr, "stage");
+    h += '<details class="wf-tj"' + (j === wf.journey ? ' open' : '') + '><summary><b>' + escapeHtml(j) + '</b><span class="wf-count">' + jr.length + '</span></summary>';
+    sts.forEach(function(st) {
+      var sr = wfRowsOf(j, st), tabs = wfUniq(sr, "tab");
+      var inner = tabs.map(function(tb) {
+        var tr = wfRowsOf(j, st, tb), secs = wfUniq(tr, "section"), on = j === wf.journey && st === wf.stage && tb === wf.tab;
+        return '<li><button class="wf-tn wf-tn-tab' + (on ? ' on' : '') + '" data-wf="go" data-j="' + escapeHtml(j) + '" data-st="' + escapeHtml(st) + '" data-tab="' + escapeHtml(tb) + '">' + escapeHtml(tb) + '</button>' +
+          '<ul>' + secs.map(function(sc) {
+            var subs = wfUniq(tr.filter(function(r) { return r.section === sc && r.subsection; }), "subsection");
+            return '<li><button class="wf-tn" data-wf="go" data-j="' + escapeHtml(j) + '" data-st="' + escapeHtml(st) + '" data-tab="' + escapeHtml(tb) + '" data-sec="' + escapeHtml(sc) + '">' + escapeHtml(sc || "Tab queries") + '</button>' +
+              (subs.length ? '<ul>' + subs.map(function(sb) { return '<li><button class="wf-tn wf-tn-sub" data-wf="go" data-j="' + escapeHtml(j) + '" data-st="' + escapeHtml(st) + '" data-tab="' + escapeHtml(tb) + '" data-sec="' + escapeHtml(sc) + '" data-sub="' + escapeHtml(sb) + '">' + escapeHtml(sb) + '</button></li>'; }).join("") + '</ul>' : '') + '</li>';
+          }).join("") + '</ul></li>';
+      }).join("");
+      h += st ? '<details class="wf-ts"' + (j === wf.journey && st === wf.stage ? ' open' : '') + '><summary>' + escapeHtml(st) + '</summary><ul>' + inner + '</ul></details>' : '<ul>' + inner + '</ul>';
+    });
+    h += '</details>';
+  });
+  return h + '</nav>';
+}
+
+function wfEmptyHtml() {
+  return '<div class="wf-empty la-card"><h3 class="la-h">Keep your queries by workflow</h3>' +
+    '<p>Arrange the queries you use by <b>journey › stage › tab › section › subsection</b>, the way the application screens are laid out. Type the application ID once and every query is ready to copy.</p>' +
+    '<ol><li><b>Paste your existing notes</b>, for example your Notepad++ file. Lines marked <code>(STAGE)</code>, <code>(TAB)</code>, <code>(Section)</code> and <code>(Sub Section)</code> become the tree, and the <code>select</code> lines under them become the queries.</li>' +
+    '<li>Or keep them in <b>Excel</b>: a sheet with the columns Journey, Stage, Tab, Section, Subsection, Name, SQL and Notes, loaded with Load File at the top of the page.</li></ol>' +
+    '<div class="la-actions"><button class="la-btn tt-btn-main" data-wf="import">Paste or open a text file</button><button class="la-btn" data-wf="template">Download the Excel layout</button><button class="la-btn" data-wf="example">Show an example</button></div></div>';
+}
+
+function wfRender() {
+  if (!wf.on) return;
+  if (!WF_DATA.length) { wfView.innerHTML = wfEmptyHtml() + wfImportHtml(); dbResultsMeta.textContent = ""; return; }
+  var P = wfPick(), q = (dbState.query || "").toLowerCase(), h = "";
+  var jRows = wfRowsOf(wf.journey), params = wfParams(jRows);
+  /* top: journey, stage, actions */
+  h += '<div class="wf-top">' +
+    '<div class="wf-pickers">' +
+      (P.js.length > 1 ? '<label class="tt-field">Journey <select id="wfJourney">' + P.js.map(function(j) { return '<option' + (j === wf.journey ? ' selected' : '') + '>' + escapeHtml(j) + '</option>'; }).join("") + '</select></label>' : '<span class="wf-jname">' + escapeHtml(wf.journey) + '</span>') +
+      (P.sts.length > 1 || P.sts[0] ? '<div class="wf-stages" role="group" aria-label="Stage">' + P.sts.map(function(st) { return '<button class="wf-stage' + (st === wf.stage ? ' on' : '') + '" data-wf="stage" data-st="' + escapeHtml(st) + '" aria-pressed="' + (st === wf.stage) + '">' + escapeHtml(st || "No stage") + '</button>'; }).join('<span class="wf-arrow" aria-hidden="true">›</span>') + '</div>' : '') +
+    '</div>' +
+    '<div class="wf-top-act">' +
+      '<details class="tt-menu wf-menu"><summary class="la-btn">Manage</summary><div class="tt-menu-list" role="menu">' +
+        '<button role="menuitem" data-wf="import">Add or replace from text <small>paste / .txt</small></button>' +
+        '<button role="menuitem" data-wf="excel">Download as Excel <small>to maintain</small></button>' +
+        '<button role="menuitem" data-wf="copy-journey">Copy the whole journey <small>' + jRows.length + ' queries</small></button>' +
+        '<hr><button role="menuitem" data-wf="check">Check the queries</button>' +
+        '<button role="menuitem" data-wf="clear-j">Remove this journey</button>' +
+      '</div></details></div>' +
+  '</div>';
+  /* parameters */
+  if (params.length) {
+    var meta = WF_META[wf.journey] || {};
+    h += '<div class="wf-params" role="group" aria-label="Values used in the queries">' + params.map(function(k) {
+      var v = (wf.vals[wf.journey] || {})[k] || "", res = wfVal(wf.journey, k);
+      var ph = k === "app_id" ? (meta.idPrefix ? meta.idPrefix + "…, or just the number" : "Application ID") : k === "schema" ? meta.schema || "schema" : (meta.examples && meta.examples[k] ? "e.g. " + meta.examples[k] : "value");
+      return '<label class="wf-param' + (res === "" ? ' empty' : '') + '"><span>' + escapeHtml(wfLabel(k)) + '</span><input type="text" data-wf-param="' + k + '" value="' + escapeHtml(v) + '" placeholder="' + escapeHtml(ph) + '" spellcheck="false" autocomplete="off">' +
+        (k === "app_id" && v && res !== v ? '<small class="wf-param-res">' + escapeHtml(res) + '</small>' : '') + '</label>';
+    }).join("") + '<button class="la-btn la-btn-sm" data-wf="clear-vals" title="Clear the values">Clear</button></div>';
+  }
+  h += '<div class="wf-body"><aside class="wf-side"><details class="wf-side-box"' + (window.innerWidth > 900 || wf.treeOpen ? ' open' : '') + '><summary>Tree</summary>' + wfTreeHtml() + '</details></aside><div class="wf-main">';
+  if (q) {
+    /* search across every journey */
+    var hits = WF_DATA.filter(function(r) { return [r.journey, r.stage, r.tab, r.section, r.subsection, r.name, r.sql, r.notes].join("\n").toLowerCase().indexOf(q) > -1 || wfResolve(r).toLowerCase().indexOf(q) > -1; });
+    dbResultsMeta.textContent = hits.length + " quer" + (hits.length === 1 ? "y" : "ies") + " match “" + dbState.query + "”";
+    h += hits.length ? hits.slice(0, 150).map(function(r) {
+      return '<div class="wf-hit"><button class="wf-crumb" data-wf="go" data-j="' + escapeHtml(r.journey) + '" data-st="' + escapeHtml(r.stage || "") + '" data-tab="' + escapeHtml(r.tab) + '" data-sec="' + escapeHtml(r.section || "") + '" data-sub="' + escapeHtml(r.subsection || "") + '" data-q="1">' +
+        [r.journey, r.stage, r.tab, r.section, r.subsection].filter(Boolean).map(function(x) { return highlightText(x, dbState.query); }).join(' <span aria-hidden="true">›</span> ') + '</button>' + wfQueryHtml(r, "") + '</div>';
+    }).join("") + (hits.length > 150 ? '<p class="la-hint">Showing 150 of ' + hits.length + '. Type more to narrow down.</p>' : '')
+      : '<div class="empty-state" role="status"><p class="empty-state__title">No queries match “' + escapeHtml(dbState.query) + '”</p><p class="empty-state__sub">Search looks at journey, tab, section and subsection names, table names and the SQL.</p></div>';
+  } else {
+    var tabRows = wfRowsOf(wf.journey, wf.stage, wf.tab);
+    dbResultsMeta.textContent = jRows.length + " quer" + (jRows.length === 1 ? "y" : "ies") + " in " + wf.journey;
+    h += '<div class="wf-tabs" role="tablist" aria-label="Tabs">' + P.tabs.map(function(tb) {
+      var n = wfRowsOf(wf.journey, wf.stage, tb).length;
+      return '<button class="wf-tab' + (tb === wf.tab ? ' on' : '') + '" role="tab" aria-selected="' + (tb === wf.tab) + '" data-wf="tab" data-tab="' + escapeHtml(tb) + '">' + escapeHtml(tb) + ' <span class="wf-count">' + n + '</span></button>';
+    }).join("") + '</div>';
+    h += '<div class="wf-tabbar"><span class="wf-path">' + [wf.journey, wf.stage, wf.tab].filter(Boolean).map(escapeHtml).join(' <span aria-hidden="true">›</span> ') + '</span>' +
+      '<button class="la-btn la-btn-sm" data-wf="copy-tab">' + LA_ICON.copy + 'Copy all ' + tabRows.length + ' in this tab</button></div>';
+    h += '<div class="wf-secs" role="tabpanel">' + wfUniq(tabRows, "section").map(function(sec) { return wfSectionHtml(tabRows, sec); }).join("") + '</div>';
+  }
+  h += '</div></div>';
+  var focus = document.activeElement, fk = focus && focus.getAttribute && focus.getAttribute("data-wf-param"), pos = fk ? focus.selectionStart : 0;
+  wfView.innerHTML = h + '<div id="wfImportBox"></div>';
+  if (fk) { var el = wfView.querySelector('[data-wf-param="' + fk + '"]'); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
+}
+
+/* Only the SQL blocks change when a value is typed, so the cursor stays put */
+function wfRefreshSql() {
+  wfView.querySelectorAll(".wf-q").forEach(function(div) {
+    var id = +div.id.slice(5), r = WF_DATA.filter(function(x) { return x.id === id; })[0];
+    if (!r || wf.editing[id]) return;
+    var code = div.querySelector(".wf-sql code"); if (code) code.innerHTML = wfHlSql(r);
+    var miss = wfMissing(r), p = div.querySelector(".wf-miss");
+    if (!miss.length && p) p.remove();
+    else if (miss.length) { var html = 'Fill ' + miss.map(function(k) { return '<b>' + escapeHtml(wfLabel(k)) + '</b>'; }).join(" and ") + ' above to complete this query.'; if (p) p.innerHTML = html; else { p = document.createElement("p"); p.className = "wf-miss"; p.innerHTML = html; div.querySelector(".wf-sql").after(p); } }
+  });
+  wfView.querySelectorAll(".wf-param").forEach(function(l) {
+    var k = l.querySelector("input").getAttribute("data-wf-param"), v = l.querySelector("input").value, res = wfVal(wf.journey, k);
+    l.classList.toggle("empty", res === "");
+    var sm = l.querySelector(".wf-param-res");
+    if (k === "app_id" && v && res !== v.trim()) { if (!sm) { sm = document.createElement("small"); sm.className = "wf-param-res"; l.appendChild(sm); } sm.textContent = res; } else if (sm) sm.remove();
+  });
+}
+
+/* ── Copy ── */
+function wfScript(rows, title) {
+  var miss = {}, out = ["-- " + title], last = "";
+  rows.forEach(function(r) {
+    wfMissing(r).forEach(function(k) { if (wf.edits[r.id] === undefined) miss[k] = 1; });
+    var path = [r.tab, r.section, r.subsection].filter(Boolean).join(" › ");
+    if (path !== last) { out.push("", "-- " + path); last = path; }
+    else out.push("");
+    if (r.name && r.name !== (r.subsection || r.section)) out.push("-- " + r.name);
+    var s = wfResolve(r).replace(/\s+$/, "");
+    out.push(/;$/.test(s) ? s : s + ";");
+  });
+  return { text: out.join("\n") + "\n", miss: Object.keys(miss) };
+}
+function wfCopy(text, what, miss) {
+  writeClipboard(text, function() {
+    showToast(miss && miss.length ? what + " copied, but " + miss.map(wfLabel).join(" and ") + (miss.length > 1 ? " are" : " is") + " still empty" : what + " copied", miss && miss.length ? 4000 : 2000);
+  });
+}
+
+/* ── Import panel (paste or .txt) ── */
+function wfImportHtml() { return '<div id="wfImportBox"></div>'; }
+function wfOpenImport() {
+  var box = document.getElementById("wfImportBox");
+  box.innerHTML = '<section class="la-card wf-import" aria-label="Import queries from text"><h3 class="la-h">Add queries from text <small>paste your notes, or open a .txt file</small></h3>' +
+    '<textarea id="wfImpText" class="wf-ta wf-imp-ta" spellcheck="false" placeholder="HOME LOAN&#10;    LEAD CAPTURE (STAGE)&#10;        DEAL INFO (TAB)&#10;            Sourcing Info (Section)&#10;                select * from app_uat.sourcing_info where pid=\'HLOS-0000000000004041\';"></textarea>' +
+    '<div class="la-actions"><button class="la-btn" data-wf="imp-file">Open .txt file</button><input type="file" id="wfImpFile" accept=".txt,.sql,.text,text/plain" hidden>' +
+      '<label class="tt-check"><input type="checkbox" id="wfImpReplace" checked> Replace journeys with the same name</label>' +
+      '<span class="wf-imp-sp"></span><button class="la-btn" data-wf="imp-cancel">Cancel</button><button class="la-btn tt-btn-main" data-wf="imp-preview">Preview</button></div>' +
+    '<div id="wfImpPrev"></div></section>';
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(function() { var t = document.getElementById("wfImpText"); if (t) t.focus(); }, 200);
+}
+function wfPreview() {
+  var rows = wfParseText(document.getElementById("wfImpText").value), box = document.getElementById("wfImpPrev");
+  if (!rows.length) { box.innerHTML = '<p class="fs-warn">No queries found. Each query should start with select, with, update, insert or delete.</p>'; return; }
+  var js = wfUniq(rows, "journey"), tabs = wfUniq(rows, "tab"), secs = rows.filter(function(r, i, a) { return a.findIndex(function(x) { return x.tab === r.tab && x.section === r.section; }) === i; }).length;
+  var meta = {}, ids = 0; rows.forEach(function(r) { var s = wfTemplate(r.sql, meta); if (/\{app_id\}/.test(s)) ids++; });
+  var h = '<div class="wf-prev"><p><b>' + rows.length + '</b> queries in <b>' + js.length + '</b> journey' + (js.length > 1 ? 's' : '') + ' (' + js.map(escapeHtml).join(", ") + '), <b>' + tabs.length + '</b> tabs, <b>' + secs + '</b> sections.' +
+    (ids ? ' <b>' + ids + '</b> use an application ID' + (meta.idPrefix ? ' (' + escapeHtml(meta.idPrefix) + '…)' : '') + '; it will be filled from the Application ID box.' : '') + '</p><ul class="wf-prev-list">';
+  rows.slice(0, 60).forEach(function(r) { h += '<li><span>' + [r.stage, r.tab, r.section, r.subsection].filter(Boolean).map(escapeHtml).join(" › ") + '</span><code>' + escapeHtml(laTrunc(r.sql.replace(/\s+/g, " "), 90)) + '</code></li>'; });
+  h += (rows.length > 60 ? '<li class="la-hint">+' + (rows.length - 60) + ' more</li>' : '') + '</ul><div class="la-actions"><button class="la-btn tt-btn-main" data-wf="imp-add">Add these ' + rows.length + ' queries</button></div></div>';
+  box.innerHTML = h;
+  wf.pending = rows;
+}
+
+/* ── Excel out ── */
+function wfToRows(rows) { return rows.map(function(r) { return { Journey: r.journey, Stage: r.stage || "", Tab: r.tab, Section: r.section || "", Subsection: r.subsection || "", Name: r.name || "", SQL: r.sql, Notes: r.notes || "" }; }); }
+function wfDownloadExcel(rows, name) {
+  var wb = XLSX.utils.book_new(), ws = XLSX.utils.json_to_sheet(wfToRows(rows), { header: ["Journey", "Stage", "Tab", "Section", "Subsection", "Name", "SQL", "Notes"] });
+  ws["!cols"] = [{ wch: 14 }, { wch: 16 }, { wch: 16 }, { wch: 22 }, { wch: 22 }, { wch: 22 }, { wch: 80 }, { wch: 30 }];
+  XLSX.utils.book_append_sheet(wb, ws, "Workflow Queries");
+  var js = wfUniq(rows, "journey"), set = XLSX.utils.json_to_sheet(js.map(function(j) { var m = WF_META[j] || {}; return { Journey: j, "ID prefix": m.idPrefix || "", "ID digits": m.idWidth || "", Schema: m.schema || "" }; }), { header: ["Journey", "ID prefix", "ID digits", "Schema"] });
+  set["!cols"] = [{ wch: 18 }, { wch: 12 }, { wch: 10 }, { wch: 18 }];
+  XLSX.utils.book_append_sheet(wb, set, "Workflow Settings");
+  var help = XLSX.utils.aoa_to_sheet([["Queries by workflow"], [""],
+    ["One row per query. Journey, Tab and SQL are required; Stage, Section and Subsection are optional."],
+    ["Write IDs as {app_id}: the Application ID box fills it in (typing 4041 gives the full ID). Other values like {f_key} get their own box."],
+    ["{schema}. in front of a table name follows the Schema box, so one change switches UAT and production."],
+    ["Real IDs such as 'HLOS-0000000000004041' are also accepted; they are turned into {app_id} when loaded."],
+    ["Workflow Settings: per journey, the ID prefix and number of digits (HLOS- and 16 make 4041 into HLOS-0000000000004041) and the default schema."],
+    ["Load this file with Load File at the top of the page."]]);
+  help["!cols"] = [{ wch: 110 }];
+  XLSX.utils.book_append_sheet(wb, help, "How to use");
+  dsDownloadBlob(new Blob([XLSX.write(wb, { bookType: "xlsx", type: "array" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), name);
+}
+
+/* ── Example ── */
+function wfExample() {
+  return wfParseText([
+    "SAMPLE JOURNEY",
+    "    APPLICATION (STAGE)",
+    "        CUSTOMER (TAB)",
+    "            Basic Details (Section)",
+    "                select * from app_schema.applicant_basic where app_id='APP-0000000000000123';",
+    "            Contact (Section)",
+    "                Address (Sub Section)",
+    "                    select * from app_schema.applicant_address where f_key='5501';",
+    "                Phone and Email (Sub Section)",
+    "                    select * from app_schema.applicant_contact where f_key='5501';",
+    "        DOCUMENTS (TAB)",
+    "            Uploaded (Section)",
+    "                select * from app_schema.document_upload where app_id='APP-0000000000000123';",
+    "    APPROVAL (STAGE)",
+    "        DECISION (TAB)",
+    "            Decision History (Section)",
+    "                select * from app_schema.action_history where app_id='APP-0000000000000123' order by action_date desc;"
+  ].join("\n"));
+}
+
+/* ── Events ── */
+document.getElementById("dbModeSaved").addEventListener("click", function() { wfSetMode(false); });
+document.getElementById("dbModeWf").addEventListener("click", function() { wfSetMode(true); });
+wfView.addEventListener("input", function(e) {
+  var t = e.target, k = t.getAttribute && t.getAttribute("data-wf-param");
+  if (k) {
+    (wf.vals[wf.journey] = wf.vals[wf.journey] || {})[k] = t.value;
+    wfSaveVals(); wfRefreshSql();
+  } else if (t.classList && t.classList.contains("wf-ta") && t.hasAttribute("data-id")) {
+    t.style.height = "auto"; t.style.height = Math.min(600, t.scrollHeight + 4) + "px";
+  }
+});
+wfView.addEventListener("toggle", function(e) { if (e.target.classList && e.target.classList.contains("wf-side-box") && window.innerWidth <= 900) wf.treeOpen = e.target.open; }, true);
+wfView.addEventListener("change", function(e) {
+  if (e.target.id === "wfJourney") { wf.journey = e.target.value; wf.stage = ""; wf.tab = ""; wfSaveUi(); wfRender(); }
+  else if (e.target.id === "wfImpFile") {
+    var f = e.target.files[0]; if (!f) return;
+    f.arrayBuffer().then(function(b) { document.getElementById("wfImpText").value = laDecode(b); wfPreview(); });
+  }
+});
+wfView.addEventListener("click", function(e) {
+  var b = e.target.closest("[data-wf]"); if (!b) return;
+  var a = b.getAttribute("data-wf"), id = +b.getAttribute("data-id"), r = id ? WF_DATA.filter(function(x) { return x.id === id; })[0] : null;
+  var menu = b.closest(".wf-menu"); if (menu) menu.open = false;
+  if (a === "stage") { wf.stage = b.getAttribute("data-st"); wf.tab = ""; wfSaveUi(); wfRender(); }
+  else if (a === "tab") { wf.tab = b.getAttribute("data-tab"); wfSaveUi(); wfRender(); }
+  else if (a === "go") {
+    wf.journey = b.getAttribute("data-j"); wf.stage = b.getAttribute("data-st"); wf.tab = b.getAttribute("data-tab");
+    var sec = b.getAttribute("data-sec"), sub = b.getAttribute("data-sub");
+    if (b.hasAttribute("data-q")) { dbState.query = ""; searchInput.value = ""; updateClearBtn(); }
+    var target = sec !== null ? wfId(wf.journey + "-" + wf.stage + "-" + wf.tab + "-" + sec) : "";
+    if (sub) target = wfId(target + "-" + sub);
+    wf.flash = target; wfSaveUi(); wfRender(); wf.flash = "";
+    var el = target && document.getElementById(target);
+    (el || wfView.querySelector(".wf-tabs") || wfView).scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  else if (a === "copy") { wfCopy(wfResolve(r), "Query", wf.edits[r.id] === undefined ? wfMissing(r) : []); var bt = b; bt.classList.add("is-copied"); setTimeout(function() { bt.classList.remove("is-copied"); }, 1200); }
+  else if (a === "copy-table") { var tb = b.getAttribute("data-t").replace(/\{schema\}/i, wfVal(r.journey, "schema") || "{schema}"); writeClipboard(tb, function() { showToast("Copied " + tb); }); }
+  else if (a === "edit") { wf.editing[id] = true; wfRender(); var ta = wfView.querySelector('.wf-ta[data-id="' + id + '"]'); if (ta) { ta.style.height = Math.min(600, ta.scrollHeight + 4) + "px"; ta.focus(); } }
+  else if (a === "copy-edit" || a === "keep") {
+    var t2 = wfView.querySelector('.wf-ta[data-id="' + id + '"]').value;
+    wf.edits[id] = t2;
+    if (a === "copy-edit") wfCopy(t2, "Edited query");
+    if (a === "keep") { delete wf.editing[id]; wfRender(); }
+  }
+  else if (a === "save") {
+    var t3 = wfView.querySelector('.wf-ta[data-id="' + id + '"]').value, meta = WF_META[r.journey] = WF_META[r.journey] || {};
+    var cur = wfVal(r.journey, "app_id"), sch = wfVal(r.journey, "schema");
+    if (cur) t3 = t3.split("'" + cur + "'").join("'{app_id}'");
+    r.sql = wfTemplate(t3, meta);
+    if (sch) r.sql = r.sql.replace(new RegExp("(\\b(?:from|join|into|update)\\s+)" + sch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\.", "gi"), "$1{schema}.");
+    delete wf.editing[id]; delete wf.edits[id]; wfSaveData(); wfRender(); showToast("Saved to the workflow in this browser. Use Save Data or Download as Excel to share it.", 3500);
+  }
+  else if (a === "cancel") { delete wf.editing[id]; wfRender(); }
+  else if (a === "reset") { delete wf.edits[id]; wfRender(); }
+  else if (a === "copy-sec") { var rs = wfRowsOf(wf.journey, wf.stage, wf.tab).filter(function(x) { return (x.section || "") === b.getAttribute("data-sec"); }); var sc = wfScript(rs, [wf.journey, wf.stage].filter(Boolean).join(" › ")); wfCopy(sc.text, rs.length + " queries", sc.miss); }
+  else if (a === "copy-tab") { var rt = wfRowsOf(wf.journey, wf.stage, wf.tab), st2 = wfScript(rt, [wf.journey, wf.stage].filter(Boolean).join(" › ")); wfCopy(st2.text, rt.length + " queries", st2.miss); }
+  else if (a === "copy-journey") { var rj = wfRowsOf(wf.journey), sj = wfScript(rj, wf.journey); wfCopy(sj.text, rj.length + " queries", sj.miss); }
+  else if (a === "clear-vals") { wf.vals[wf.journey] = {}; wfSaveVals(); wfRender(); }
+  else if (a === "import") wfOpenImport();
+  else if (a === "imp-file") document.getElementById("wfImpFile").click();
+  else if (a === "imp-cancel") document.getElementById("wfImportBox").innerHTML = "";
+  else if (a === "imp-preview") wfPreview();
+  else if (a === "imp-add") {
+    var js = wfIngest(wf.pending || [], document.getElementById("wfImpReplace").checked);
+    wf.journey = js[0]; wf.stage = ""; wf.tab = ""; wf.pending = null;
+    wfSaveData(); wfSaveUi(); wfRender(); showToast("Added. Kept in this browser; use Save Data to share it with the team.", 3500);
+  }
+  else if (a === "excel") wfDownloadExcel(WF_DATA, "workflow-queries.xlsx");
+  else if (a === "template") wfDownloadExcel(wfIngestCopy(wfExample()), "workflow-queries-layout.xlsx");
+  else if (a === "example") { wfIngest(wfExample(), true); wf.journey = "SAMPLE JOURNEY"; wf.stage = ""; wf.tab = ""; wfSaveData(); wfRender(); }
+  else if (a === "clear-j") {
+    if (b.getAttribute("data-sure") !== "1") { b.setAttribute("data-sure", "1"); b.textContent = "Click again to remove " + wf.journey; var mm = b.closest(".wf-menu"); if (mm) mm.open = true; return; }
+    WF_DATA = WF_DATA.filter(function(x) { return x.journey !== wf.journey; }); delete WF_META[wf.journey]; wf.journey = ""; wfSaveData(); wfRender(); showToast("Journey removed");
+  }
+  else if (a === "check") wfShowChecks();
+});
+function wfIngestCopy(rows) { var meta = {}; rows.forEach(function(r) { r.sql = wfTemplate(r.sql, meta); }); wfTemplateSchema(rows, meta); return rows; }
+function wfShowChecks() {
+  var rows = wfRowsOf(wf.journey), groups = { nowhere: [], noschema: [], dml: [] }, dup = {}, h = "";
+  rows.forEach(function(r) { wfChecks(r).forEach(function(c) { groups[c.k].push(r); }); var k = r.sql.replace(/\s+/g, " ").toLowerCase(); (dup[k] = dup[k] || []).push(r); });
+  var dups = Object.keys(dup).filter(function(k) { return dup[k].length > 1; }).map(function(k) { return dup[k]; });
+  function list(title, tip, arr) { return arr.length ? '<div><div class="la-lbl">' + title + ' (' + arr.length + ')</div><p class="la-hint">' + tip + '</p><ul class="wf-prev-list">' + arr.map(function(r) { return '<li><button class="wf-crumb" data-wf="go" data-j="' + escapeHtml(r.journey) + '" data-st="' + escapeHtml(r.stage || "") + '" data-tab="' + escapeHtml(r.tab) + '" data-sec="' + escapeHtml(r.section || "") + '" data-sub="' + escapeHtml(r.subsection || "") + '">' + [r.tab, r.section, r.subsection].filter(Boolean).map(escapeHtml).join(" › ") + '</button><code>' + escapeHtml(wfTables(r.sql).join(", ")) + '</code></li>'; }).join("") + '</ul></div>' : ""; }
+  h += list("No schema prefix", "These run in the schema you log in with, so changing the Schema box does not move them. Usually fine on one environment; add {schema}. in Excel to make them follow.", groups.noschema);
+  h += list("No WHERE condition", "These return the whole table. Fine for small setup tables; add a filter or FETCH FIRST 100 ROWS ONLY for large ones.", groups.nowhere);
+  h += list("Statements that change data", "Check these carefully before running.", groups.dml);
+  if (dups.length) h += '<div><div class="la-lbl">Same query in more than one place (' + dups.length + ')</div><p class="la-hint">Not wrong, but worth checking that each place really uses the same table.</p><ul class="wf-prev-list">' + dups.map(function(g) { return '<li><span>' + g.map(function(r) { return [r.tab, r.section, r.subsection].filter(Boolean).map(escapeHtml).join(" › "); }).join("<br>") + '</span><code>' + escapeHtml(wfTables(g[0].sql).join(", ")) + '</code></li>'; }).join("") + '</ul></div>';
+  document.getElementById("wfImportBox").innerHTML = '<section class="la-card la-stack wf-import" aria-label="Checks"><div class="la-h-row"><h3 class="la-h">Checks for ' + escapeHtml(wf.journey) + ' <small>' + rows.length + ' queries</small></h3><button class="la-btn la-btn-sm" data-wf="imp-cancel">Close</button></div>' +
+    (h || '<p class="la-empty">Every query has a schema prefix and a WHERE condition, and none are repeated.</p>') + '</section>';
+  document.getElementById("wfImportBox").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+document.addEventListener("click", function(ev) { var m = wfView.querySelector(".wf-menu[open]"); if (m && !m.contains(ev.target)) m.open = false; });
 
 /* ─── Full log file reader ───────────────────────────────────────────── */
 var FV_RH = 20, FV_MAXLEN = 4000;
@@ -9629,17 +10338,26 @@ dsWork.addEventListener("change", async function(e) {
     mainLoadBtn.title = "Showing " + local.name + ", loaded in this browser" + (local.at ? " on " + new Date(local.at).toLocaleString() : "") + ". Click to load another Excel file.";
   }
   var embedded = { faq: FAQ_DATA, db: DB_DATA };
+  var localWf = null;
+  try { localWf = JSON.parse(localStorage.getItem("ohb-wf") || "null"); if (!localWf || !Array.isArray(localWf.rows)) localWf = null; } catch (e) { localWf = null; }
+  function pickWf(fileAt) {
+    var fileHas = typeof WF_DATA !== "undefined" && WF_DATA.length && fileAt !== null;
+    if (localWf && (!fileHas || (localWf.at || 0) > fileAt)) { WF_DATA = localWf.rows; WF_META = localWf.meta || {}; }
+    if (typeof wf !== "undefined" && wf.on) wfSetMode(true);
+  }
   var s = document.createElement("script");
   s.src = "operate-data.js";
   s.onload  = function() {
     /* operate-data.js has overwritten FAQ_DATA / DB_DATA; an Excel loaded in this browser after it was saved wins */
     var savedAt = typeof OHB_SAVED_AT === "number" ? OHB_SAVED_AT : 0;
+    pickWf(savedAt);
     if (local && local.at > savedAt) useLocal();
     else { mainLoadBtn.classList.add("loaded"); mainLoadLabel.textContent = "operate-data.js"; mainLoadBtn.title = "Showing operate-data.js from this folder" + (savedAt ? ", saved " + new Date(savedAt).toLocaleString() : "") + ". Click to load an Excel file."; }
     render();
   };
   s.onerror = function() {
     /* No operate-data.js: the last Excel loaded in this browser, else the built-in examples */
+    pickWf(null);
     if (local) useLocal(); else { FAQ_DATA = embedded.faq; DB_DATA = embedded.db; }
     render();
   };
