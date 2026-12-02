@@ -1073,6 +1073,13 @@
     .top-bar .theme-toggle { position: static; }
     .top-bar .load-excel-btn { font-size: .78rem; padding: .28rem .75rem; }
     .top-bar .load-excel-btn svg { width: 12px; height: 12px; }
+    #mainLoadLabel { display: inline-block; max-width: 13rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+    @media (max-width: 560px) {
+      #mainLoadLabel { max-width: 5.5rem; }
+      .top-bar { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); gap: .4rem; }
+      .top-bar .app-logo__name { font-size: .85rem; }
+    }
+    @media (max-width: 430px) { .top-bar .app-logo__name { display: none; } }
 
     /* ── Section nav pill toggle ─────────────────────────────────────── */
     .section-nav {
@@ -1703,7 +1710,7 @@
     .wf-jname { font-size: 1.15rem; font-weight: 800; color: var(--navy); letter-spacing: .01em; }
     .wf-pickers .tt-field select { font-size: .86rem; font-weight: 700; padding: .35rem .6rem; border: 1.5px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--navy); font-family: var(--font); }
     .wf-stages { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
-    .wf-arrow { color: var(--navy-30); font-weight: 700; }
+    .wf-arrow { color: var(--navy-60); font-weight: 700; }
     .wf-stage {
       font-family: var(--font); font-size: .76rem; font-weight: 700; letter-spacing: .04em; color: var(--navy-60);
       background: var(--surface); border: 1.5px solid var(--border); border-radius: 999px; padding: .3rem .8rem; cursor: pointer;
@@ -1762,16 +1769,28 @@
     .wf-tab.on { color: var(--navy); border-bottom-color: var(--accent); }
     .wf-tab .wf-count { margin-left: .25rem; }
     .wf-tabbar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: space-between; }
+    .wf-main { max-width: 1100px; }
     .wf-path { font-size: .74rem; color: var(--navy-60); font-weight: 600; }
     .wf-secs { display: flex; flex-direction: column; gap: .75rem; }
-    .wf-sec { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: .8rem .9rem; display: flex; flex-direction: column; gap: .6rem; scroll-margin-top: 160px; }
-    .wf-sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-    .wf-sec-head h4 { margin: 0; font-size: .95rem; font-weight: 800; color: var(--navy); }
-    .wf-sec-head .la-btn { margin-left: auto; }
-    .wf-sub { position: relative; margin-left: .4rem; padding-left: 1rem; border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: .45rem; scroll-margin-top: 160px; }
-    .wf-sub-head { display: flex; align-items: center; gap: .45rem; margin-left: -1.38rem; }
-    .wf-sub-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); flex-shrink: 0; }
-    .wf-sub-head h5 { margin: 0; font-size: .82rem; font-weight: 700; color: var(--navy); }
+    .wf-secs { gap: .5rem; }
+    .wf-sec { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; scroll-margin-top: 160px; overflow: hidden; }
+    .wf-sec[open] { border-color: var(--navy-30); }
+    .wf-sec-head, .wf-sub-head { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .wf-sec-head::-webkit-details-marker, .wf-sub-head::-webkit-details-marker { display: none; }
+    .wf-sec-head { padding: .75rem .9rem; }
+    .wf-sec-head:hover, .wf-sub-head:hover { background: var(--navy-06); }
+    .wf-sec-head:focus-visible, .wf-sub-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .wf-chev { width: 14px; height: 14px; flex-shrink: 0; color: var(--navy-60); transition: transform 150ms; }
+    details[open] > summary > .wf-chev { transform: rotate(90deg); color: var(--accent); }
+    .wf-sec-name { font-size: .92rem; font-weight: 800; color: var(--navy); }
+    .wf-sec-copy { margin-left: auto; }
+    .wf-sec-body { display: flex; flex-direction: column; gap: .5rem; padding: 0 .9rem .85rem 2.3rem; }
+    .wf-sub { border-left: 2px solid var(--border); scroll-margin-top: 160px; border-radius: 0 8px 8px 0; }
+    .wf-sub[open] { border-left-color: var(--accent); }
+    .wf-sub-head { padding: .45rem .6rem; border-radius: 0 8px 8px 0; }
+    .wf-sub-name { font-size: .84rem; font-weight: 700; color: var(--navy); }
+    .wf-sub-body { display: flex; flex-direction: column; gap: .45rem; padding: .1rem 0 .4rem .9rem; }
+    @media (max-width: 640px) { .wf-sec-body { padding-left: .9rem; } .wf-sec-copy { margin-left: 0; } }
     .wf-q { border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: .5rem .6rem; display: flex; flex-direction: column; gap: .4rem; min-width: 0; scroll-margin-top: 160px; }
     .wf-q.editing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
     .wf-q-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
@@ -7205,7 +7224,7 @@ document.getElementById("trMask").addEventListener("change", function() { logSta
    ═══════════════════════════════════════════════════════════════════════ */
 if (typeof WF_DATA === "undefined") var WF_DATA = [];
 if (typeof WF_META === "undefined") var WF_META = {};
-var wf = { on: false, journey: "", stage: "", tab: "", edits: {}, editing: {}, vals: {}, flash: "" };
+var wf = { on: false, journey: "", stage: "", tab: "", edits: {}, editing: {}, vals: {}, flash: "", open: {} };
 try { wf.vals = JSON.parse(localStorage.getItem("ohb-wf-vals") || "{}") || {}; } catch (e) { wf.vals = {}; }
 try { var wfUi = JSON.parse(localStorage.getItem("ohb-wf-ui") || "{}") || {}; wf.on = !!wfUi.on; wf.journey = wfUi.journey || ""; wf.stage = wfUi.stage || ""; wf.tab = wfUi.tab || ""; } catch (e) {}
 var WF_LEVELS = ["journey", "stage", "tab", "section", "subsection"];
@@ -7411,81 +7430,52 @@ function wfPick() {
 function wfId(s) { return "wf-" + String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
 function wfQueryHtml(r, label) {
-  var ed = wf.editing[r.id], miss = wfMissing(r), checks = wfChecks(r), tables = wfTables(wfResolve(r));
-  var h = '<div class="wf-q' + (ed ? ' editing' : '') + (wf.flash === "q" + r.id ? ' flash' : '') + '" id="wf-q-' + r.id + '">' +
+  var miss = wfMissing(r), checks = wfChecks(r), tables = wfTables(wfResolve(r));
+  return '<div class="wf-q" id="wf-q-' + r.id + '">' +
     '<div class="wf-q-head">' +
       (label ? '<span class="wf-q-name">' + highlightText(label, dbState.query) + '</span>' : '') +
       tables.slice(0, 2).map(function(t) { return '<button class="wf-table" data-wf="copy-table" data-id="' + r.id + '" data-t="' + escapeHtml(t) + '" title="Copy the table name">' + highlightText(t, dbState.query) + '</button>'; }).join("") +
       checks.map(function(c) { return '<span class="wf-flag wf-flag-' + c.k + '" title="' + escapeHtml(c.tip) + '">' + c.t + '</span>'; }).join("") +
-      (wf.edits[r.id] !== undefined && !ed ? '<span class="wf-flag wf-flag-edited" title="Changed here; Reset brings back the saved query">edited</span>' : '') +
-      '<span class="wf-q-act">' +
-        (ed ? '<button class="action-pill copy-btn" data-wf="copy-edit" data-id="' + r.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CLIPBOARD_SVG + '</svg><span>Copy</span></button>' +
-              '<button class="action-pill edit-copy-btn" data-wf="keep" data-id="' + r.id + '" title="Use this text until you reset or reload">Done</button>' +
-              '<button class="action-pill edit-copy-btn" data-wf="save" data-id="' + r.id + '" title="Store this change in the workflow (IDs become placeholders again)">Save to tree</button>' +
-              '<button class="action-pill edit-copy-btn" data-wf="cancel" data-id="' + r.id + '">Cancel</button>'
-            : '<button class="action-pill copy-btn" data-wf="copy" data-id="' + r.id + '" aria-label="Copy SQL' + (label ? ' for ' + escapeHtml(label) : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CLIPBOARD_SVG + '</svg><span>Copy</span></button>' +
-              '<button class="action-pill edit-copy-btn" data-wf="edit" data-id="' + r.id + '" title="Change the WHERE condition or anything else, then copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>Edit</span></button>' +
-              (wf.edits[r.id] !== undefined ? '<button class="action-pill edit-copy-btn" data-wf="reset" data-id="' + r.id + '">Reset</button>' : '')) +
-      '</span></div>' +
-    (ed ? '<textarea class="wf-ta" data-id="' + r.id + '" spellcheck="false" aria-label="SQL to edit">' + escapeHtml(wfResolve(r)) + '</textarea>'
-        : '<pre class="wf-sql"><code>' + wfHlSql(r) + '</code></pre>') +
-    (miss.length && !ed && wf.edits[r.id] === undefined ? '<p class="wf-miss">Fill ' + miss.map(function(k) { return '<b>' + escapeHtml(wfLabel(k)) + '</b>'; }).join(" and ") + ' above to complete this query.</p>' : '') +
+      '<span class="wf-q-act"><button class="action-pill copy-btn" data-wf="copy" data-id="' + r.id + '" aria-label="Copy SQL' + (label ? ' for ' + escapeHtml(label) : '') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CLIPBOARD_SVG + '</svg><span>Copy</span></button></span>' +
+    '</div>' +
+    '<pre class="wf-sql"><code>' + wfHlSql(r) + '</code></pre>' +
+    (miss.length ? '<p class="wf-miss">Fill ' + miss.map(function(k) { return '<b>' + escapeHtml(wfLabel(k)) + '</b>'; }).join(" and ") + ' above to complete this query.</p>' : '') +
     (r.notes ? '<p class="wf-notes">' + highlightText(r.notes, dbState.query) + '</p>' : '') +
   '</div>';
-  return h;
 }
 
+var WF_CHEV = '<svg class="wf-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
+/* Tab → collapsible sections → collapsible subsections → queries. Open/closed is remembered while the page is open. */
 function wfSectionHtml(tabRows, sec) {
   var rows = tabRows.filter(function(r) { return (r.section || "") === sec; });
   var own = rows.filter(function(r) { return !r.subsection; }), subs = wfUniq(rows.filter(function(r) { return r.subsection; }), "subsection");
   var id = wfId(wf.journey + "-" + wf.stage + "-" + wf.tab + "-" + sec);
-  var h = '<section class="wf-sec' + (wf.flash === id ? ' flash' : '') + '" id="' + id + '" aria-label="' + escapeHtml(sec || wf.tab) + '">' +
-    '<div class="wf-sec-head"><h4>' + highlightText(sec || "Tab queries", dbState.query) + '</h4><span class="wf-count">' + rows.length + ' quer' + (rows.length === 1 ? 'y' : 'ies') + '</span>' +
-      (rows.length > 1 ? '<button class="la-btn la-btn-sm" data-wf="copy-sec" data-sec="' + escapeHtml(sec) + '" title="Copy every query in this section as one script">' + LA_ICON.copy + 'Copy section</button>' : '') + '</div>';
+  var h = '<details class="wf-sec' + (wf.flash === id ? ' flash' : '') + '" id="' + id + '" data-key="' + id + '"' + (wf.open[id] ? ' open' : '') + '>' +
+    '<summary class="wf-sec-head">' + WF_CHEV + '<span class="wf-sec-name">' + highlightText(sec || "Tab queries", dbState.query) + '</span>' +
+      '<span class="wf-count">' + (subs.length ? subs.length + ' subsection' + (subs.length > 1 ? 's' : '') + ' · ' : '') + rows.length + ' quer' + (rows.length === 1 ? 'y' : 'ies') + '</span>' +
+      (rows.length > 1 ? '<button class="la-btn la-btn-sm wf-sec-copy" data-wf="copy-sec" data-sec="' + escapeHtml(sec) + '" title="Copy every query in this section as one script">' + LA_ICON.copy + 'Copy all</button>' : '') +
+    '</summary><div class="wf-sec-body">';
   own.forEach(function(r) { h += wfQueryHtml(r, r.name && r.name !== sec ? r.name : ""); });
   subs.forEach(function(sub) {
     var sr = rows.filter(function(r) { return r.subsection === sub; }), sid = wfId(id + "-" + sub);
-    h += '<div class="wf-sub' + (wf.flash === sid ? ' flash' : '') + '" id="' + sid + '"><div class="wf-sub-head"><span class="wf-sub-dot" aria-hidden="true"></span><h5>' + highlightText(sub, dbState.query) + '</h5></div>';
+    h += '<details class="wf-sub' + (wf.flash === sid ? ' flash' : '') + '" id="' + sid + '" data-key="' + sid + '"' + (wf.open[sid] ? ' open' : '') + '>' +
+      '<summary class="wf-sub-head">' + WF_CHEV + '<span class="wf-sub-name">' + highlightText(sub, dbState.query) + '</span><span class="wf-count">' + sr.length + ' quer' + (sr.length === 1 ? 'y' : 'ies') + '</span></summary><div class="wf-sub-body">';
     sr.forEach(function(r) { h += wfQueryHtml(r, r.name && r.name !== sub ? r.name : ""); });
-    h += '</div>';
+    h += '</div></details>';
   });
-  return h + '</section>';
-}
-
-function wfTreeHtml() {
-  var h = '<nav class="wf-tree" aria-label="Workflow tree">';
-  wfJourneys().forEach(function(j) {
-    var jr = wfRowsOf(j), sts = wfUniq(jr, "stage");
-    h += '<details class="wf-tj"' + (j === wf.journey ? ' open' : '') + '><summary><b>' + escapeHtml(j) + '</b><span class="wf-count">' + jr.length + '</span></summary>';
-    sts.forEach(function(st) {
-      var sr = wfRowsOf(j, st), tabs = wfUniq(sr, "tab");
-      var inner = tabs.map(function(tb) {
-        var tr = wfRowsOf(j, st, tb), secs = wfUniq(tr, "section"), on = j === wf.journey && st === wf.stage && tb === wf.tab;
-        return '<li><button class="wf-tn wf-tn-tab' + (on ? ' on' : '') + '" data-wf="go" data-j="' + escapeHtml(j) + '" data-st="' + escapeHtml(st) + '" data-tab="' + escapeHtml(tb) + '">' + escapeHtml(tb) + '</button>' +
-          '<ul>' + secs.map(function(sc) {
-            var subs = wfUniq(tr.filter(function(r) { return r.section === sc && r.subsection; }), "subsection");
-            return '<li><button class="wf-tn" data-wf="go" data-j="' + escapeHtml(j) + '" data-st="' + escapeHtml(st) + '" data-tab="' + escapeHtml(tb) + '" data-sec="' + escapeHtml(sc) + '">' + escapeHtml(sc || "Tab queries") + '</button>' +
-              (subs.length ? '<ul>' + subs.map(function(sb) { return '<li><button class="wf-tn wf-tn-sub" data-wf="go" data-j="' + escapeHtml(j) + '" data-st="' + escapeHtml(st) + '" data-tab="' + escapeHtml(tb) + '" data-sec="' + escapeHtml(sc) + '" data-sub="' + escapeHtml(sb) + '">' + escapeHtml(sb) + '</button></li>'; }).join("") + '</ul>' : '') + '</li>';
-          }).join("") + '</ul></li>';
-      }).join("");
-      h += st ? '<details class="wf-ts"' + (j === wf.journey && st === wf.stage ? ' open' : '') + '><summary>' + escapeHtml(st) + '</summary><ul>' + inner + '</ul></details>' : '<ul>' + inner + '</ul>';
-    });
-    h += '</details>';
-  });
-  return h + '</nav>';
+  return h + '</div></details>';
 }
 
 function wfEmptyHtml() {
-  return '<div class="wf-empty la-card"><h3 class="la-h">Keep your queries by workflow</h3>' +
-    '<p>Arrange the queries you use by <b>journey › stage › tab › section › subsection</b>, the way the application screens are laid out. Type the application ID once and every query is ready to copy.</p>' +
-    '<ol><li><b>Paste your existing notes</b>, for example your Notepad++ file. Lines marked <code>(STAGE)</code>, <code>(TAB)</code>, <code>(Section)</code> and <code>(Sub Section)</code> become the tree, and the <code>select</code> lines under them become the queries.</li>' +
-    '<li>Or keep them in <b>Excel</b>: a sheet with the columns Journey, Stage, Tab, Section, Subsection, Name, SQL and Notes, loaded with Load File at the top of the page.</li></ol>' +
-    '<div class="la-actions"><button class="la-btn tt-btn-main" data-wf="import">Paste or open a text file</button><button class="la-btn" data-wf="template">Download the Excel layout</button><button class="la-btn" data-wf="example">Show an example</button></div></div>';
+  return '<div class="wf-empty la-card"><h3 class="la-h">No workflow queries loaded yet</h3>' +
+    '<p>This view shows queries arranged like the application: <b>journey</b>, then its <b>tabs</b>, then each tab\'s <b>sections</b> and <b>subsections</b>, with the query under each to copy.</p>' +
+    '<p>Click <b>Load File</b> at the top of the page and choose the workflow Excel file (sheet <b>Workflow Queries</b> with the columns Journey, Stage, Tab, Section, Subsection, Name, SQL, Notes). Once loaded it stays in this browser; Save Data shares it with the team.</p>' +
+    '<div class="la-actions"><button class="la-btn" data-wf="template">Download the Excel layout</button></div></div>';
 }
 
 function wfRender() {
   if (!wf.on) return;
-  if (!WF_DATA.length) { wfView.innerHTML = wfEmptyHtml() + wfImportHtml(); dbResultsMeta.textContent = ""; return; }
+  if (!WF_DATA.length) { wfView.innerHTML = wfEmptyHtml(); dbResultsMeta.textContent = ""; return; }
   var P = wfPick(), q = (dbState.query || "").toLowerCase(), h = "";
   var jRows = wfRowsOf(wf.journey), params = wfParams(jRows);
   /* top: journey, stage, actions */
@@ -7495,12 +7485,10 @@ function wfRender() {
       (P.sts.length > 1 || P.sts[0] ? '<div class="wf-stages" role="group" aria-label="Stage">' + P.sts.map(function(st) { return '<button class="wf-stage' + (st === wf.stage ? ' on' : '') + '" data-wf="stage" data-st="' + escapeHtml(st) + '" aria-pressed="' + (st === wf.stage) + '">' + escapeHtml(st || "No stage") + '</button>'; }).join('<span class="wf-arrow" aria-hidden="true">›</span>') + '</div>' : '') +
     '</div>' +
     '<div class="wf-top-act">' +
-      '<details class="tt-menu wf-menu"><summary class="la-btn">Manage</summary><div class="tt-menu-list" role="menu">' +
-        '<button role="menuitem" data-wf="import">Add or replace from text <small>paste / .txt</small></button>' +
-        '<button role="menuitem" data-wf="excel">Download as Excel <small>to maintain</small></button>' +
+      '<details class="tt-menu wf-menu"><summary class="la-btn">More</summary><div class="tt-menu-list" role="menu">' +
         '<button role="menuitem" data-wf="copy-journey">Copy the whole journey <small>' + jRows.length + ' queries</small></button>' +
-        '<hr><button role="menuitem" data-wf="check">Check the queries</button>' +
-        '<button role="menuitem" data-wf="clear-j">Remove this journey</button>' +
+        '<button role="menuitem" data-wf="excel">Download as Excel</button>' +
+        '<button role="menuitem" data-wf="check">Check the queries</button>' +
       '</div></details></div>' +
   '</div>';
   /* parameters */
@@ -7513,7 +7501,7 @@ function wfRender() {
         (k === "app_id" && v && res !== v ? '<small class="wf-param-res">' + escapeHtml(res) + '</small>' : '') + '</label>';
     }).join("") + '<button class="la-btn la-btn-sm" data-wf="clear-vals" title="Clear the values">Clear</button></div>';
   }
-  h += '<div class="wf-body"><aside class="wf-side"><details class="wf-side-box"' + (window.innerWidth > 900 || wf.treeOpen ? ' open' : '') + '><summary>Tree</summary>' + wfTreeHtml() + '</details></aside><div class="wf-main">';
+  h += '<div class="wf-main">';
   if (q) {
     /* search across every journey */
     var hits = WF_DATA.filter(function(r) { return [r.journey, r.stage, r.tab, r.section, r.subsection, r.name, r.sql, r.notes].join("\n").toLowerCase().indexOf(q) > -1 || wfResolve(r).toLowerCase().indexOf(q) > -1; });
@@ -7530,13 +7518,16 @@ function wfRender() {
       var n = wfRowsOf(wf.journey, wf.stage, tb).length;
       return '<button class="wf-tab' + (tb === wf.tab ? ' on' : '') + '" role="tab" aria-selected="' + (tb === wf.tab) + '" data-wf="tab" data-tab="' + escapeHtml(tb) + '">' + escapeHtml(tb) + ' <span class="wf-count">' + n + '</span></button>';
     }).join("") + '</div>';
-    h += '<div class="wf-tabbar"><span class="wf-path">' + [wf.journey, wf.stage, wf.tab].filter(Boolean).map(escapeHtml).join(' <span aria-hidden="true">›</span> ') + '</span>' +
-      '<button class="la-btn la-btn-sm" data-wf="copy-tab">' + LA_ICON.copy + 'Copy all ' + tabRows.length + ' in this tab</button></div>';
+    var secNames = wfUniq(tabRows, "section");
+    h += '<div class="wf-tabbar"><span class="wf-path">' + [wf.journey, wf.stage, wf.tab].filter(Boolean).map(escapeHtml).join(' <span aria-hidden="true">›</span> ') + '<span class="wf-count"> · ' + secNames.length + ' section' + (secNames.length === 1 ? '' : 's') + '</span></span>' +
+      '<span class="la-actions"><button class="la-btn la-btn-sm" data-wf="expand">Expand all</button><button class="la-btn la-btn-sm" data-wf="collapse">Collapse all</button>' +
+      '<button class="la-btn la-btn-sm" data-wf="copy-tab">' + LA_ICON.copy + 'Copy all ' + tabRows.length + ' in this tab</button></span></div>';
     h += '<div class="wf-secs" role="tabpanel">' + wfUniq(tabRows, "section").map(function(sec) { return wfSectionHtml(tabRows, sec); }).join("") + '</div>';
   }
-  h += '</div></div>';
+  h += '</div>';
   var focus = document.activeElement, fk = focus && focus.getAttribute && focus.getAttribute("data-wf-param"), pos = fk ? focus.selectionStart : 0;
   wfView.innerHTML = h + '<div id="wfImportBox"></div>';
+  wf.flash = "";
   if (fk) { var el = wfView.querySelector('[data-wf-param="' + fk + '"]'); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } }
 }
 
@@ -7660,7 +7651,7 @@ wfView.addEventListener("input", function(e) {
     t.style.height = "auto"; t.style.height = Math.min(600, t.scrollHeight + 4) + "px";
   }
 });
-wfView.addEventListener("toggle", function(e) { if (e.target.classList && e.target.classList.contains("wf-side-box") && window.innerWidth <= 900) wf.treeOpen = e.target.open; }, true);
+wfView.addEventListener("toggle", function(e) { var d = e.target; if (d.getAttribute && d.getAttribute("data-key")) wf.open[d.getAttribute("data-key")] = d.open; }, true);
 wfView.addEventListener("change", function(e) {
   if (e.target.id === "wfJourney") { wf.journey = e.target.value; wf.stage = ""; wf.tab = ""; wfSaveUi(); wfRender(); }
   else if (e.target.id === "wfImpFile") {
@@ -7670,6 +7661,7 @@ wfView.addEventListener("change", function(e) {
 });
 wfView.addEventListener("click", function(e) {
   var b = e.target.closest("[data-wf]"); if (!b) return;
+  if (b.closest("summary") && b.tagName === "BUTTON") e.preventDefault();
   var a = b.getAttribute("data-wf"), id = +b.getAttribute("data-id"), r = id ? WF_DATA.filter(function(x) { return x.id === id; })[0] : null;
   var menu = b.closest(".wf-menu"); if (menu) menu.open = false;
   if (a === "stage") { wf.stage = b.getAttribute("data-st"); wf.tab = ""; wfSaveUi(); wfRender(); }
@@ -7679,8 +7671,9 @@ wfView.addEventListener("click", function(e) {
     var sec = b.getAttribute("data-sec"), sub = b.getAttribute("data-sub");
     if (b.hasAttribute("data-q")) { dbState.query = ""; searchInput.value = ""; updateClearBtn(); }
     var target = sec !== null ? wfId(wf.journey + "-" + wf.stage + "-" + wf.tab + "-" + sec) : "";
-    if (sub) target = wfId(target + "-" + sub);
-    wf.flash = target; wfSaveUi(); wfRender(); wf.flash = "";
+    if (target) wf.open[target] = true;
+    if (sub) { target = wfId(target + "-" + sub); wf.open[target] = true; }
+    wf.flash = target; wfSaveUi(); wfRender();
     var el = target && document.getElementById(target);
     (el || wfView.querySelector(".wf-tabs") || wfView).scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -7706,6 +7699,9 @@ wfView.addEventListener("click", function(e) {
   else if (a === "copy-sec") { var rs = wfRowsOf(wf.journey, wf.stage, wf.tab).filter(function(x) { return (x.section || "") === b.getAttribute("data-sec"); }); var sc = wfScript(rs, [wf.journey, wf.stage].filter(Boolean).join(" › ")); wfCopy(sc.text, rs.length + " queries", sc.miss); }
   else if (a === "copy-tab") { var rt = wfRowsOf(wf.journey, wf.stage, wf.tab), st2 = wfScript(rt, [wf.journey, wf.stage].filter(Boolean).join(" › ")); wfCopy(st2.text, rt.length + " queries", st2.miss); }
   else if (a === "copy-journey") { var rj = wfRowsOf(wf.journey), sj = wfScript(rj, wf.journey); wfCopy(sj.text, rj.length + " queries", sj.miss); }
+  else if (a === "expand" || a === "collapse") {
+    wfView.querySelectorAll(".wf-sec, .wf-sub").forEach(function(d) { d.open = a === "expand"; wf.open[d.getAttribute("data-key")] = a === "expand"; });
+  }
   else if (a === "clear-vals") { wf.vals[wf.journey] = {}; wfSaveVals(); wfRender(); }
   else if (a === "import") wfOpenImport();
   else if (a === "imp-file") document.getElementById("wfImpFile").click();
