@@ -3133,6 +3133,7 @@
 <script src="xlsx.mini.min.js"></script>
 <script src="faq-data.js"></script>
 <script src="db-data.js"></script>
+<script src="wf-data.js"></script>
 <script>
 /* ─── Data is loaded from faq-data.js / db-data.js ─────────────────── */
 
@@ -7036,7 +7037,7 @@ if (typeof WF_DATA === "undefined") var WF_DATA = [];
 if (typeof WF_META === "undefined") var WF_META = {};
 var wf = { on: false, journey: "", stage: "", tab: "", edits: {}, editing: {}, vals: {}, flash: "", open: {} };
 try { wf.vals = JSON.parse(localStorage.getItem("ohb-wf-vals") || "{}") || {}; } catch (e) { wf.vals = {}; }
-try { var wfUi = JSON.parse(localStorage.getItem("ohb-wf-ui") || "{}") || {}; wf.on = !!wfUi.on; wf.journey = wfUi.journey || ""; wf.stage = wfUi.stage || ""; wf.tab = wfUi.tab || ""; } catch (e) {}
+try { var wfUi = JSON.parse(localStorage.getItem("ohb-wf-ui") || "{}") || {}; wf.on = wfUi.on === undefined ? true : !!wfUi.on; wf.journey = wfUi.journey || ""; wf.stage = wfUi.stage || ""; wf.tab = wfUi.tab || ""; } catch (e) {}
 var WF_LEVELS = ["journey", "stage", "tab", "section", "subsection"];
 var WF_PARAM_LABEL = { app_id: "Application ID", schema: "Schema" };
 var WF_SQL_KW = /^(select|from|where|and|or|not|in|is|null|like|between|order|by|group|having|join|left|right|inner|outer|full|on|as|distinct|union|all|insert|into|values|update|set|delete|merge|with|case|when|then|else|end|exists|asc|desc|count|sum|min|max|avg|nvl|to_char|to_date|trunc|sysdate|rownum|fetch|first|rows|only|limit|offset)$/i;
