@@ -1763,16 +1763,16 @@
     .wf-tn-sub { color: var(--navy-60); }
     .wf-count { font-size: .64rem; font-weight: 700; color: var(--navy-60); font-variant-numeric: tabular-nums; }
     .wf-main { min-width: 0; display: flex; flex-direction: column; gap: .75rem; }
-    .wf-tabs { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 1.5px solid var(--border); scrollbar-width: thin; }
+    .wf-tabs { display: flex; flex-wrap: wrap; gap: .25rem 0; border-bottom: 1.5px solid var(--border); }
     .wf-tab {
       flex-shrink: 0; font-family: var(--font); font-size: .8rem; font-weight: 700; color: var(--navy-60); background: transparent;
-      border: 0; border-bottom: 3px solid transparent; padding: .55rem .85rem .5rem; cursor: pointer; white-space: nowrap; margin-bottom: -1.5px;
+      border: 0; border-bottom: 3px solid transparent; padding: .55rem .75rem .5rem; cursor: pointer; white-space: nowrap; margin-bottom: -1.5px;
     }
     .wf-tab:hover { color: var(--navy); background: var(--navy-06); border-radius: 8px 8px 0 0; }
     .wf-tab.on { color: var(--navy); border-bottom-color: var(--accent); }
     .wf-tab .wf-count { margin-left: .25rem; }
     .wf-tabbar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: space-between; }
-    .wf-main { max-width: 1100px; }
+    .wf-main { max-width: 100%; }
     .wf-path { font-size: .74rem; color: var(--navy-60); font-weight: 600; }
     .wf-secs { display: flex; flex-direction: column; gap: .75rem; }
     .wf-secs { gap: .5rem; }
@@ -7080,7 +7080,9 @@ function wfTemplateSchema(rows, meta) {
   Object.keys(cnt).forEach(function(k) { if (cnt[k] > n) { n = cnt[k]; best = k; } });
   if (!best) return;
   if (!meta.schema) meta.schema = best;
-  var re2 = new RegExp("(\\b(?:from|join|into|update)\\s+)" + best.replace(/[$#]/g, "\\$&") + "\\.", "gi");
+  /* the same family of schemas (candlp_uat, candlp, candlp_sit) all follow the Schema box */
+  var base = best.split("_")[0], fam = Object.keys(cnt).filter(function(k) { return k === best || k === base || k.indexOf(base + "_") === 0; });
+  var re2 = new RegExp("(\\b(?:from|join|into|update)\\s+)(?:" + fam.map(function(k) { return k.replace(/[$#]/g, "\\$&"); }).join("|") + ")\\.", "gi");
   rows.forEach(function(r) { r.sql = r.sql.replace(re2, "$1{schema}."); });
 }
 
@@ -7096,7 +7098,7 @@ function wfTemplateSchema(rows, meta) {
    Lines without a marker are placed by their indentation. */
 function wfParseText(text) {
   var lines = String(text).replace(/\r\n?/g, "\n").split("\n"), rows = [], cur = { journey: "", stage: "", tab: "", section: "", subsection: "" }, ind = {}, warn = [];
-  var MARK = /\(\s*(journey|product|stage|tab|section|sub[\s_-]*section)\s*\)\s*:?\s*$/i;
+  var MARK = /\(\s*(journey|product|stage|tab|section|sub[\s_-]*section)\s*\)?\s*:?\s*$/i; /* "ACTION (TAB" without ")" still counts */
   var SQL0 = /^(select|with|update|insert|delete|merge|begin|declare|exec|execute|call)\b/i;
   function width(l) { var w = 0; for (var i = 0; i < l.length; i++) { var c = l.charAt(i); if (c === " ") w++; else if (c === "\t") w += 4; else break; } return w; }
   /* remove up to n columns of indentation (a tab counts as 4), keeping deeper indentation */
@@ -7282,7 +7284,7 @@ function wfSectionHtml(tabRows, sec) {
   var own = rows.filter(function(r) { return !r.subsection; }), subs = wfUniq(rows.filter(function(r) { return r.subsection; }), "subsection");
   var id = wfId(wf.journey + "-" + wf.stage + "-" + wf.tab + "-" + sec);
   var h = '<details class="wf-sec' + (wf.flash === id ? ' flash' : '') + '" id="' + id + '" data-key="' + id + '"' + (wf.open[id] ? ' open' : '') + '>' +
-    '<summary class="wf-sec-head">' + WF_CHEV + '<span class="wf-sec-name">' + highlightText(sec || "Tab queries", dbState.query) + '</span>' +
+    '<summary class="wf-sec-head">' + WF_CHEV + '<span class="wf-sec-name">' + highlightText(sec || wf.tab, dbState.query) + '</span>' +
       '<span class="wf-count">' + (subs.length ? subs.length + ' subsection' + (subs.length > 1 ? 's' : '') + ' · ' : '') + rows.length + ' quer' + (rows.length === 1 ? 'y' : 'ies') + '</span>' +
       (rows.length > 1 ? '<button class="la-btn la-btn-sm wf-sec-copy" data-wf="copy-sec" data-sec="' + escapeHtml(sec) + '" title="Copy every query in this section as one script">' + LA_ICON.copy + 'Copy all</button>' : '') +
     '</summary><div class="wf-sec-body">';
