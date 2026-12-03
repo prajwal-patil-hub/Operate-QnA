@@ -1702,7 +1702,44 @@
     .la-fsep { color: var(--navy-60); }
     .la-stack { display: flex; flex-direction: column; gap: .85rem; }
     /* ── Queries by workflow ───────────────────────────────────────────── */
-    .db-modes-top { padding-top: 1.4rem; }
+    .tt-top.db-modes-top { padding-top: 1.4rem; display: flex; justify-content: center; }
+    .tt-top.db-modes-top .tt-modes { flex-wrap: wrap; justify-content: center; }
+    /* Project URLs */
+    .ur-top { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; }
+    .ur-envs { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .2rem; border: 1.5px solid var(--border); border-radius: 999px; background: var(--surface); }
+    .ur-env {
+      display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font); font-size: .8rem; font-weight: 800; letter-spacing: .05em;
+      color: var(--navy-60); background: transparent; border: 0; border-radius: 999px; padding: .4rem 1rem; cursor: pointer;
+    }
+    .ur-env i { width: 8px; height: 8px; border-radius: 50%; background: var(--env, var(--navy-30)); }
+    .ur-env-uat { --env: var(--accent); } .ur-env-prod { --env: var(--red); } .ur-env-dr { --env: var(--amber); }
+    .ur-env:hover { color: var(--navy); background: var(--navy-06); }
+    .ur-env.on { background: var(--navy); color: var(--bg); }
+    .ur-env.on i { box-shadow: 0 0 0 2px var(--bg); }
+    .ur-env-all { font-weight: 700; letter-spacing: 0; }
+    .ur-env:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ur-warn { margin: 0; font-size: .8rem; color: var(--red); background: var(--red-light); border-radius: 8px; padding: .45rem .75rem; }
+    .ur-group { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: .75rem .9rem; display: flex; flex-direction: column; gap: .5rem; }
+    .ur-gname { margin: 0; font-size: .92rem; font-weight: 800; color: var(--navy); display: flex; align-items: baseline; gap: .45rem; }
+    .ur-rows { display: flex; flex-direction: column; }
+    .ur-row { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; justify-content: space-between; padding: .5rem .2rem; border-top: 1px solid var(--navy-06); }
+    .ur-row:first-child { border-top: 0; }
+    .ur-main { display: flex; flex-direction: column; gap: .15rem; min-width: 0; flex: 1 1 320px; }
+    .ur-name { font-size: .84rem; font-weight: 700; color: var(--navy); }
+    .ur-url { font-family: var(--mono); font-size: .76rem; color: var(--accent); word-break: break-all; text-decoration: none; }
+    a.ur-url:hover { text-decoration: underline; }
+    .ur-plain { color: var(--navy); }
+    .ur-none { font-size: .74rem; color: var(--navy-60); font-style: italic; }
+    .ur-notes { font-size: .72rem; color: var(--navy-60); }
+    .ur-acts { display: flex; gap: .3rem; flex-shrink: 0; }
+    .ur-acts .action-pill { font-size: .72rem; padding: .25rem .65rem; text-decoration: none; }
+    .ur-missing .ur-name { color: var(--navy-60); }
+    .ur-tbl .la-tbl td { vertical-align: top; }
+    .ur-cell { min-width: 12rem; }
+    .ur-cell .ur-url { display: block; }
+    .ur-mini { margin-top: .2rem; font-family: var(--font); font-size: .66rem; font-weight: 700; color: var(--navy-60); background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: .05rem .4rem; cursor: pointer; }
+    .ur-mini:hover { color: var(--navy); border-color: var(--navy-30); }
+    .ur[hidden] { display: none; }
     .wf { display: flex; flex-direction: column; gap: .85rem; padding: .35rem 0 3rem; }
     .wf[hidden], #dbSavedView[hidden] { display: none; }
     .wf-top { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; justify-content: space-between; }
@@ -1735,32 +1772,11 @@
     .wf-param select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .wf-param-schema input:not([hidden]) { margin-top: .3rem; }
     .wf-param-res { font-family: var(--mono); font-size: .66rem; color: var(--accent); word-break: break-all; }
-    .wf-body { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: .9rem; align-items: start; }
-    @media (max-width: 900px) { .wf-body { grid-template-columns: minmax(0, 1fr); } }
-    .wf-side { position: sticky; top: 150px; max-height: calc(100vh - 170px); overflow: auto; min-width: 0; }
     @media (max-width: 900px) {
-      .wf-side { position: static; max-height: none; }
       .wf-params { position: static; box-shadow: none; }
       .wf-param { flex: 1 1 9rem; }
-      .wf-side-box > summary { font-size: .74rem; padding: .3rem; }
     }
-    .wf-side-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: .5rem .55rem; }
-    .wf-side-box > summary { cursor: pointer; font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-60); padding: .15rem .3rem; }
-    @media (min-width: 901px) { .wf-side-box > summary { pointer-events: none; list-style: none; } .wf-side-box > summary::-webkit-details-marker { display: none; } }
-    .wf-tree { font-size: .76rem; }
-    .wf-tree ul { list-style: none; margin: 0; padding: 0 0 0 .7rem; border-left: 1px solid var(--border); margin-left: .45rem; }
-    .wf-tree details > summary { cursor: pointer; padding: .25rem .3rem; border-radius: 6px; color: var(--navy); display: flex; gap: .4rem; align-items: center; justify-content: space-between; }
-    .wf-tree details > summary:hover { background: var(--navy-06); }
-    .wf-ts > summary { font-weight: 700; font-size: .7rem; letter-spacing: .05em; color: var(--navy-60) !important; }
-    .wf-tn {
-      display: block; width: 100%; text-align: left; border: 0; background: transparent; border-radius: 6px; cursor: pointer;
-      font-family: var(--font); font-size: .74rem; color: var(--navy); padding: .2rem .4rem; line-height: 1.35;
-    }
-    .wf-tn:hover { background: var(--accent-light); }
-    .wf-tn:focus-visible, .wf-tab:focus-visible, .wf-stage:focus-visible, .wf-crumb:focus-visible, .wf-table:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .wf-tn-tab { font-weight: 700; }
-    .wf-tn-tab.on { background: var(--navy); color: var(--bg); }
-    .wf-tn-sub { color: var(--navy-60); }
+    .wf-tab:focus-visible, .wf-stage:focus-visible, .wf-crumb:focus-visible, .wf-table:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .wf-count { font-size: .64rem; font-weight: 700; color: var(--navy-60); font-variant-numeric: tabular-nums; }
     .wf-main { min-width: 0; display: flex; flex-direction: column; gap: .75rem; }
     .wf-tabs { display: flex; flex-wrap: wrap; gap: .25rem 0; border-bottom: 1.5px solid var(--border); }
@@ -1795,7 +1811,6 @@
     .wf-sub-body { display: flex; flex-direction: column; gap: .45rem; padding: .1rem 0 .4rem .9rem; }
     @media (max-width: 640px) { .wf-sec-body { padding-left: .9rem; } .wf-sec-copy { margin-left: 0; } }
     .wf-q { border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: .5rem .6rem; display: flex; flex-direction: column; gap: .4rem; min-width: 0; scroll-margin-top: 160px; }
-    .wf-q.editing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
     .wf-q-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; }
     .wf-q-name { font-size: .78rem; font-weight: 700; color: var(--navy); }
     .wf-table {
@@ -1806,7 +1821,6 @@
     .wf-flag { font-size: .62rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border-radius: 5px; padding: .1rem .4rem; cursor: help; }
     .wf-flag-nowhere, .wf-flag-dml { color: var(--amber); background: var(--amber-light); }
     .wf-flag-noschema { color: var(--navy-60); background: var(--navy-06); }
-    .wf-flag-edited { color: var(--accent); background: var(--accent-light); }
     .wf-q-act { display: flex; flex-wrap: wrap; gap: .3rem; margin-left: auto; }
     .wf-q-act .action-pill { font-size: .72rem; padding: .25rem .65rem; }
     .wf-sql { margin: 0; font-family: var(--mono); font-size: .76rem; line-height: 1.6; color: var(--navy); white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
@@ -1816,11 +1830,6 @@
     .wf-sql .wf-c { color: var(--syn-com); font-style: italic; }
     mark.wf-pv { background: var(--accent-light); color: var(--accent); font-weight: 700; border-radius: 3px; padding: 0 2px; }
     mark.wf-pv.empty { background: var(--amber-light); color: var(--amber); }
-    .wf-ta {
-      width: 100%; min-height: 6rem; resize: vertical; font-family: var(--mono); font-size: .78rem; line-height: 1.6; color: var(--navy);
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; padding: .5rem .6rem;
-    }
-    .wf-ta:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .wf-miss { margin: 0; font-size: .72rem; color: var(--amber); }
     .wf-notes { margin: 0; font-size: .74rem; color: var(--navy-60); }
     .wf-hit { display: flex; flex-direction: column; gap: .3rem; }
@@ -1833,8 +1842,6 @@
     .wf-empty ol { padding-left: 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
     .wf-empty code, .wf-prev code { font-family: var(--mono); font-size: .76rem; background: var(--navy-06); padding: 0 .25rem; border-radius: 4px; }
     .wf-import { display: flex; flex-direction: column; gap: .7rem; }
-    .wf-imp-ta { min-height: 14rem; }
-    .wf-imp-sp { flex: 1; }
     .wf-prev p { margin: 0 0 .5rem; font-size: .82rem; color: var(--navy); }
     .wf-prev-list { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
     .wf-prev-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: .6rem; padding: .3rem .55rem; border-bottom: 1px solid var(--navy-06); font-size: .72rem; color: var(--navy); }
@@ -2590,6 +2597,7 @@
         <div class="tt-modes" role="tablist" aria-label="Query view">
           <button class="tt-mode active" id="dbModeSaved" role="tab" aria-selected="true">Saved queries</button>
           <button class="tt-mode" id="dbModeWf" role="tab" aria-selected="false">Queries by workflow</button>
+          <button class="tt-mode" id="dbModeUrl" role="tab" aria-selected="false">Project URLs</button>
         </div>
       </div>
 
@@ -2608,6 +2616,7 @@
 
       <div id="dbSavedView"><div id="dbList" style="padding-top:.5rem"></div></div>
       <div id="wfView" class="wf" hidden></div>
+      <div id="urView" class="wf ur" hidden></div>
 
     </div><!-- /view-db -->
 
@@ -3998,7 +4007,7 @@ function switchSection(section) {
   heroBadgeText.textContent = cfg.badge;
   heroTitle.innerHTML = cfg.title;
   heroSub.textContent = cfg.sub;
-  searchInput.placeholder = section === "db" && typeof wf !== "undefined" && wf && wf.on ? "Search tables, sections, SQL…" : cfg.placeholder;
+  searchInput.placeholder = section === "db" && typeof wf !== "undefined" && wf ? DB_MODE_PH[wf.mode] : cfg.placeholder;
   searchInput.value = "";
   state.query = "";
   dbState.query = "";
@@ -4013,7 +4022,7 @@ function switchSection(section) {
   viewSan.classList.toggle("active", section === "sanitize");
   snavSan.classList.toggle("active", section === "sanitize");
   snavSan.setAttribute("aria-selected", String(section === "sanitize"));
-  document.querySelector("main .content").classList.toggle("is-wide", section === "tools" || section === "sanitize" || (section === "db" && typeof wf !== "undefined" && wf && wf.on));
+  document.querySelector("main .content").classList.toggle("is-wide", section === "tools" || section === "sanitize" || (section === "db" && typeof wf !== "undefined" && wf && wf.mode !== "saved"));
   document.querySelector(".search-wrap").hidden = section === "tools" || section === "sanitize";
   snavTickets.classList.toggle("active", section === "tickets");
   snavDB.classList.toggle("active", section === "db");
@@ -4047,7 +4056,7 @@ function getDBFiltered() {
 
 /* ─── DB render ───────────────────────────────────────────────────────── */
 function renderDB() {
-  if (typeof wf !== "undefined" && wf && wf.on) { wfRender(); return; }
+  if (typeof wf !== "undefined" && wf) { if (wf.mode === "wf") { wfRender(); return; } if (wf.mode === "urls") { urRender(); return; } }
   var items = getDBFiltered();
   dbList.innerHTML = "";
 
@@ -4273,6 +4282,9 @@ if (dbExpandAllBtn) {
 var XL_COLS = {
   faq: { id: ["id", "no", "sno", "srno", "slno"], category: ["category", "categories", "group", "topic", "module"],
          question: ["question", "questions", "q", "issue", "title", "scenario"], answer: ["answer", "answers", "a", "reply", "response", "template", "replytemplate", "resolution"] },
+  urls: { group: ["group", "application", "app", "system", "module", "project", "category"], name: ["name", "linkname", "title", "service", "description"],
+          uat: ["uat", "uaturl", "test"], prod: ["prod", "produrl", "production", "live"], dr: ["dr", "drurl", "disasterrecovery"],
+          env: ["environment", "env"], url: ["url", "link", "address"], notes: ["notes", "note", "remarks", "comments"] },
   wfmeta: { journey: ["journey", "journeyname", "product", "workflow"], idprefix: ["idprefix", "prefix", "applicationidprefix"], iddigits: ["iddigits", "digits", "idlength", "idwidth"], schema: ["schema", "defaultschema"], schemas: ["otherschemas", "schemas", "moreschemas"] },
   wf:  { journey: ["journey", "journeyname", "product", "workflow", "process", "loantype"], stage: ["stage", "stagename", "queue", "activity", "step"], tab: ["tab", "tabname", "screen"],
          section: ["section", "sectionname"], subsection: ["subsection", "subsectionname", "subsec"], name: ["name", "queryname", "title"],
@@ -4289,7 +4301,27 @@ function xlParseSheet(ws) {
   keys.forEach(function(k) { norm[xlKey(k)] = k; });
   function pick(map) { var m = {}; Object.keys(map).forEach(function(f) { for (var i = 0; i < map[f].length; i++) if (norm[map[f][i]] !== undefined) { m[f] = norm[map[f][i]]; break; } }); return m; }
   function val(row, col) { return col === undefined ? "" : String(row[col] === undefined || row[col] === null ? "" : row[col]).replace(/\r\n?/g, "\n").trim(); }
-  var F = pick(XL_COLS.faq), D = pick(XL_COLS.db), W = pick(XL_COLS.wf), WM = pick(XL_COLS.wfmeta);
+  var F = pick(XL_COLS.faq), D = pick(XL_COLS.db), W = pick(XL_COLS.wf), WM = pick(XL_COLS.wfmeta), U = pick(XL_COLS.urls);
+  var uWide = [U.uat, U.prod, U.dr].filter(Boolean).length >= 2, uLong = U.env && U.url;
+  if ((uWide || uLong) && (U.name || U.group) && !W.sql && !D.sql) {
+    var uo = [], byKey = {}, usk = 0;
+    raw.forEach(function(r) {
+      var g = val(r, U.group) || "General", n = val(r, U.name) || g;
+      if (uWide) {
+        var o = { group: g, name: n, uat: val(r, U.uat), prod: val(r, U.prod), dr: val(r, U.dr), notes: val(r, U.notes) };
+        if (!o.uat && !o.prod && !o.dr) { if (val(r, U.name)) usk++; return; }
+        uo.push(o);
+      } else {
+        var e = val(r, U.env).toLowerCase().replace(/[^a-z]/g, ""), k = e.indexOf("prod") === 0 || e === "live" || e === "production" ? "prod" : e.indexOf("dr") === 0 || e.indexOf("disaster") === 0 ? "dr" : e.indexOf("uat") === 0 || e === "test" ? "uat" : "";
+        var u = val(r, U.url); if (!k || !u) { if (u) usk++; return; }
+        var key = g + "\u0001" + n, o2 = byKey[key];
+        if (!o2) { o2 = byKey[key] = { group: g, name: n, uat: "", prod: "", dr: "", notes: val(r, U.notes) }; uo.push(o2); }
+        o2[k] = u;
+      }
+    });
+    uo.forEach(function(o, i) { o.id = i + 1; });
+    return uo.length ? { kind: "urls", rows: uo, skipped: usk } : null;
+  }
   if (WM.journey && (WM.idprefix || WM.schema) && !W.sql) {
     var ms = [];
     raw.forEach(function(r) { var j = val(r, WM.journey); if (j) ms.push({ journey: j, idPrefix: val(r, WM.idprefix), idWidth: Number(val(r, WM.iddigits)) || 0, schema: val(r, WM.schema), schemas: val(r, WM.schemas).split(/[,;\s]+/).filter(Boolean) }); });
@@ -4348,7 +4380,11 @@ mainExcelInput.addEventListener("change", function(e) {
       workbook.SheetNames.forEach(function(name) {
         var res = xlParseSheet(workbook.Sheets[name]);
         if (!res) return;
-        if (res.kind === "wfmeta") {
+        if (res.kind === "urls") {
+          URL_DATA = res.rows; urSaveData();
+          if (wf.mode === "urls") urRender();
+          loaded.push(res.rows.length + " project URL" + (res.rows.length === 1 ? "" : "s") + (res.skipped ? " (" + res.skipped + (res.skipped > 1 ? " rows" : " row") + " skipped: no address)" : ""));
+        } else if (res.kind === "wfmeta") {
           res.rows.forEach(function(m) {
             var o = WF_META[m.journey] = WF_META[m.journey] || {};
             if (m.idPrefix) o.idPrefix = m.idPrefix; if (m.idWidth) o.idWidth = m.idWidth; if (m.schema) o.schema = m.schema; if (m.schemas.length) o.schemas = m.schemas;
@@ -4375,7 +4411,7 @@ mainExcelInput.addEventListener("change", function(e) {
       });
 
       if (!loaded.length) {
-        showToast("No data found. Ticket replies need Question and Answer columns; DB queries need Name and SQL columns; workflow queries need Tab, Section and SQL columns.", 6000);
+        showToast("No data found. Ticket replies need Question and Answer columns; DB queries need Name and SQL columns; workflow queries need Tab, Section and SQL columns; project URLs need Name and UAT / PROD / DR columns.", 6000);
         return;
       }
       searchInput.value = ""; updateClearBtn();
@@ -4699,6 +4735,7 @@ document.getElementById("saveDataBtn").addEventListener("click", function() {
       "var DB_DATA = "  + JSON.stringify(DB_DATA,  null, 2) + ";\n\n" +
       "var WF_DATA = " + JSON.stringify(WF_DATA, null, 2) + ";\n\n" +
       "var WF_META = " + JSON.stringify(WF_META, null, 2) + ";\n\n" +
+      "var URL_DATA = " + JSON.stringify(URL_DATA, null, 2) + ";\n\n" +
       "var OHB_SAVED_AT = " + Date.now() + "; // when this file was saved\n";
 
     var blob = new Blob([content], { type: "text/javascript;charset=utf-8" });
@@ -7290,14 +7327,14 @@ document.getElementById("trMask").addEventListener("change", function() { logSta
    ═══════════════════════════════════════════════════════════════════════ */
 if (typeof WF_DATA === "undefined") var WF_DATA = [];
 if (typeof WF_META === "undefined") var WF_META = {};
-var wf = { on: false, journey: "", stage: "", tab: "", edits: {}, editing: {}, vals: {}, flash: "", open: {} };
+var wf = { on: false, mode: "wf", journey: "", stage: "", tab: "", edits: {}, editing: {}, vals: {}, flash: "", open: {} };
 try { wf.vals = JSON.parse(localStorage.getItem("ohb-wf-vals") || "{}") || {}; } catch (e) { wf.vals = {}; }
-try { var wfUi = JSON.parse(localStorage.getItem("ohb-wf-ui") || "{}") || {}; wf.on = wfUi.on === undefined ? true : !!wfUi.on; wf.journey = wfUi.journey || ""; wf.stage = wfUi.stage || ""; wf.tab = wfUi.tab || ""; } catch (e) {}
+try { var wfUi = JSON.parse(localStorage.getItem("ohb-wf-ui") || "{}") || {}; wf.mode = /^(saved|wf|urls)$/.test(wfUi.mode) ? wfUi.mode : wfUi.on === false ? "saved" : "wf"; wf.on = wf.mode === "wf"; wf.journey = wfUi.journey || ""; wf.stage = wfUi.stage || ""; wf.tab = wfUi.tab || ""; } catch (e) {}
 var WF_LEVELS = ["journey", "stage", "tab", "section", "subsection"];
 var WF_PARAM_LABEL = { app_id: "Application ID", schema: "Schema" };
 var WF_SQL_KW = /^(select|from|where|and|or|not|in|is|null|like|between|order|by|group|having|join|left|right|inner|outer|full|on|as|distinct|union|all|insert|into|values|update|set|delete|merge|with|case|when|then|else|end|exists|asc|desc|count|sum|min|max|avg|nvl|to_char|to_date|trunc|sysdate|rownum|fetch|first|rows|only|limit|offset)$/i;
 
-function wfSaveUi() { try { localStorage.setItem("ohb-wf-ui", JSON.stringify({ on: wf.on, journey: wf.journey, stage: wf.stage, tab: wf.tab })); } catch (e) {} }
+function wfSaveUi() { try { localStorage.setItem("ohb-wf-ui", JSON.stringify({ mode: wf.mode, on: wf.on, journey: wf.journey, stage: wf.stage, tab: wf.tab })); } catch (e) {} }
 function wfSaveVals() { try { localStorage.setItem("ohb-wf-vals", JSON.stringify(wf.vals)); } catch (e) {} }
 function wfSaveData() {
   try { localStorage.setItem("ohb-wf", JSON.stringify({ rows: WF_DATA, meta: WF_META, at: Date.now() })); }
@@ -7490,19 +7527,21 @@ function wfHlSql(r) {
 
 /* ── Rendering ── */
 var wfView = document.getElementById("wfView");
-function wfSetMode(on) {
-  wf.on = on; wfSaveUi();
-  document.getElementById("dbModeSaved").classList.toggle("active", !on);
-  document.getElementById("dbModeWf").classList.toggle("active", on);
-  document.getElementById("dbModeSaved").setAttribute("aria-selected", String(!on));
-  document.getElementById("dbModeWf").setAttribute("aria-selected", String(on));
-  document.getElementById("dbSavedView").hidden = on;
-  wfView.hidden = !on;
-  document.getElementById("dbExpandAllBtn").style.visibility = on ? "hidden" : "";
-  if (currentSection === "db") document.querySelector("main .content").classList.toggle("is-wide", on);
-  if (searchInput) searchInput.placeholder = on ? "Search tables, sections, SQL…" : (SECTION_CONFIGS.db && SECTION_CONFIGS.db.placeholder) || searchInput.placeholder;
-  if (on) wfRender(); else renderDB();
+/* DB Queries has three views: saved queries, queries by workflow, project URLs */
+var DB_MODE_PH = { saved: "Search queries…", wf: "Search tables, sections, SQL…", urls: "Search applications, links…" };
+function dbSetMode(m) {
+  wf.mode = m; wf.on = m === "wf"; wfSaveUi();
+  [["saved", "dbModeSaved", "dbSavedView"], ["wf", "dbModeWf", "wfView"], ["urls", "dbModeUrl", "urView"]].forEach(function(x) {
+    var on = x[0] === m, btn = document.getElementById(x[1]);
+    btn.classList.toggle("active", on); btn.setAttribute("aria-selected", String(on));
+    document.getElementById(x[2]).hidden = !on;
+  });
+  document.getElementById("dbExpandAllBtn").style.visibility = m === "saved" ? "" : "hidden";
+  if (currentSection === "db") document.querySelector("main .content").classList.toggle("is-wide", m !== "saved");
+  if (searchInput && currentSection === "db") searchInput.placeholder = DB_MODE_PH[m];
+  renderDB();
 }
+function wfSetMode(on) { dbSetMode(on ? "wf" : "saved"); }
 function wfPick() {
   var js = wfJourneys();
   if (js.indexOf(wf.journey) < 0) wf.journey = js[0] || "";
@@ -7664,32 +7703,6 @@ function wfCopy(text, what, miss) {
   });
 }
 
-/* ── Import panel (paste or .txt) ── */
-function wfImportHtml() { return '<div id="wfImportBox"></div>'; }
-function wfOpenImport() {
-  var box = document.getElementById("wfImportBox");
-  box.innerHTML = '<section class="la-card wf-import" aria-label="Import queries from text"><h3 class="la-h">Add queries from text <small>paste your notes, or open a .txt file</small></h3>' +
-    '<textarea id="wfImpText" class="wf-ta wf-imp-ta" spellcheck="false" placeholder="HOME LOAN&#10;    LEAD CAPTURE (STAGE)&#10;        DEAL INFO (TAB)&#10;            Sourcing Info (Section)&#10;                select * from app_uat.sourcing_info where pid=\'HLOS-0000000000004041\';"></textarea>' +
-    '<div class="la-actions"><button class="la-btn" data-wf="imp-file">Open .txt file</button><input type="file" id="wfImpFile" accept=".txt,.sql,.text,text/plain" hidden>' +
-      '<label class="tt-check"><input type="checkbox" id="wfImpReplace" checked> Replace journeys with the same name</label>' +
-      '<span class="wf-imp-sp"></span><button class="la-btn" data-wf="imp-cancel">Cancel</button><button class="la-btn tt-btn-main" data-wf="imp-preview">Preview</button></div>' +
-    '<div id="wfImpPrev"></div></section>';
-  box.scrollIntoView({ behavior: "smooth", block: "start" });
-  setTimeout(function() { var t = document.getElementById("wfImpText"); if (t) t.focus(); }, 200);
-}
-function wfPreview() {
-  var rows = wfParseText(document.getElementById("wfImpText").value), box = document.getElementById("wfImpPrev");
-  if (!rows.length) { box.innerHTML = '<p class="fs-warn">No queries found. Each query should start with select, with, update, insert or delete.</p>'; return; }
-  var js = wfUniq(rows, "journey"), tabs = wfUniq(rows, "tab"), secs = rows.filter(function(r, i, a) { return a.findIndex(function(x) { return x.tab === r.tab && x.section === r.section; }) === i; }).length;
-  var meta = {}, ids = 0; rows.forEach(function(r) { var s = wfTemplate(r.sql, meta); if (/\{app_id\}/.test(s)) ids++; });
-  var h = '<div class="wf-prev"><p><b>' + rows.length + '</b> queries in <b>' + js.length + '</b> journey' + (js.length > 1 ? 's' : '') + ' (' + js.map(escapeHtml).join(", ") + '), <b>' + tabs.length + '</b> tabs, <b>' + secs + '</b> sections.' +
-    (ids ? ' <b>' + ids + '</b> use an application ID' + (meta.idPrefix ? ' (' + escapeHtml(meta.idPrefix) + '…)' : '') + '; it will be filled from the Application ID box.' : '') + '</p><ul class="wf-prev-list">';
-  rows.slice(0, 60).forEach(function(r) { h += '<li><span>' + [r.stage, r.tab, r.section, r.subsection].filter(Boolean).map(escapeHtml).join(" › ") + '</span><code>' + escapeHtml(laTrunc(r.sql.replace(/\s+/g, " "), 90)) + '</code></li>'; });
-  h += (rows.length > 60 ? '<li class="la-hint">+' + (rows.length - 60) + ' more</li>' : '') + '</ul><div class="la-actions"><button class="la-btn tt-btn-main" data-wf="imp-add">Add these ' + rows.length + ' queries</button></div></div>';
-  box.innerHTML = h;
-  wf.pending = rows;
-}
-
 /* ── Excel out ── */
 function wfToRows(rows) { return rows.map(function(r) { return { Journey: r.journey, Stage: r.stage || "", Tab: r.tab, Section: r.section || "", Subsection: r.subsection || "", Name: r.name || "", SQL: r.sql, Notes: r.notes || "" }; }); }
 function wfDownloadExcel(rows, name) {
@@ -7735,8 +7748,9 @@ function wfExample() {
 }
 
 /* ── Events ── */
-document.getElementById("dbModeSaved").addEventListener("click", function() { wfSetMode(false); });
-document.getElementById("dbModeWf").addEventListener("click", function() { wfSetMode(true); });
+document.getElementById("dbModeSaved").addEventListener("click", function() { dbSetMode("saved"); });
+document.getElementById("dbModeWf").addEventListener("click", function() { dbSetMode("wf"); });
+document.getElementById("dbModeUrl").addEventListener("click", function() { dbSetMode("urls"); });
 wfView.addEventListener("input", function(e) {
   var t = e.target, k = t.getAttribute && t.getAttribute("data-wf-param");
   if (k) {
@@ -7759,10 +7773,6 @@ wfView.addEventListener("change", function(e) {
     return;
   }
   if (e.target.id === "wfJourney") { wf.journey = e.target.value; wf.stage = ""; wf.tab = ""; wfSaveUi(); wfRender(); }
-  else if (e.target.id === "wfImpFile") {
-    var f = e.target.files[0]; if (!f) return;
-    f.arrayBuffer().then(function(b) { document.getElementById("wfImpText").value = laDecode(b); wfPreview(); });
-  }
 });
 wfView.addEventListener("click", function(e) {
   var b = e.target.closest("[data-wf]"); if (!b) return;
@@ -7784,23 +7794,6 @@ wfView.addEventListener("click", function(e) {
   }
   else if (a === "copy") { wfCopy(wfResolve(r), "Query", wf.edits[r.id] === undefined ? wfMissing(r) : []); var bt = b; bt.classList.add("is-copied"); setTimeout(function() { bt.classList.remove("is-copied"); }, 1200); }
   else if (a === "copy-table") { var sv = wfSchemaVal(r.journey), tb = b.getAttribute("data-t").replace(/\{schema\}\./i, sv ? sv + "." : ""); writeClipboard(tb, function() { showToast("Copied " + tb); }); }
-  else if (a === "edit") { wf.editing[id] = true; wfRender(); var ta = wfView.querySelector('.wf-ta[data-id="' + id + '"]'); if (ta) { ta.style.height = Math.min(600, ta.scrollHeight + 4) + "px"; ta.focus(); } }
-  else if (a === "copy-edit" || a === "keep") {
-    var t2 = wfView.querySelector('.wf-ta[data-id="' + id + '"]').value;
-    wf.edits[id] = t2;
-    if (a === "copy-edit") wfCopy(t2, "Edited query");
-    if (a === "keep") { delete wf.editing[id]; wfRender(); }
-  }
-  else if (a === "save") {
-    var t3 = wfView.querySelector('.wf-ta[data-id="' + id + '"]').value, meta = WF_META[r.journey] = WF_META[r.journey] || {};
-    var cur = wfVal(r.journey, "app_id"), sch = wfVal(r.journey, "schema");
-    if (cur) t3 = t3.split("'" + cur + "'").join("'{app_id}'");
-    r.sql = wfTemplate(t3, meta);
-    if (sch) r.sql = r.sql.replace(new RegExp("(\\b(?:from|join|into|update)\\s+)" + sch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\.", "gi"), "$1{schema}.");
-    delete wf.editing[id]; delete wf.edits[id]; wfSaveData(); wfRender(); showToast("Saved to the workflow in this browser. Use Save Data or Download as Excel to share it.", 3500);
-  }
-  else if (a === "cancel") { delete wf.editing[id]; wfRender(); }
-  else if (a === "reset") { delete wf.edits[id]; wfRender(); }
   else if (a === "copy-sec") { var rs = wfRowsOf(wf.journey, wf.stage, wf.tab).filter(function(x) { return (x.section || "") === b.getAttribute("data-sec"); }); var sc = wfScript(rs, [wf.journey, wfStageShown(wf.journey) ? wf.stage : ""].filter(Boolean).join(" › ")); wfCopy(sc.text, rs.length + " queries", sc.miss); }
   else if (a === "copy-tab") { var rt = wfRowsOf(wf.journey, wf.stage, wf.tab), st2 = wfScript(rt, [wf.journey, wfStageShown(wf.journey) ? wf.stage : ""].filter(Boolean).join(" › ")); wfCopy(st2.text, rt.length + " queries", st2.miss); }
   else if (a === "copy-journey") { var rj = wfRowsOf(wf.journey), sj = wfScript(rj, wf.journey); wfCopy(sj.text, rj.length + " queries", sj.miss); }
@@ -7808,22 +7801,9 @@ wfView.addEventListener("click", function(e) {
     wfView.querySelectorAll(".wf-sec, .wf-sub").forEach(function(d) { d.open = a === "expand"; wf.open[d.getAttribute("data-key")] = a === "expand"; });
   }
   else if (a === "clear-vals") { wf.vals[wf.journey] = {}; wfSaveVals(); wfRender(); }
-  else if (a === "import") wfOpenImport();
-  else if (a === "imp-file") document.getElementById("wfImpFile").click();
   else if (a === "imp-cancel") document.getElementById("wfImportBox").innerHTML = "";
-  else if (a === "imp-preview") wfPreview();
-  else if (a === "imp-add") {
-    var js = wfIngest(wf.pending || [], document.getElementById("wfImpReplace").checked);
-    wf.journey = js[0]; wf.stage = ""; wf.tab = ""; wf.pending = null;
-    wfSaveData(); wfSaveUi(); wfRender(); showToast("Added. Kept in this browser; use Save Data to share it with the team.", 3500);
-  }
   else if (a === "excel") wfDownloadExcel(WF_DATA, "workflow-queries.xlsx");
   else if (a === "template") wfDownloadExcel(wfIngestCopy(wfExample()), "workflow-queries-layout.xlsx");
-  else if (a === "example") { wfIngest(wfExample(), true); wf.journey = "SAMPLE JOURNEY"; wf.stage = ""; wf.tab = ""; wfSaveData(); wfRender(); }
-  else if (a === "clear-j") {
-    if (b.getAttribute("data-sure") !== "1") { b.setAttribute("data-sure", "1"); b.textContent = "Click again to remove " + wf.journey; var mm = b.closest(".wf-menu"); if (mm) mm.open = true; return; }
-    WF_DATA = WF_DATA.filter(function(x) { return x.journey !== wf.journey; }); delete WF_META[wf.journey]; wf.journey = ""; wfSaveData(); wfRender(); showToast("Journey removed");
-  }
   else if (a === "check") wfShowChecks();
 });
 function wfIngestCopy(rows) { var meta = {}; rows.forEach(function(r) { r.sql = wfTemplate(r.sql, meta); }); wfTemplateSchema(rows, meta); return rows; }
@@ -7841,6 +7821,104 @@ function wfShowChecks() {
   document.getElementById("wfImportBox").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 document.addEventListener("click", function(ev) { var m = wfView.querySelector(".wf-menu[open]"); if (m && !m.contains(ev.target)) m.open = false; });
+
+/* ═══════════════════════════════════════════════════════════════════════
+   PROJECT URLS — one row per link with a UAT, PROD and DR address.
+   ═══════════════════════════════════════════════════════════════════════ */
+if (typeof URL_DATA === "undefined") var URL_DATA = [];
+var UR_ENVS = [["uat", "UAT"], ["prod", "PROD"], ["dr", "DR"]];
+var ur = { env: "uat", all: false };
+try { var urUi = JSON.parse(localStorage.getItem("ohb-url-ui") || "{}") || {}; if (/^(uat|prod|dr)$/.test(urUi.env)) ur.env = urUi.env; ur.all = !!urUi.all; } catch (e) {}
+var urView = document.getElementById("urView");
+function urSaveUi() { try { localStorage.setItem("ohb-url-ui", JSON.stringify({ env: ur.env, all: ur.all })); } catch (e) {} }
+function urSaveData() { try { localStorage.setItem("ohb-urls", JSON.stringify({ rows: URL_DATA, at: Date.now() })); } catch (e) { showToast("Could not keep the URLs in this browser. Use Save Data.", 3500); } }
+function urSafe(u) { return /^https?:\/\/[^\s"'<>]+$/i.test(String(u || "").trim()); }
+function urGroups(rows) { var o = []; rows.forEach(function(r) { if (o.indexOf(r.group) < 0) o.push(r.group); }); return o; }
+function urMatch(r, q) { return !q || [r.group, r.name, r.uat, r.prod, r.dr, r.notes].join("\n").toLowerCase().indexOf(q) > -1; }
+
+function urLink(u, envLabel) {
+  u = String(u || "").trim();
+  if (!u) return '<span class="ur-none">Not set for ' + envLabel + '</span>';
+  var text = highlightText(u, dbState.query);
+  return urSafe(u) ? '<a class="ur-url" href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer" title="Open in a new tab">' + text + '</a>' : '<span class="ur-url ur-plain">' + text + '</span>';
+}
+function urActs(u, label) {
+  u = String(u || "").trim();
+  if (!u) return "";
+  return '<span class="ur-acts"><button class="action-pill copy-btn" data-ur="copy" data-u="' + escapeHtml(u) + '" aria-label="Copy ' + escapeHtml(label) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + CLIPBOARD_SVG + '</svg><span>Copy</span></button>' +
+    (urSafe(u) ? '<a class="action-pill edit-copy-btn" href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + escapeHtml(label) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Open</span></a>' : '') + '</span>';
+}
+
+function urEmptyHtml() {
+  return '<div class="wf-empty la-card"><h3 class="la-h">No project URLs yet</h3>' +
+    '<p>Keep every application link for <b>UAT</b>, <b>PROD</b> and <b>DR</b> in one place. Add a sheet named <b>Project URLs</b> to your Excel file with the columns <b>Group, Name, UAT, PROD, DR, Notes</b> (one row per link), then click <b>Load File</b> at the top of the page.</p>' +
+    '<div class="la-actions"><button class="la-btn" data-ur="template">Download the Excel layout</button></div></div>';
+}
+
+function urRender() {
+  if (!URL_DATA.length) { urView.innerHTML = urEmptyHtml(); dbResultsMeta.textContent = ""; return; }
+  var q = (dbState.query || "").toLowerCase(), rows = URL_DATA.filter(function(r) { return urMatch(r, q); });
+  var envName = ur.env.toUpperCase(), set = URL_DATA.filter(function(r) { return String(r[ur.env] || "").trim(); }).length;
+  dbResultsMeta.textContent = q ? rows.length + " link" + (rows.length === 1 ? "" : "s") + " match “" + dbState.query + "”" : URL_DATA.length + " link" + (URL_DATA.length === 1 ? "" : "s") + " · " + set + " set for " + envName;
+  var h = '<div class="ur-top">' +
+    '<div class="ur-envs" role="radiogroup" aria-label="Environment">' + UR_ENVS.map(function(e) {
+      var on = !ur.all && ur.env === e[0];
+      return '<button class="ur-env ur-env-' + e[0] + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-ur="env" data-env="' + e[0] + '"><i aria-hidden="true"></i>' + e[1] + '</button>';
+    }).join("") +
+    '<button class="ur-env ur-env-all' + (ur.all ? ' on' : '') + '" role="radio" aria-checked="' + ur.all + '" data-ur="all" title="Show UAT, PROD and DR side by side">All three</button></div>' +
+    '<details class="tt-menu wf-menu"><summary class="la-btn">More</summary><div class="tt-menu-list" role="menu">' +
+      '<button role="menuitem" data-ur="copy-env">Copy all ' + envName + ' links</button>' +
+      '<button role="menuitem" data-ur="excel">Download as Excel</button>' +
+    '</div></details></div>';
+  if (!ur.all && ur.env === "prod") h += '<p class="ur-warn">You are looking at <b>production</b> links.</p>';
+  if (!rows.length) h += '<div class="empty-state" role="status"><p class="empty-state__title">No links match “' + escapeHtml(dbState.query) + '”</p><p class="empty-state__sub">Search looks at group, name, notes and the addresses.</p></div>';
+  urGroups(rows).forEach(function(g) {
+    var gr = rows.filter(function(r) { return r.group === g; });
+    h += '<section class="ur-group" aria-label="' + escapeHtml(g) + '"><h4 class="ur-gname">' + highlightText(g, dbState.query) + ' <span class="wf-count">' + gr.length + '</span></h4>';
+    if (ur.all) {
+      h += '<div class="la-tblwrap ur-tbl"><table class="la-tbl"><thead><tr><th scope="col">Name</th>' + UR_ENVS.map(function(e) { return '<th scope="col">' + e[1] + '</th>'; }).join("") + '</tr></thead><tbody>' +
+        gr.map(function(r) {
+          return '<tr><td><b>' + highlightText(r.name, dbState.query) + '</b>' + (r.notes ? '<br><small>' + highlightText(r.notes, dbState.query) + '</small>' : '') + '</td>' +
+            UR_ENVS.map(function(e) { return '<td class="ur-cell">' + urLink(r[e[0]], e[1]) + (String(r[e[0]] || "").trim() ? ' <button class="ur-mini" data-ur="copy" data-u="' + escapeHtml(String(r[e[0]]).trim()) + '" aria-label="Copy ' + e[1] + ' address of ' + escapeHtml(r.name) + '">Copy</button>' : '') + '</td>'; }).join("") + '</tr>';
+        }).join("") + '</tbody></table></div>';
+    } else {
+      h += '<div class="ur-rows">' + gr.map(function(r) {
+        var u = r[ur.env];
+        return '<div class="ur-row' + (String(u || "").trim() ? '' : ' ur-missing') + '"><div class="ur-main"><span class="ur-name">' + highlightText(r.name, dbState.query) + '</span>' + urLink(u, envName) +
+          (r.notes ? '<span class="ur-notes">' + highlightText(r.notes, dbState.query) + '</span>' : '') + '</div>' + urActs(u, r.name + " " + envName) + '</div>';
+      }).join("") + '</div>';
+    }
+    h += '</section>';
+  });
+  urView.innerHTML = h;
+}
+
+function urToSheetRows(rows) { return rows.map(function(r) { return { Group: r.group, Name: r.name, UAT: r.uat || "", PROD: r.prod || "", DR: r.dr || "", Notes: r.notes || "" }; }); }
+function urDownloadExcel(rows, name) {
+  var wb = XLSX.utils.book_new(), ws = XLSX.utils.json_to_sheet(urToSheetRows(rows), { header: ["Group", "Name", "UAT", "PROD", "DR", "Notes"] });
+  ws["!cols"] = [{ wch: 20 }, { wch: 28 }, { wch: 48 }, { wch: 48 }, { wch: 48 }, { wch: 30 }];
+  XLSX.utils.book_append_sheet(wb, ws, "Project URLs");
+  dsDownloadBlob(new Blob([XLSX.write(wb, { bookType: "xlsx", type: "array" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), name);
+}
+
+urView.addEventListener("click", function(e) {
+  var b = e.target.closest("[data-ur]"); if (!b) return;
+  var a = b.getAttribute("data-ur"), menu = b.closest(".wf-menu"); if (menu) menu.open = false;
+  if (a === "env") { ur.env = b.getAttribute("data-env"); ur.all = false; urSaveUi(); urRender(); }
+  else if (a === "all") { ur.all = !ur.all; urSaveUi(); urRender(); }
+  else if (a === "copy") { var u = b.getAttribute("data-u"); writeClipboard(u, function() { showToast("Copied " + laTrunc(u, 60)); }); }
+  else if (a === "copy-env") {
+    var lines = [], last = "";
+    URL_DATA.forEach(function(r) { var u = String(r[ur.env] || "").trim(); if (!u) return; if (r.group !== last) { if (lines.length) lines.push(""); lines.push("# " + r.group); last = r.group; } lines.push(r.name + ": " + u); });
+    writeClipboard(lines.join("\n"), function() { showToast(ur.env.toUpperCase() + " links copied"); });
+  }
+  else if (a === "excel") urDownloadExcel(URL_DATA, "project-urls.xlsx");
+  else if (a === "template") urDownloadExcel([
+    { group: "Loan Origination", name: "LOS portal", uat: "https://los-uat.example.internal/portal", prod: "https://los.example.internal/portal", dr: "https://los-dr.example.internal/portal", notes: "Replace with your real links" },
+    { group: "Loan Origination", name: "Integration service", uat: "http://integration-uat.example.internal:8080", prod: "http://integration.example.internal:8080", dr: "", notes: "" }
+  ], "project-urls-layout.xlsx");
+});
+document.addEventListener("click", function(ev) { var m = urView.querySelector(".wf-menu[open]"); if (m && !m.contains(ev.target)) m.open = false; });
 
 /* ─── Full log file reader ───────────────────────────────────────────── */
 var FV_RH = 20, FV_MAXLEN = 4000;
@@ -10631,10 +10709,14 @@ dsWork.addEventListener("change", async function(e) {
   var embedded = { faq: FAQ_DATA, db: DB_DATA };
   var localWf = null;
   try { localWf = JSON.parse(localStorage.getItem("ohb-wf") || "null"); if (!localWf || !Array.isArray(localWf.rows)) localWf = null; } catch (e) { localWf = null; }
+  var localUrl = null;
+  try { localUrl = JSON.parse(localStorage.getItem("ohb-urls") || "null"); if (!localUrl || !Array.isArray(localUrl.rows)) localUrl = null; } catch (e) { localUrl = null; }
   function pickWf(fileAt) {
     var fileHas = typeof WF_DATA !== "undefined" && WF_DATA.length && fileAt !== null;
     if (localWf && (!fileHas || (localWf.at || 0) > fileAt)) { WF_DATA = localWf.rows; WF_META = localWf.meta || {}; }
-    if (typeof wf !== "undefined" && wf.on) wfSetMode(true);
+    var fileUrls = typeof URL_DATA !== "undefined" && URL_DATA.length && fileAt !== null;
+    if (localUrl && (!fileUrls || (localUrl.at || 0) > fileAt)) URL_DATA = localUrl.rows;
+    if (typeof wf !== "undefined") dbSetMode(wf.mode);
   }
   var s = document.createElement("script");
   s.src = "operate-data.js";
