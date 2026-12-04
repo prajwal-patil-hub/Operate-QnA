@@ -1073,6 +1073,38 @@
     .top-bar .theme-toggle { position: static; }
     .top-bar .load-excel-btn { font-size: .78rem; padding: .28rem .75rem; }
     .top-bar .load-excel-btn svg { width: 12px; height: 12px; }
+    .xl-menu { position: relative; }
+    .xl-menu > summary { list-style: none; }
+    .xl-menu > summary::-webkit-details-marker { display: none; }
+    .xl-menu > summary::after { content: "\25BE"; font-size: .65rem; margin-left: .1rem; }
+    .xl-menu[open] > summary { border-color: var(--navy-30); background: var(--navy-06); }
+    .xl-list-menu { left: auto; right: 0; min-width: 240px; }
+    @media (max-width: 560px) { .xl-lbl { display: none; } }
+    @media (max-width: 440px) { .sd-lbl { display: none; } }
+    @media (max-width: 360px) { #mainLoadLabel { max-width: 3.8rem; } .top-bar .load-excel-btn { padding: .28rem .5rem; gap: .25rem; } }
+    /* Load: add or replace */
+    .xl-ov { position: fixed; inset: 0; z-index: 600; background: rgba(10,15,40,.55); display: flex; align-items: center; justify-content: center;
+      padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+    .xl-ov[hidden] { display: none; }
+    .xl-dlg { width: 100%; max-width: 600px; max-height: 100%; overflow: auto; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(10,15,40,.3); padding: 1.2rem 1.25rem; display: flex; flex-direction: column; gap: .8rem; }
+    .xl-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--navy); word-break: break-word; }
+    .xl-sub, .xl-note { margin: 0; font-size: .8rem; color: var(--navy-60); }
+    .xl-list { display: flex; flex-direction: column; gap: .6rem; }
+    .xl-sec { margin: 0; border: 1.5px solid var(--border); border-radius: 12px; padding: .55rem .8rem .7rem; display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+    .xl-sec.off { opacity: .6; }
+    .xl-sec legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; padding: 0 .3rem; font-size: .86rem; color: var(--navy); }
+    .xl-meta { font-size: .72rem; color: var(--navy-60); }
+    .xl-check, .xl-opt { display: flex; gap: .5rem; align-items: flex-start; cursor: pointer; }
+    .xl-check input, .xl-opt input { accent-color: var(--accent); width: 16px; height: 16px; margin-top: .15rem; flex-shrink: 0; }
+    .xl-opt { padding: .4rem .5rem; border-radius: 8px; }
+    .xl-opt:hover { background: var(--navy-06); }
+    .xl-opt:has(input:checked) { background: var(--accent-light); }
+    .xl-opt span { display: flex; flex-direction: column; gap: .1rem; font-size: .84rem; color: var(--navy); }
+    .xl-opt small { font-size: .74rem; color: var(--navy-60); }
+    .xl-new { color: var(--green-text, var(--navy)); }
+    .xl-upd { color: var(--accent); }
+    .xl-foot { display: flex; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; }
     #mainLoadLabel { display: inline-block; max-width: 13rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
     @media (max-width: 560px) {
       #mainLoadLabel { max-width: 5.5rem; }
@@ -2447,6 +2479,23 @@
       </svg>
       <span id="mainLoadLabel">Load File</span>
     </button>
+    <details class="xl-menu" id="xlMenu">
+      <summary class="load-excel-btn" aria-label="Download as Excel" title="Download your data as an Excel file you can edit and load back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/>
+        </svg>
+        <span class="xl-lbl">Excel</span>
+      </summary>
+      <div class="tt-menu-list xl-list-menu" role="menu">
+        <div class="tt-mh">Download as Excel</div>
+        <button role="menuitem" data-xlx="all"><span>Everything</span><small>all sections</small></button>
+        <hr>
+        <button role="menuitem" data-xlx="faq"><span>Ticket replies</span><small></small></button>
+        <button role="menuitem" data-xlx="db"><span>DB queries</span><small></small></button>
+        <button role="menuitem" data-xlx="wf"><span>Workflow queries</span><small></small></button>
+        <button role="menuitem" data-xlx="urls"><span>Project URLs</span><small></small></button>
+      </div>
+    </details>
     <button class="load-excel-btn" id="saveDataBtn" aria-label="Save data file" title="Download operate-data.js — keep it in the same folder as the HTML, data loads automatically on open">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2454,7 +2503,7 @@
         <polyline points="7 10 12 15 17 10"/>
         <line x1="12" y1="15" x2="12" y2="3"/>
       </svg>
-      Save Data
+      <span class="sd-lbl">Save Data</span>
     </button>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
       <!-- Icon injected by JS -->
@@ -4042,6 +4091,13 @@ var XL_COLS = {
          name: ["name", "queryname", "title"], description: ["description", "desc", "purpose", "details", "usage", "notes"], sql: ["sql", "query", "sqlquery", "querytext", "statement"] }
 };
 function xlKey(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ""); }
+/* Empty cells get a sensible default, remembered (invisibly, never saved) so "Add to existing"
+   does not overwrite a real value with a default */
+function xlDefaults(o, d) {
+  var filled = [];
+  Object.keys(d).forEach(function(k) { if (!o[k]) { o[k] = d[k]; filled.push(k); } });
+  if (filled.length) Object.defineProperty(o, "_dflt", { value: filled, enumerable: false });
+}
 function xlParseSheet(ws) {
   var raw = XLSX.utils.sheet_to_json(ws, { defval: "", raw: false });
   if (!raw.length) return null;
@@ -4088,8 +4144,9 @@ function xlParseSheet(ws) {
   if (D.sql && D.name) {
     var used = {}, out = [], skipped = 0;
     raw.forEach(function(r, i) {
-      var o = { id: Number(val(r, D.id)) || 0, header: val(r, D.header) || "General", subheader: val(r, D.subheader) || "Queries", category: val(r, D.category) || "SELECT",
-                database: val(r, D.database) || "Oracle", name: val(r, D.name), description: val(r, D.description), sql: val(r, D.sql) };
+      var o = { id: Number(val(r, D.id)) || 0, header: val(r, D.header), subheader: val(r, D.subheader), category: val(r, D.category),
+                database: val(r, D.database), name: val(r, D.name), description: val(r, D.description), sql: val(r, D.sql) };
+      xlDefaults(o, { header: "General", subheader: "Queries", category: "SELECT", database: "Oracle" });
       if (!o.name || !o.sql) { if (o.name || o.sql) skipped++; return; }
       out.push(o);
     });
@@ -4098,7 +4155,8 @@ function xlParseSheet(ws) {
   if (F.question && F.answer) {
     var out2 = [], sk = 0;
     raw.forEach(function(r) {
-      var o = { id: Number(val(r, F.id)) || 0, category: val(r, F.category) || "General", question: val(r, F.question), answer: val(r, F.answer) };
+      var o = { id: Number(val(r, F.id)) || 0, category: val(r, F.category), question: val(r, F.question), answer: val(r, F.answer) };
+      xlDefaults(o, { category: "General" });
       if (!o.question || !o.answer) { if (o.question || o.answer) sk++; return; }
       out2.push(o);
     });
@@ -4123,57 +4181,13 @@ mainExcelInput.addEventListener("change", function(e) {
   reader.onload = function(ev) {
     try {
       var workbook = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
-      var loaded = [];
-
-      workbook.SheetNames.forEach(function(name) {
-        var res = xlParseSheet(workbook.Sheets[name]);
-        if (!res) return;
-        if (res.kind === "urls") {
-          URL_DATA = res.rows; urSaveData();
-          if (wf.mode === "urls") urRender();
-          loaded.push(res.rows.length + " project URL" + (res.rows.length === 1 ? "" : "s") + (res.skipped ? " (" + res.skipped + (res.skipped > 1 ? " rows" : " row") + " skipped: no address)" : ""));
-        } else if (res.kind === "wfmeta") {
-          res.rows.forEach(function(m) {
-            var o = WF_META[m.journey] = WF_META[m.journey] || {};
-            if (m.idPrefix) o.idPrefix = m.idPrefix; if (m.idWidth) o.idWidth = m.idWidth; if (m.schema) o.schema = m.schema; if (m.schemas.length) o.schemas = m.schemas;
-          });
-          wfSaveData(); if (wf.on) wfRender();
-          loaded.push("workflow settings for " + res.rows.map(function(m) { return m.journey; }).join(", "));
-        } else if (res.kind === "wf") {
-          var wj = wfIngest(res.rows, true);
-          wfSaveData();
-          if (wf.on) wfRender();
-          loaded.push(res.rows.length + " workflow queries (" + wj.join(", ") + ")" + (res.skipped ? " (" + res.skipped + (res.skipped > 1 ? " rows" : " row") + " skipped: no tab or SQL)" : ""));
-        } else if (res.kind === "faq") {
-          FAQ_DATA = res.rows;
-          rebuildCategories();
-          state.openIds = {}; state.activeCategory = "All"; state.query = "";
-          renderCategories(); renderFAQs();
-          loaded.push(res.rows.length + " ticket replies" + (res.skipped ? " (" + res.skipped + (res.skipped > 1 ? " rows" : " row") + " skipped: no question or answer)" : ""));
-        } else {
-          DB_DATA = res.rows;
-          dbState.openHeaders = {}; dbState.openItems = {}; dbState.query = "";
-          renderDB();
-          loaded.push(res.rows.length + " DB queries" + (res.skipped ? " (" + res.skipped + (res.skipped > 1 ? " rows" : " row") + " skipped: no name or SQL)" : ""));
-        }
-      });
-
-      if (!loaded.length) {
+      var parsed = xlReadWorkbook(workbook);
+      if (!Object.keys(parsed.found).length && !parsed.wfmeta.length) {
         showToast("No data found. Ticket replies need Question and Answer columns; DB queries need Name and SQL columns; workflow queries need Tab, Section and SQL columns; project URLs need Name and UAT / PROD / DR columns.", 6000);
+        mainExcelInput.value = "";
         return;
       }
-      searchInput.value = ""; updateClearBtn();
-      var shortName = file.name.length > 24 ? file.name.slice(0, 22) + "…" : file.name;
-      mainLoadLabel.textContent = shortName;
-      mainLoadBtn.classList.add("loaded");
-      /* Save to localStorage so it persists across sessions */
-      try {
-        localStorage.setItem("ohb-faq",  JSON.stringify(FAQ_DATA));
-        localStorage.setItem("ohb-db",   JSON.stringify(DB_DATA));
-        localStorage.setItem("ohb-file", file.name);
-        localStorage.setItem("ohb-loaded-at", String(Date.now()));
-      } catch(e) {}
-      showToast("Loaded " + loaded.join(" and ") + " from " + file.name + ". Remembered in this browser; use Save Data to share it.", 4500);
+      xlOpenDialog(parsed, file.name);
     } catch(err) {
       showToast("Could not read file — make sure it is a valid .xlsx file", 3000);
     }
@@ -4181,6 +4195,236 @@ mainExcelInput.addEventListener("change", function(e) {
   };
   reader.readAsArrayBuffer(file);
 });
+
+/* ═══════════════════════════════════════════════════════════════════════
+   EXCEL IN / OUT
+   Loading asks, per section, whether to add to what is there or replace it.
+   "Add" matches rows (question, query name, workflow path, group + name), updates the
+   ones that changed, adds the new ones and keeps everything else.
+   ═══════════════════════════════════════════════════════════════════════ */
+function xlNorm(s) { return String(s === undefined || s === null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
+var XL_KINDS = {
+  faq:  { label: "Ticket replies", noun: ["reply", "replies"], fields: ["category", "answer"],
+          get: function() { return FAQ_DATA; }, key: function(r) { return xlNorm(r.question); } },
+  db:   { label: "DB queries", noun: ["query", "queries"], fields: ["header", "subheader", "category", "database", "description", "sql"],
+          get: function() { return DB_DATA; }, key: function(r) { return xlNorm(r.name); } },
+  wf:   { label: "Workflow queries", noun: ["query", "queries"], fields: ["stage", "sql", "notes"],
+          get: function() { return WF_DATA; }, key: function(r) { return [r.journey, r.tab, r.section, r.subsection, r.name].map(xlNorm).join("\u0001"); } },
+  urls: { label: "Project URLs", noun: ["link", "links"], fields: ["uat", "prod", "dr", "notes"],
+          get: function() { return URL_DATA; }, key: function(r) { return xlNorm(r.group) + "\u0001" + xlNorm(r.name); } }
+};
+var XL_ORDER = ["faq", "db", "wf", "urls"];
+
+/* Every sheet of the workbook, grouped by what it holds */
+function xlReadWorkbook(wb) {
+  var out = { found: {}, wfmeta: [] };
+  wb.SheetNames.forEach(function(name) {
+    var res = xlParseSheet(wb.Sheets[name]);
+    if (!res) return;
+    if (res.kind === "wfmeta") { out.wfmeta = out.wfmeta.concat(res.rows); return; }
+    var f = out.found[res.kind] = out.found[res.kind] || { rows: [], skipped: 0, sheets: [] };
+    f.rows = f.rows.concat(res.rows); f.skipped += res.skipped || 0; f.sheets.push(name);
+  });
+  /* workflow rows get their {placeholders} now, with a copy of the settings, so the
+     comparison with what is loaded is like for like and nothing changes until confirmed */
+  if (out.found.wf) {
+    var metas = {};
+    out.wfmeta.forEach(function(m) { var o = metas[m.journey] = Object.assign({}, WF_META[m.journey] || {}); if (m.idPrefix) o.idPrefix = m.idPrefix; if (m.idWidth) o.idWidth = m.idWidth; if (m.schema) o.schema = m.schema; if (m.schemas && m.schemas.length) o.schemas = m.schemas; });
+    var byJ = {};
+    out.found.wf.rows.forEach(function(r) { (byJ[r.journey] = byJ[r.journey] || []).push(r); });
+    Object.keys(byJ).forEach(function(j) {
+      var meta = metas[j] = metas[j] || Object.assign({}, WF_META[j] || {});
+      byJ[j].forEach(function(r) { r.sql = wfTemplate(r.sql, meta); });
+      wfTemplateSchema(byJ[j], meta);
+    });
+    out.wfMetas = metas;
+  }
+  /* the same row twice in the file: the last one wins */
+  XL_ORDER.forEach(function(k) {
+    var f = out.found[k]; if (!f) return;
+    var seen = {}, rows = [];
+    f.rows.forEach(function(r) { var key = XL_KINDS[k].key(r); if (seen[key] !== undefined) { rows[seen[key]] = r; f.dups = (f.dups || 0) + 1; } else { seen[key] = rows.length; rows.push(r); } });
+    f.rows = rows;
+  });
+  return out;
+}
+
+/* A value from the file that should be used: not empty and not a filled-in default */
+function xlUsable(r, f) { var v = r[f]; return v !== undefined && v !== null && String(v).trim() !== "" && !(r._dflt && r._dflt.indexOf(f) > -1); }
+/* What "Add to existing" would do */
+function xlPlan(kind, incoming) {
+  var K = XL_KINDS[kind], idx = {}, plan = { add: [], upd: [], same: 0 };
+  K.get().forEach(function(r, i) { idx[K.key(r)] = i; });
+  incoming.forEach(function(r) {
+    var i = idx[K.key(r)];
+    if (i === undefined) { plan.add.push(r); return; }
+    var ex = K.get()[i], diff = K.fields.some(function(f) { return xlUsable(r, f) && String(r[f]) !== String(ex[f] || ""); });
+    if (diff) plan.upd.push([i, r]); else plan.same++;
+  });
+  return plan;
+}
+function xlMerge(kind, incoming) {
+  var K = XL_KINDS[kind], cur = K.get().map(function(r) { return Object.assign({}, r); }), p = xlPlan(kind, incoming), max = 0;
+  p.upd.forEach(function(u) { var ex = cur[u[0]]; K.fields.forEach(function(f) { if (xlUsable(u[1], f)) ex[f] = u[1][f]; }); });
+  cur.forEach(function(r) { max = Math.max(max, +r.id || 0); });
+  p.add.forEach(function(r) { var o = Object.assign({}, r); o.id = ++max; cur.push(o); });
+  return { rows: cur, plan: p };
+}
+
+/* Put a section's new rows in place, redraw it and keep it in this browser */
+function xlStore(kind, rows) {
+  if (kind === "faq") {
+    xlIds(rows); FAQ_DATA = rows; rebuildCategories(); state.openIds = {}; state.activeCategory = "All"; state.query = ""; renderCategories(); renderFAQs();
+  } else if (kind === "db") {
+    xlIds(rows); DB_DATA = rows; dbState.openHeaders = {}; dbState.openItems = {}; renderDB();
+  } else if (kind === "wf") {
+    rows.forEach(function(r, i) { if (!(+r.id > 0)) r.id = 0; }); xlIds(rows); WF_DATA = rows; wfSaveData();
+  } else if (kind === "urls") {
+    xlIds(rows); URL_DATA = rows; urSaveData();
+  }
+}
+
+/* ── The choice window ── */
+var xlDlg = null, xlState = null;
+function xlOpenDialog(parsed, fileName) {
+  xlState = { parsed: parsed, file: fileName, choice: {}, on: {}, ret: document.activeElement };
+  XL_ORDER.forEach(function(k) { if (parsed.found[k]) { xlState.on[k] = true; xlState.choice[k] = XL_KINDS[k].get().length ? "add" : "replace"; } });
+  if (!xlDlg) {
+    xlDlg = document.createElement("div");
+    xlDlg.className = "xl-ov"; xlDlg.setAttribute("hidden", "");
+    xlDlg.innerHTML = '<div class="xl-dlg" role="dialog" aria-modal="true" aria-labelledby="xlTitle"><div id="xlBody"></div></div>';
+    document.body.appendChild(xlDlg);
+    xlDlg.addEventListener("click", function(e) {
+      if (e.target === xlDlg) { xlClose(); return; }
+      var b = e.target.closest("[data-xl]"); if (!b) return;
+      var a = b.getAttribute("data-xl");
+      if (a === "cancel") xlClose();
+      else if (a === "apply") xlApply();
+    });
+    xlDlg.addEventListener("change", function(e) {
+      var t = e.target, k = t.getAttribute("data-k");
+      if (!k) return;
+      if (t.type === "checkbox") xlState.on[k] = t.checked; else xlState.choice[k] = t.value;
+      xlDrawDialog(k);
+    });
+    document.addEventListener("keydown", function(e) {
+      if (!xlState || xlDlg.hasAttribute("hidden")) return;
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); xlClose(); }
+      else if (e.key === "Tab") {
+        var f = Array.prototype.filter.call(xlDlg.querySelectorAll("input, button"), function(x) { return !x.disabled; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  }
+  xlDrawDialog();
+  xlDlg.removeAttribute("hidden");
+  document.body.style.overflow = "hidden";
+  var f0 = xlDlg.querySelector('input[type=radio]:checked') || xlDlg.querySelector("button"); if (f0) f0.focus();
+}
+function xlCount(n, kind) { var w = XL_KINDS[kind].noun; return n + " " + (n === 1 ? w[0] : w[1]); }
+function xlDrawDialog(keepFocus) {
+  var P = xlState.parsed, h = '<h3 id="xlTitle" class="xl-title">Load “' + escapeHtml(xlState.file) + '”</h3>' +
+    '<p class="xl-sub">Choose what to do with each part of the file. Nothing changes until you click Load.</p><div class="xl-list">';
+  XL_ORDER.forEach(function(k) {
+    var f = P.found[k]; if (!f) return;
+    var K = XL_KINDS[k], cur = K.get().length, on = xlState.on[k], ch = xlState.choice[k], pl = xlPlan(k, f.rows);
+    var addTxt = [pl.add.length ? '<b class="xl-new">' + pl.add.length + ' new</b>' : '', pl.upd.length ? '<b class="xl-upd">' + pl.upd.length + ' updated</b>' : '', pl.same ? pl.same + ' already the same' : ''].filter(Boolean).join(" · ") || "nothing to change";
+    h += '<fieldset class="xl-sec' + (on ? '' : ' off') + '"><legend><label class="xl-check"><input type="checkbox" data-k="' + k + '"' + (on ? ' checked' : '') + '> <b>' + K.label + '</b></label>' +
+      '<span class="xl-meta">' + xlCount(f.rows.length, k) + ' in the file' + (f.skipped ? ', ' + f.skipped + ' incomplete row' + (f.skipped > 1 ? 's' : '') + ' skipped' : '') + (f.dups ? ', ' + f.dups + ' repeated' : '') + ' · ' + cur + ' now</span></legend>' +
+      '<label class="xl-opt"><input type="radio" name="xl-' + k + '" value="add" data-k="' + k + '"' + (ch === "add" ? ' checked' : '') + (on ? '' : ' disabled') + '><span><b>Add to existing</b><small>' + addTxt + '. Everything already there stays.</small></span></label>' +
+      '<label class="xl-opt"><input type="radio" name="xl-' + k + '" value="replace" data-k="' + k + '"' + (ch === "replace" ? ' checked' : '') + (on ? '' : ' disabled') + '><span><b>Replace</b><small>' + (cur ? 'The ' + xlCount(cur, k) + ' there now are swapped for the ' + f.rows.length + ' in the file.' : 'Nothing there yet; the file is used as it is.') + '</small></span></label>' +
+      '</fieldset>';
+  });
+  if (P.wfmeta.length) h += '<p class="xl-note">Workflow settings for ' + escapeHtml(P.wfmeta.map(function(m) { return m.journey; }).join(", ")) + ' are updated as well.</p>';
+  var any = XL_ORDER.some(function(k) { return P.found[k] && xlState.on[k]; }) || (P.wfmeta.length && !P.found.wf);
+  h += '</div><div class="xl-foot"><button class="la-btn" data-xl="cancel">Cancel</button><button class="la-btn tt-btn-main" data-xl="apply"' + (any ? '' : ' disabled') + '>Load</button></div>';
+  document.getElementById("xlBody").innerHTML = h;
+  if (keepFocus) { var el = xlDlg.querySelector('[data-k="' + keepFocus + '"]:checked') || xlDlg.querySelector('[data-k="' + keepFocus + '"]'); if (el) el.focus(); }
+}
+function xlClose() {
+  if (!xlDlg) return;
+  xlDlg.setAttribute("hidden", ""); document.body.style.overflow = "";
+  if (xlState && xlState.ret && xlState.ret.focus) xlState.ret.focus();
+  xlState = null;
+}
+function xlApply() {
+  var P = xlState.parsed, done = [];
+  XL_ORDER.forEach(function(k) {
+    var f = P.found[k]; if (!f || !xlState.on[k]) return;
+    if (xlState.choice[k] === "replace") { xlStore(k, f.rows.map(function(r) { return Object.assign({}, r); })); done.push(XL_KINDS[k].label + ": replaced with " + f.rows.length); }
+    else {
+      var m = xlMerge(k, f.rows); xlStore(k, m.rows);
+      done.push(XL_KINDS[k].label + ": " + m.plan.add.length + " added, " + m.plan.upd.length + " updated");
+    }
+  });
+  /* workflow settings: merged per journey, applied with the workflow queries (or alone if the file has only settings) */
+  var metas = P.wfMetas || {};
+  P.wfmeta.forEach(function(m) { if (!metas[m.journey]) { var o = metas[m.journey] = Object.assign({}, WF_META[m.journey] || {}); if (m.idPrefix) o.idPrefix = m.idPrefix; if (m.idWidth) o.idWidth = m.idWidth; if (m.schema) o.schema = m.schema; if (m.schemas && m.schemas.length) o.schemas = m.schemas; } });
+  if ((P.found.wf ? xlState.on.wf : P.wfmeta.length > 0) && Object.keys(metas).length) { Object.keys(metas).forEach(function(j) { WF_META[j] = metas[j]; }); wfSaveData(); }
+  if (wf.mode === "wf") wfRender(); else if (wf.mode === "urls") urRender();
+  try {
+    localStorage.setItem("ohb-faq", JSON.stringify(FAQ_DATA)); localStorage.setItem("ohb-db", JSON.stringify(DB_DATA));
+    localStorage.setItem("ohb-file", xlState.file); localStorage.setItem("ohb-loaded-at", String(Date.now()));
+  } catch (e) {}
+  mainLoadLabel.textContent = xlState.file.length > 24 ? xlState.file.slice(0, 22) + "…" : xlState.file;
+  mainLoadBtn.classList.add("loaded");
+  searchInput.value = ""; updateClearBtn();
+  xlClose();
+  showToast((done.join(" · ") || "Workflow settings updated") + ". Kept in this browser; use Save Data to share it.", 5000);
+}
+
+/* ── Download as Excel ── */
+function xlSheet(rows, header, widths) {
+  var ws = XLSX.utils.json_to_sheet(rows, { header: header });
+  if (!rows.length) XLSX.utils.sheet_add_aoa(ws, [header], { origin: "A1" });
+  ws["!cols"] = widths.map(function(w) { return { wch: w }; });
+  ws["!autofilter"] = { ref: ws["!ref"] };
+  return ws;
+}
+function xlWorkbook(parts) {
+  var wb = XLSX.utils.book_new();
+  if (parts.indexOf("faq") > -1) XLSX.utils.book_append_sheet(wb, xlSheet(FAQ_DATA.map(function(r) { return { ID: r.id, Category: r.category, Question: r.question, Answer: r.answer }; }), ["ID", "Category", "Question", "Answer"], [6, 18, 50, 90]), "Ticket Replies");
+  if (parts.indexOf("db") > -1) XLSX.utils.book_append_sheet(wb, xlSheet(DB_DATA.map(function(r) { return { ID: r.id, Header: r.header, Subheader: r.subheader, Category: r.category, Database: r.database, Name: r.name, Description: r.description, SQL: r.sql }; }), ["ID", "Header", "Subheader", "Category", "Database", "Name", "Description", "SQL"], [6, 20, 20, 12, 12, 36, 48, 80]), "DB Queries");
+  if (parts.indexOf("wf") > -1) {
+    XLSX.utils.book_append_sheet(wb, xlSheet(wfToRows(WF_DATA), ["Journey", "Stage", "Tab", "Section", "Subsection", "Name", "SQL", "Notes"], [14, 16, 18, 30, 30, 30, 90, 24]), "Workflow Queries");
+    var js = wfJourneys();
+    XLSX.utils.book_append_sheet(wb, xlSheet(js.map(function(j) { var m = WF_META[j] || {}; return { Journey: j, "ID prefix": m.idPrefix || "", "ID digits": m.idWidth || "", Schema: m.schema || "", "Other schemas": (m.schemas || []).join(", ") }; }), ["Journey", "ID prefix", "ID digits", "Schema", "Other schemas"], [18, 12, 10, 16, 30]), "Workflow Settings");
+  }
+  if (parts.indexOf("urls") > -1) XLSX.utils.book_append_sheet(wb, xlSheet(urToSheetRows(URL_DATA), ["Group", "Name", "UAT", "PROD", "DR", "Notes"], [24, 28, 48, 48, 48, 30]), "Project URLs");
+  var help = XLSX.utils.aoa_to_sheet([
+    ["Operate Help Book data"], [""],
+    ["Edit the sheets, save, then click Load File in the Help Book and choose this file."],
+    ["For each part you can Add to existing (new rows are added, matching rows are updated, nothing is removed) or Replace."],
+    ["Rows are matched on: Ticket Replies = Question; DB Queries = Name; Workflow Queries = Journey, Tab, Section, Subsection, Name; Project URLs = Group + Name."],
+    ["Workflow SQL: {app_id} is filled from the Application ID box, {f_key} from F Key, {schema}. follows the Schema list. Real IDs and schema names also work."],
+    ["Project URLs: one row per link, with its UAT, PROD and DR address (leave empty if none)."],
+    ["Do not put passwords or real customer data in this file."]]);
+  help["!cols"] = [{ wch: 130 }];
+  XLSX.utils.book_append_sheet(wb, help, "How to use");
+  return wb;
+}
+function xlDownload(part) {
+  var parts = part === "all" ? XL_ORDER.slice() : [part];
+  var d = new Date(), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  var name = "operate-help-book-" + (part === "all" ? "all" : { faq: "ticket-replies", db: "db-queries", wf: "workflow-queries", urls: "project-urls" }[part]) + "-" + stamp + ".xlsx";
+  dsDownloadBlob(new Blob([XLSX.write(xlWorkbook(parts), { bookType: "xlsx", type: "array" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), name);
+  showToast("Saved " + name);
+}
+(function() {
+  var m = document.getElementById("xlMenu");
+  if (!m) return;
+  /* row counts are filled in the moment the menu is clicked, so they are never stale */
+  function fill() {
+    var n = { faq: FAQ_DATA.length, db: DB_DATA.length, wf: WF_DATA.length, urls: URL_DATA.length };
+    m.querySelectorAll("[data-xlx]").forEach(function(b) { var k = b.getAttribute("data-xlx"), s = b.querySelector("small"); if (s && n[k] !== undefined) s.textContent = n[k] + " row" + (n[k] === 1 ? "" : "s"); });
+  }
+  m.querySelector("summary").addEventListener("click", fill);
+  m.addEventListener("toggle", function() { if (m.open) fill(); });
+  m.addEventListener("click", function(e) { var b = e.target.closest("[data-xlx]"); if (!b) return; m.open = false; xlDownload(b.getAttribute("data-xlx")); });
+  document.addEventListener("click", function(e) { if (m.open && !m.contains(e.target)) m.open = false; });
+})();
 
 /* ─── Spotlight ───────────────────────────────────────────────────────── */
 var spotlightActiveIdx = -1;
