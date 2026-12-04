@@ -1794,12 +1794,16 @@
     .wf-stage.on { background: var(--navy); border-color: var(--navy); color: var(--bg); }
     .wf-menu .tt-menu-list { left: auto; right: 0; }
     .wf-params {
-      position: sticky; top: 52px; z-index: 30; display: flex; flex-wrap: wrap; gap: .55rem .9rem; align-items: flex-end;
+      position: sticky; top: 52px; z-index: 30; display: flex; flex-wrap: wrap; gap: .55rem .9rem; align-items: flex-start;
       background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: .6rem .8rem;
       box-shadow: 0 6px 18px rgba(10,15,40,.06);
     }
     .wf-param { display: flex; flex-direction: column; gap: .2rem; min-width: 0; flex: 0 1 15rem; }
-    .wf-param > span { font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-60); }
+    /* every label is one line of the same height and every box the same height, so the boxes line up;
+       the expanded ID under Application ID hangs below without pushing anything */
+    .wf-param > span { font-size: .64rem; line-height: 1rem; height: 1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wf-param input, .wf-param select { box-sizing: border-box; height: 2.25rem; }
+    .wf-params > [data-wf="clear-vals"] { align-self: flex-start; margin-top: 1.2rem; height: 2.25rem; }
     .wf-param input {
       font-family: var(--mono); font-size: .84rem; color: var(--navy); background: var(--bg); border: 1.5px solid var(--border);
       border-radius: 8px; padding: .4rem .55rem; min-width: 0; width: 100%;
@@ -1809,6 +1813,7 @@
     .wf-param select { font-family: var(--mono); font-size: .84rem; color: var(--navy); background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: .4rem .45rem; min-width: 0; width: 100%; }
     .wf-param select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .wf-param-schema input:not([hidden]) { margin-top: .3rem; }
+    .wf-param { gap: .2rem; }
     .wf-param-res { font-family: var(--mono); font-size: .66rem; color: var(--accent); word-break: break-all; }
     @media (max-width: 900px) {
       .wf-params { position: static; box-shadow: none; }
@@ -4553,6 +4558,7 @@ document.addEventListener("keydown", function(e){
   if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); if (spotOpen) closeSpotlight(); else openSpotlight(); return; }
 
   if (spotOpen) return; /* let spotlight handle its own keys */
+  if (modalOpen && e.key === "Escape") { e.preventDefault(); closeModal(); return; } /* wherever focus is */
 
   if (e.key==="/" && !inInput && !modalOpen) { e.preventDefault(); searchInput.focus(); searchInput.select(); return; }
   if (e.key==="Escape" && active===searchInput && !modalOpen) { searchClear.click(); searchInput.blur(); return; }
