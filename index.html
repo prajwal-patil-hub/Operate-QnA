@@ -52,7 +52,7 @@
       --mk3: #fbcfe8; --mk3s: #be185d;
       --mk4: #fed7aa; --mk4s: #c2410c;
       --mk5: #ddd6fe; --mk5s: #6d28d9;
-      --blank-row: rgba(234,179,8,.16); --blank-c: #a16207;
+      --blank-row: rgba(234,179,8,.16); --blank-c: #a16207; --blank-mk: #eab308;
     }
 
     /* ── Dark tokens ─────────────────────────────────────────────────── */
@@ -94,7 +94,7 @@
       --mk3: rgba(244,114,182,.34); --mk3s: #f9a8d4;
       --mk4: rgba(251,146,60,.34); --mk4s: #fdba74;
       --mk5: rgba(167,139,250,.38); --mk5s: #c4b5fd;
-      --blank-row: rgba(250,204,21,.12); --blank-c: #fde047;
+      --blank-row: rgba(250,204,21,.12); --blank-c: #fde047; --blank-mk: #facc15;
     }
 
     html { scroll-behavior: smooth; font-size: 16px; }
@@ -2221,6 +2221,118 @@
     .la-act-c .la-btn { display: flex; width: 100%; justify-content: center; }
     .la-act-c .la-btn + .la-btn { margin-top: .3rem; }
     .la-read-case { margin-left: .35rem; vertical-align: middle; }
+    /* ── small status tags ── */
+    .tag { display: inline-flex; align-items: center; font-size: .68rem; font-weight: 800; border-radius: 6px; padding: .12rem .45rem; white-space: nowrap; }
+    .t-err { background: var(--red-light); color: var(--red); }
+    .t-warn { background: var(--amber-light); color: var(--amber); }
+    .t-ok { background: var(--green-light); color: var(--green); }
+    .t-blank { background: var(--blank-row); color: var(--blank-c); }
+
+    /* ── Data-fix script / Script check / Config compare ── */
+    .fx { display: flex; flex-direction: column; gap: .75rem; padding: 1rem 0 2rem; }
+    .fx[hidden] { display: none; }
+    .fx-intro h2 { margin: 0 0 .2rem; font-size: 1.05rem; color: var(--navy); }
+    .fx-intro p { margin: 0; font-size: .8rem; color: var(--navy-60); max-width: 62rem; line-height: 1.5; }
+    .fx-in { width: 12rem; font-family: var(--mono); }
+    .fx-short { width: 7.5rem; }
+    .fx .tt-ta.fx-ta, .fx .tt-ta.fx-ids, .fx .tt-ta.cf-ta, .la-note .tt-ta.la-note-ta {
+      position: static; width: 100%; box-sizing: border-box; border: 1.5px solid var(--border); border-radius: 8px; background: var(--bg); resize: vertical; color: var(--navy);
+      font-family: var(--mono); font-size: .76rem; line-height: 20px; padding: .45rem .6rem; white-space: pre; overflow: auto;
+    }
+    .fx .tt-ta.fx-ta { min-height: 4.6rem; flex: 1 1 100%; }
+    .fx .tt-ta.fx-ids { border: 0; border-radius: 0; background: transparent; min-height: 340px; flex: 1; resize: none; }
+    .fx .tt-ta:focus-visible, .la-note-ta:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    #fxSetBox .tt-hint { flex: 1 1 100%; line-height: 1.45; }
+    #fxSetBox[hidden] { display: none; }
+    .fx-code { margin: 0; flex: 1; min-height: 340px; max-height: 620px; overflow: auto; padding: .6rem .75rem; font-family: var(--mono); font-size: .76rem; line-height: 20px; white-space: pre; color: var(--navy); font-variant-ligatures: none; tab-size: 2; }
+    .fx-empty { margin: 0; font-family: var(--font); font-size: .8rem; color: var(--navy-60); white-space: normal; padding: .6rem .2rem; }
+    .fx-checks { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .fx-chk { font-size: .74rem; border-radius: 8px; padding: .3rem .6rem; line-height: 1.4; }
+    .fx-err { background: var(--red-light); color: var(--red); }
+    .fx-warn { background: var(--amber-light); color: var(--amber); }
+    .fx-ok { background: var(--green-light); color: var(--green); }
+    .sk-bar { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; }
+    .sk-file { cursor: pointer; }
+    .sk-editor { height: 520px; }
+    .sk-editor .tt-ta.drag-over { background: var(--accent-light); }
+    .sk-out { display: flex; flex-direction: column; gap: .4rem; padding: .6rem; overflow: auto; max-height: 520px; }
+    .sk-f { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .6rem; text-align: left; font-family: var(--font); font-size: .78rem; line-height: 1.45; color: var(--navy);
+      border: 1.5px solid var(--border); border-left: 4px solid var(--c); border-radius: 8px; background: var(--surface); padding: .45rem .6rem; cursor: pointer; }
+    .sk-f:hover, .sk-f:focus-visible { background: var(--navy-06); }
+    .sk-err { --c: var(--red); } .sk-warn { --c: var(--amber); }
+    .sk-ln { font-weight: 800; color: var(--c); font-variant-numeric: tabular-nums; }
+    .sk-clean { margin: 0; font-size: .85rem; font-weight: 700; color: var(--green); }
+    .sk-passed { font-size: .76rem; color: var(--navy-60); margin-top: .3rem; }
+    .sk-passed summary { cursor: pointer; font-weight: 700; }
+    .sk-passed ul { margin: .4rem 0 0; padding-left: 1.1rem; columns: 2 14rem; }
+    #skSum { display: inline-flex; gap: .3rem; margin-left: auto; }
+    .cf-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+    @media (max-width: 900px) { .cf-cols { grid-template-columns: minmax(0, 1fr); } }
+    .cf-col { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+    .cf-head { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+    .cf-name { width: 6.5rem; font-family: var(--font); font-weight: 800; font-size: .82rem; color: var(--navy); background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; padding: .25rem .5rem; }
+    .cf-meta { flex: 1; min-width: 0; }
+    .fx .tt-ta.cf-ta { height: 210px; resize: vertical; }
+    .fx .tt-ta.cf-ta.drag-over { background: var(--accent-light); border-color: var(--accent); }
+    .cf-bar { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; }
+    .cf-q { width: 12rem; }
+    .cf-sum { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
+    .cf-act { margin-left: auto; display: inline-flex; gap: .3rem; flex-wrap: wrap; }
+    .cf-tbl td { vertical-align: top; }
+    .cf-k { font-family: var(--mono); font-size: .72rem; word-break: break-all; min-width: 12rem; }
+    .cf-v { font-family: var(--mono); font-size: .72rem; word-break: break-all; min-width: 8rem; }
+    .cf-miss { color: var(--navy-30); font-style: italic; }
+    .cf-diff { background: var(--red-light); color: var(--red); font-weight: 700; }
+    .cf-warn .cf-diff { background: var(--amber-light); color: var(--amber); }
+    .cf-lock { font-family: var(--font); font-size: .62rem; font-weight: 800; color: var(--navy-60); border: 1px solid var(--border); border-radius: 4px; padding: 0 .25rem; }
+
+    /* ── Application journey and ticket note ── */
+    .la-journey { display: flex; flex-direction: column; gap: .75rem; }
+    .la-journey .tt-field select { max-width: 22rem; font-family: var(--mono); font-size: .76rem; font-weight: 700; border: 1.5px solid var(--border); border-radius: 8px; padding: .3rem .5rem; background: var(--surface); color: var(--navy); }
+    .la-j-top { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+    .la-j-chip { font-size: .74rem; font-weight: 700; border: 1.5px solid var(--border); border-radius: 999px; padding: .2rem .6rem; color: var(--navy); }
+    .la-j-chip.mono { font-family: var(--mono); background: var(--navy); color: var(--bg); border-color: var(--navy); }
+    .la-j-act { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: .3rem; }
+    .la-j-steps { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+    .la-j-step { display: flex; flex-direction: column; align-items: flex-start; text-align: left; border: 1.5px solid var(--border); border-radius: 8px; padding: .3rem .55rem; background: var(--surface); cursor: pointer; font-family: var(--font); color: var(--navy); }
+    .la-j-step b { font-size: .74rem; }
+    .la-j-step small { font-size: .66rem; color: var(--navy-60); }
+    .la-j-step.ok { background: var(--green-light); border-color: transparent; }
+    .la-j-step.blank { background: var(--blank-row); border-color: var(--blank-c); }
+    .la-j-step.bad { background: var(--red-light); border-color: var(--red); }
+    .la-j-step.last { box-shadow: 0 0 0 2px var(--navy); }
+    .la-j-step:hover { filter: brightness(.97); }
+    .la-j-arrow { color: var(--navy-30); font-weight: 800; }
+    .la-j-more { font-size: .72rem; color: var(--navy-60); }
+    .la-j-strip { display: flex; flex-direction: column; gap: .3rem; }
+    .la-j-track { position: relative; height: 30px; border-radius: 8px; background: var(--navy-06); margin-right: 6px; }
+    .la-j-mk { position: absolute; top: 4px; bottom: 4px; width: 3px; margin-left: -1px; border: 0; border-radius: 2px; padding: 0; cursor: pointer; }
+    .la-j-mk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mk-err { background: var(--red); z-index: 3; } .mk-warn { background: var(--amber); z-index: 1; } .mk-blank { background: var(--blank-mk); z-index: 2; }
+    .la-j-mk.mk-gap { background: repeating-linear-gradient(90deg, var(--amber-light) 0 4px, transparent 4px 7px); border: 1px dashed var(--amber); top: 9px; bottom: 9px; margin-left: 0; z-index: 0; }
+    .la-j-end { position: absolute; top: -3px; bottom: -3px; width: 3px; background: var(--navy); border-radius: 2px; margin-left: -2px; }
+    .la-j-axis { display: flex; justify-content: space-between; font-size: .66rem; color: var(--navy-60); font-variant-numeric: tabular-nums; }
+    .la-j-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .68rem; color: var(--navy-60); }
+    .la-j-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .3rem; vertical-align: -1px; }
+    .la-j-legend i.mk-gap { border: 1px dashed var(--amber); background: var(--amber-light); }
+    .la-j-stop { border: 2px solid var(--c); border-radius: 12px; padding: .65rem .85rem; background: var(--cl); font-size: .8rem; line-height: 1.55; color: var(--navy); }
+    .la-j-stop.bad { --c: var(--red); --cl: var(--red-light); } .la-j-stop.warn { --c: var(--blank-c); --cl: var(--blank-row); } .la-j-stop.ok { --c: var(--green); --cl: var(--green-light); }
+    .la-j-stop p { margin: 0; }
+    .la-j-stop ul { margin: .35rem 0 0; padding-left: 1.1rem; }
+    .la-j-stop code { font-family: var(--mono); font-size: .74rem; word-break: break-word; }
+    .la-j-events summary { cursor: pointer; font-size: .78rem; font-weight: 800; color: var(--navy); }
+    .la-j-events summary small { font-weight: 600; color: var(--navy-60); }
+    .la-j-events ol { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; }
+    .la-j-events li { display: grid; grid-template-columns: 5.6rem 4.6rem minmax(0, 1fr) auto; gap: .5rem; align-items: baseline; font-size: .74rem; padding: .2rem 0; border-bottom: 1px solid var(--navy-06); }
+    .la-j-t { font-variant-numeric: tabular-nums; color: var(--navy-60); }
+    .la-j-txt { font-family: var(--mono); font-size: .7rem; word-break: break-word; }
+    .la-j-events .tag { justify-content: center; }
+    @media (max-width: 600px) { .la-j-events li { grid-template-columns: 4.6rem minmax(0, 1fr); } .la-j-events li .la-j-t { grid-column: 1; } .la-j-txt { grid-column: 1 / -1; } }
+    .la-note { display: flex; flex-direction: column; gap: .5rem; border: 1.5px solid var(--border); border-radius: 12px; padding: .7rem; background: var(--bg); }
+    .la-note-opts { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; }
+    .la-note-opts .tt-check.is-off { opacity: .45; cursor: default; }
+    .la-note .tt-ta.la-note-ta { min-height: 15rem; white-space: pre-wrap; font-family: var(--font); font-size: .8rem; line-height: 1.55; background: var(--surface); }
+    .la-note-act { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
     .fv-foot { padding: .4rem .9rem; border-top: 1.5px solid var(--border); font-size: .7rem; color: var(--navy-60); display: flex; gap: 1rem; flex-wrap: wrap; }
     .la-linkbtn {
       border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline;
@@ -2719,6 +2831,8 @@
           <button class="tt-mode active" id="dbModeSaved" role="tab" aria-selected="true">Saved queries</button>
           <button class="tt-mode" id="dbModeWf" role="tab" aria-selected="false">Queries by workflow</button>
           <button class="tt-mode" id="dbModeUrl" role="tab" aria-selected="false">Project URLs</button>
+          <button class="tt-mode" id="dbModeFix" role="tab" aria-selected="false">Data-fix script</button>
+          <button class="tt-mode" id="dbModeChk" role="tab" aria-selected="false">Script check</button>
         </div>
       </div>
 
@@ -2738,6 +2852,8 @@
       <div id="dbSavedView"><div id="dbList" style="padding-top:.5rem"></div></div>
       <div id="wfView" class="wf" hidden></div>
       <div id="urView" class="wf ur" hidden></div>
+      <div id="fxView" class="fx" hidden></div>
+      <div id="skView" class="fx" hidden></div>
 
     </div><!-- /view-db -->
 
@@ -2849,6 +2965,7 @@
             <button class="tt-mode active" id="ttModeEdit" role="tab" aria-selected="true">Format &amp; edit</button>
             <button class="tt-mode" id="ttModeCmp" role="tab" aria-selected="false">Compare</button>
             <button class="tt-mode" id="ttModeCol" role="tab" aria-selected="false">Column to SQL list</button>
+            <button class="tt-mode" id="ttModeCfg" role="tab" aria-selected="false">Config compare</button>
           </div>
           <p class="tt-note">Runs only in this browser. Nothing you paste is saved or sent anywhere.</p>
         </div>
@@ -3001,6 +3118,7 @@
         </div>
 
         <!-- Compare -->
+        <div id="cfView" class="tt-stack fx" hidden></div>
         <div id="ttCmp" class="tt-stack" hidden>
           <div class="tt-toolbar" role="toolbar" aria-label="Compare options">
             <label class="tt-check"><input type="checkbox" id="ttCWs"> Ignore spaces</label>
@@ -3970,7 +4088,7 @@ function getDBFiltered() {
 
 /* ─── DB render ───────────────────────────────────────────────────────── */
 function renderDB() {
-  if (typeof wf !== "undefined" && wf) { if (wf.mode === "wf") { wfRender(); return; } if (wf.mode === "urls") { urRender(); return; } }
+  if (typeof wf !== "undefined" && wf) { if (wf.mode === "wf") { wfRender(); return; } if (wf.mode === "urls") { urRender(); return; } if (wf.mode === "fix") { fxInit(); return; } if (wf.mode === "chk") { skInit(); return; } }
   var items = getDBFiltered();
   dbList.innerHTML = "";
 
@@ -6068,6 +6186,7 @@ function laRender() {
   h += '<section class="la-card"><h3 class="la-h">Key findings</h3><ul class="la-insights">' +
     A.insights.map(function(x) { return '<li class="lv-' + x.lv + '"><i class="la-dot" aria-hidden="true"></i><span>' + laMd(x.s) + '</span></li>'; }).join("") +
   '</ul></section>';
+  h += laJourneyHtml();
   h += '<section class="la-card la-stack" aria-label="Compared with earlier logs"><h3 class="la-h">Compared with earlier logs <small>what is new, gone or more frequent</small></h3><div id="laCmp" class="la-stack"></div></section>';
 
   if (A.jenkins) h += '<section class="la-card la-stack" aria-label="Jenkins build"><h3 class="la-h">Jenkins build</h3>' + laJenkinsHtml() + '</section>';
@@ -6217,7 +6336,7 @@ function laCasesHtml() {
   var list = logA.cases, h = '<div class="la-tblwrap"><table class="la-tbl"><thead><tr><th scope="col">Case</th><th scope="col" class="r">Entries</th><th scope="col" class="r">Errors</th><th scope="col" class="r">Warnings</th><th scope="col">Time</th><th scope="col">Most frequent error</th></tr></thead><tbody>';
   list.slice(0, 50).forEach(function(c) {
     var on = logState.caseId === c.id, top = laTopKeys(c.top, 1)[0];
-    h += '<tr class="' + (on ? 'on' : '') + (c.err ? ' bad' : '') + '"><td class="la-tk"><button class="la-linkbtn" data-act="case" data-k="' + laAttr(c.id) + '" aria-pressed="' + on + '" title="Show only this case\'s lines">' + laEsc(c.id) + '</button> <button class="la-btn la-btn-sm la-read-case" data-act="read-case" data-k="' + laAttr(c.id) + '" title="Open the full file with only this case\'s lines">Read</button></td>' +
+    h += '<tr class="' + (on ? 'on' : '') + (c.err ? ' bad' : '') + '"><td class="la-tk"><button class="la-linkbtn" data-act="case" data-k="' + laAttr(c.id) + '" aria-pressed="' + on + '" title="Show only this case\'s lines">' + laEsc(c.id) + '</button> <button class="la-btn la-btn-sm la-read-case" data-act="read-case" data-k="' + laAttr(c.id) + '" title="Open the full file with only this case\'s lines">Read</button> <button class="la-btn la-btn-sm la-read-case" data-act="journey" data-k="' + laAttr(c.id) + '" title="Where this application went and where it stopped">Journey</button></td>' +
       '<td class="r">' + c.n.toLocaleString() + '</td><td class="r">' + (c.err ? '<b class="la-bad">' + c.err + '</b>' : '0') + '</td><td class="r">' + c.warn + '</td>' +
       '<td>' + (c.first !== null ? laWhen(c.first) + (c.last > c.first ? ' to ' + laWhen(c.last) : '') : '') + '</td>' +
       '<td>' + (top ? '<span class="la-tmsg" title="' + laAttr(laMask(top)) + '">' + laEsc(laTrunc(top, 80)) + '</span>' + (c.top[top] > 1 ? ' ×' + c.top[top] : '') : '') + '</td></tr>';
@@ -6812,6 +6931,13 @@ function laReanalyse(reparse) {
 }
 
 logResults.addEventListener("click", function(ev) {
+  var ns = ev.target.closest && ev.target.closest("[data-note-style]");
+  if (ns) {
+    laNoteOpts().style = ns.getAttribute("data-note-style");
+    ns.parentNode.querySelectorAll("[data-note-style]").forEach(function(x) { x.classList.toggle("active", x === ns); });
+    var nta = document.getElementById("laNoteTa"); if (nta && logState.jData) nta.value = laNoteText(logState.jData);
+    return;
+  }
   var b = ev.target.closest("[data-act]");
   if (!b || !logA) return;
   var act = b.getAttribute("data-act");
@@ -6859,6 +6985,17 @@ logResults.addEventListener("click", function(ev) {
     fvOpen();
   } else if (act === "open-line") {
     fvOpen(+b.getAttribute("data-n"));
+  } else if (act === "journey") {
+    logState.jCase = b.getAttribute("data-k"); laJourneyRefresh();
+    var jc = document.getElementById("laJourney"); if (jc) { jc.scrollIntoView({ behavior: "smooth", block: "start" }); var sel = document.getElementById("laJCase"); if (sel) sel.focus({ preventScroll: true }); }
+  } else if (act === "j-copy") {
+    writeClipboard(laJourneyText(logState.jData), function() { showToast("Journey copied" + (logState.mask ? " (masked)" : "")); });
+  } else if (act === "j-note") {
+    logState.jNote = !logState.jNote; laJourneyRefresh();
+    if (logState.jNote) { var ta = document.getElementById("laNoteTa"); if (ta) ta.focus(); }
+  } else if (act === "note-copy") {
+    var nt = document.getElementById("laNoteTa");
+    writeClipboard(nt.value, function() { showToast("Ticket note copied"); });
   } else if (act === "read-case") {
     fvOpen(null, { only: b.getAttribute("data-k") });
   } else if (act === "copy-empty") {
@@ -6944,6 +7081,8 @@ logResults.addEventListener("toggle", function(ev) {
 
 logResults.addEventListener("change", function(ev) {
   var t = ev.target;
+  if (t.id === "laJCase") { logState.jCase = t.value; laJourneyRefresh(); var s2 = document.getElementById("laJCase"); if (s2) s2.focus(); return; }
+  if (t.hasAttribute && t.hasAttribute("data-note")) { laNoteOpts()[t.getAttribute("data-note")] = t.checked; var ta = document.getElementById("laNoteTa"); if (ta && logState.jData) ta.value = laNoteText(logState.jData); return; }
   if (t.id === "laCmpBase") { logBase = t.value; laRefreshCompare(); }
   else if (t.id === "laMemOn") {
     logRemember = t.checked;
@@ -7590,7 +7729,7 @@ if (typeof WF_DATA === "undefined") var WF_DATA = [];
 if (typeof WF_META === "undefined") var WF_META = {};
 var wf = { on: false, mode: "wf", journey: "", stage: "", tab: "", edits: {}, editing: {}, vals: {}, flash: "", open: {} };
 try { wf.vals = JSON.parse(localStorage.getItem("ohb-wf-vals") || "{}") || {}; } catch (e) { wf.vals = {}; }
-try { var wfUi = JSON.parse(localStorage.getItem("ohb-wf-ui") || "{}") || {}; wf.mode = /^(saved|wf|urls)$/.test(wfUi.mode) ? wfUi.mode : wfUi.on === false ? "saved" : "wf"; wf.on = wf.mode === "wf"; wf.journey = wfUi.journey || ""; wf.stage = wfUi.stage || ""; wf.tab = wfUi.tab || ""; } catch (e) {}
+try { var wfUi = JSON.parse(localStorage.getItem("ohb-wf-ui") || "{}") || {}; wf.mode = /^(saved|wf|urls|fix|chk)$/.test(wfUi.mode) ? wfUi.mode : wfUi.on === false ? "saved" : "wf"; wf.on = wf.mode === "wf"; wf.journey = wfUi.journey || ""; wf.stage = wfUi.stage || ""; wf.tab = wfUi.tab || ""; } catch (e) {}
 var WF_LEVELS = ["journey", "stage", "tab", "section", "subsection"];
 var WF_PARAM_LABEL = { app_id: "Application ID", schema: "Schema" };
 var WF_SQL_KW = /^(select|from|where|and|or|not|in|is|null|like|between|order|by|group|having|join|left|right|inner|outer|full|on|as|distinct|union|all|insert|into|values|update|set|delete|merge|with|case|when|then|else|end|exists|asc|desc|count|sum|min|max|avg|nvl|to_char|to_date|trunc|sysdate|rownum|fetch|first|rows|only|limit|offset)$/i;
@@ -7789,15 +7928,16 @@ function wfHlSql(r) {
 /* ── Rendering ── */
 var wfView = document.getElementById("wfView");
 /* DB Queries has three views: saved queries, queries by workflow, project URLs */
-var DB_MODE_PH = { saved: "Search queries…", wf: "Search tables, sections, SQL…", urls: "Search applications, links…" };
+var DB_MODE_PH = { saved: "Search queries…", wf: "Search tables, sections, SQL…", urls: "Search applications, links…", fix: "Search queries…", chk: "Search queries…" };
 function dbSetMode(m) {
   wf.mode = m; wf.on = m === "wf"; wfSaveUi();
-  [["saved", "dbModeSaved", "dbSavedView"], ["wf", "dbModeWf", "wfView"], ["urls", "dbModeUrl", "urView"]].forEach(function(x) {
+  [["saved", "dbModeSaved", "dbSavedView"], ["wf", "dbModeWf", "wfView"], ["urls", "dbModeUrl", "urView"], ["fix", "dbModeFix", "fxView"], ["chk", "dbModeChk", "skView"]].forEach(function(x) {
     var on = x[0] === m, btn = document.getElementById(x[1]);
     btn.classList.toggle("active", on); btn.setAttribute("aria-selected", String(on));
     document.getElementById(x[2]).hidden = !on;
   });
   document.getElementById("dbExpandAllBtn").style.visibility = m === "saved" ? "" : "hidden";
+  document.getElementById("dbResultsMeta").style.display = m === "fix" || m === "chk" ? "none" : "";
   if (currentSection === "db") document.querySelector("main .content").classList.toggle("is-wide", m !== "saved");
   if (searchInput && currentSection === "db") searchInput.placeholder = DB_MODE_PH[m];
   renderDB();
@@ -8012,6 +8152,8 @@ function wfExample() {
 document.getElementById("dbModeSaved").addEventListener("click", function() { dbSetMode("saved"); });
 document.getElementById("dbModeWf").addEventListener("click", function() { dbSetMode("wf"); });
 document.getElementById("dbModeUrl").addEventListener("click", function() { dbSetMode("urls"); });
+document.getElementById("dbModeFix").addEventListener("click", function() { dbSetMode("fix"); });
+document.getElementById("dbModeChk").addEventListener("click", function() { dbSetMode("chk"); });
 wfView.addEventListener("input", function(e) {
   var t = e.target, k = t.getAttribute && t.getAttribute("data-wf-param");
   if (k) {
@@ -9919,17 +10061,18 @@ document.getElementById("ttCClear").addEventListener("click", function() { ttA.v
 
 function ttMode(m) {
   if (m === true) m = "cmp"; else if (m === false || !m) m = "edit";
-  [["edit", "ttEdit", "ttModeEdit"], ["cmp", "ttCmp", "ttModeCmp"], ["col", "ttCol", "ttModeCol"]].forEach(function(x) {
+  [["edit", "ttEdit", "ttModeEdit"], ["cmp", "ttCmp", "ttModeCmp"], ["col", "ttCol", "ttModeCol"], ["cfg", "cfView", "ttModeCfg"]].forEach(function(x) {
     var on = x[0] === m;
     document.getElementById(x[1]).hidden = !on;
     document.getElementById(x[2]).classList.toggle("active", on);
     document.getElementById(x[2]).setAttribute("aria-selected", String(on));
   });
-  if (m === "cmp") ttCompare(); else if (m === "col") { ctBuild(); ctIn.focus(); } else { ttGutterFor(ttIn, ttGutter); ttPaintHl(); }
+  if (m === "cmp") ttCompare(); else if (m === "col") { ctBuild(); ctIn.focus(); } else if (m === "cfg") cfInit(); else { ttGutterFor(ttIn, ttGutter); ttPaintHl(); }
 }
 document.getElementById("ttModeEdit").addEventListener("click", function() { ttMode("edit"); });
 document.getElementById("ttModeCmp").addEventListener("click", function() { ttMode("cmp"); });
 document.getElementById("ttModeCol").addEventListener("click", function() { ttMode("col"); });
+document.getElementById("ttModeCfg").addEventListener("click", function() { ttMode("cfg"); });
 
 /* ─── Column → SQL list ──────────────────────────────────────────────── */
 var ctIn = document.getElementById("ctIn"), ctOut = document.getElementById("ctOut"), ctB = document.getElementById("ctB");
@@ -11289,6 +11432,842 @@ dsWork.addEventListener("change", async function(e) {
   };
   document.head.appendChild(s);
 })();
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Log Analyser → Application journey and ticket note
+   One application's path through the log: the screens / controls it went
+   through, its errors, blank query results and long waits, where it stopped,
+   and a ticket note built from those facts (a template, no AI).
+   ═══════════════════════════════════════════════════════════════════════ */
+var LA_STEP_RE = /\bcontrol\s*:\s*([A-Za-z_][\w]{2,60})|eventHandlingFunc::([A-Za-z_][\w]{2,60})::|\bActivity(?:Name)?\s*(?:==>|=>|:|=)\s*([A-Za-z][\w .-]{2,40}?)(?=\s*(?:[,;|]|$))|\bsection\s*(?:==>|:|=)\s*([A-Za-z][\w .-]{2,40}?)(?=\s*(?:[,;|]|$))/i;
+var LA_GAP_MS = 5000;
+function laJourneyOf(id) {
+  var A = logA, E = A.entries, ev = [], steps = [], list = [];
+  for (var i = 0; i < E.length; i++) { var e = E[i]; if (e.caseId === id || (!e.caseId && e.raw.indexOf(id) > -1)) list.push(e); }
+  if (!list.length) return null;
+  var J = { id: id, list: list, first: null, last: null, err: 0, warn: 0, blank: 0, steps: steps, ev: ev, lastErr: null, lastBlank: null, kb: null, apiErr: null, gaps: [], acts: [] };
+  var prev = null, curStep = null;
+  list.forEach(function(e) {
+    if (e.ts !== null) { if (J.first === null) J.first = e.ts; J.last = e.ts; }
+    var m = LA_STEP_RE.exec(e.msg.length > 600 ? e.msg.slice(0, 600) : e.msg);
+    if (m && m[3]) { var act = m[3].trim(); if (J.acts[J.acts.length - 1] !== act) J.acts.push(act); m = null; }
+    if (m) {
+      var name = (m[1] || m[2] || m[3] || m[4]).trim();
+      if (!curStep || curStep.name !== name) { curStep = { name: name, ts: e.ts, n: e.n, count: 0, err: 0, blank: 0 }; steps.push(curStep); }
+    }
+    if (curStep) curStep.count++;
+    var bad = LA_RANK[e.level] <= 1;
+    if (bad) { J.err++; J.lastErr = e; if (curStep) curStep.err++; ev.push({ k: "err", e: e, t: e.sig }); if (e.kb && e.kb.length) J.kb = e.kb[0]; if (e.apiErr) J.apiErr = e.apiErr; }
+    else if (e.level === "WARN") { J.warn++; ev.push({ k: "warn", e: e, t: e.sig }); }
+    if (e.empty) { J.blank++; J.lastBlank = e; if (curStep) curStep.blank++; ev.push({ k: "blank", e: e, t: e.empty.sql ? "No rows: " + e.empty.sql : "Blank result: " + laTrunc(e.msg, 160) }); }
+    if (prev && prev.ts !== null && e.ts !== null && e.ts - prev.ts >= LA_GAP_MS) { var g = { k: "gap", e: prev, next: e, ms: e.ts - prev.ts, t: "Waited " + laDur(e.ts - prev.ts) + " after: " + laTrunc(prev.msg, 120) }; J.gaps.push(g); ev.push(g); }
+    prev = e;
+  });
+  J.lastE = list[list.length - 1];
+  J.firstE = list[0];
+  ev.sort(function(a, b) { return a.e.n - b.e.n; });
+  return J;
+}
+function laJourneyCases() {
+  return logA.cases.slice().sort(function(a, b) { return (b.err - a.err) || ((b.last || 0) - (a.last || 0)); });
+}
+function laJourneyHtml() {
+  var A = logA, cs = laJourneyCases();
+  if (!cs.length) return "";
+  if (!logState.jCase || !A.cases.some(function(c) { return c.id === logState.jCase; })) logState.jCase = cs[0].id;
+  return '<section class="la-card la-journey" id="laJourney" aria-label="Application journey"><div class="la-h-row"><h3 class="la-h">Application journey <small>where one application went and where it stopped</small></h3>' +
+    '<div class="la-actions"><label class="tt-field">Application <select id="laJCase">' + cs.slice(0, 500).map(function(c) {
+      return '<option value="' + laAttr(c.id) + '"' + (c.id === logState.jCase ? ' selected' : '') + '>' + laEsc(c.id) + (c.err ? ' · ' + c.err + ' error' + (c.err > 1 ? 's' : '') : '') + '</option>';
+    }).join("") + '</select></label></div></div><div id="laJBody">' + laJourneyBody() + '</div></section>';
+}
+function laJourneyBody() {
+  var A = logA, J = laJourneyOf(logState.jCase);
+  if (!J) return '<p class="la-hint">No lines for this application in the chosen time range.</p>';
+  logState.jData = J;
+  var h = '<div class="la-j-top">' +
+    '<span class="la-j-chip mono">' + laEsc(J.id) + '</span>' +
+    (J.first !== null ? '<span class="la-j-chip">' + laWhen(J.first) + ' → ' + laWhen(J.last) + ' · ' + laDur(J.last - J.first) + '</span>' : '') +
+    '<span class="la-j-chip">' + J.list.length.toLocaleString() + ' entries</span>' +
+    (J.acts.length ? '<span class="la-j-chip" title="' + laAttr(J.acts.join(" › ")) + '">Activity: <b>' + laEsc(J.acts[J.acts.length - 1]) + '</b></span>' : '') +
+    (J.err ? '<span class="tag t-err">' + J.err + ' error' + (J.err > 1 ? 's' : '') + '</span>' : '<span class="tag t-ok">no errors</span>') +
+    (J.blank ? '<span class="tag t-blank">' + J.blank + ' blank result' + (J.blank > 1 ? 's' : '') + '</span>' : '') +
+    (J.gaps.length ? '<span class="tag t-warn">' + J.gaps.length + ' wait' + (J.gaps.length > 1 ? 's' : '') + ' over ' + (LA_GAP_MS / 1000) + ' s</span>' : '') +
+    '<span class="la-j-act"><button class="la-btn la-btn-sm" data-act="read-case" data-k="' + laAttr(J.id) + '">Show only its lines</button>' +
+    '<button class="la-btn la-btn-sm" data-act="j-copy">' + LA_ICON.copy + 'Copy journey</button>' +
+    '<button class="la-btn la-btn-sm tt-btn-main" data-act="j-note" aria-expanded="' + !!logState.jNote + '">Ticket note</button></span></div>';
+  /* steps */
+  if (J.steps.length) {
+    var st = J.steps.length > 24 ? J.steps.slice(0, 6).concat([null]).concat(J.steps.slice(-17)) : J.steps;
+    h += '<div class="la-j-steps" aria-label="Screens and controls in order">' + st.map(function(s, i) {
+      if (!s) return '<span class="la-j-more">… ' + (J.steps.length - 23) + ' more …</span>';
+      var last = s === J.steps[J.steps.length - 1], cls = s.err ? "bad" : s.blank ? "blank" : "ok";
+      return '<button class="la-j-step ' + cls + (last ? ' last' : '') + '" data-act="open-line" data-n="' + s.n + '" title="' + laAttr(s.name) + (s.ts !== null ? ' · ' + laWhen(s.ts) : '') + ' · ' + s.count + ' entries' + (s.err ? ' · ' + s.err + ' errors' : '') + (s.blank ? ' · ' + s.blank + ' blank results' : '') + '">' +
+        '<b>' + laEsc(laTrunc(s.name.replace(/^(F_|ALV_|QNL_)/, ""), 34)) + '</b><small>' + (s.ts !== null ? laClock(s.ts) : '') + (s.err ? ' · ' + s.err + ' err' : s.blank ? ' · ' + s.blank + ' blank' : '') + '</small></button>';
+    }).join('<span class="la-j-arrow" aria-hidden="true">›</span>') + '</div>';
+  }
+  /* time strip */
+  if (J.first !== null && J.last > J.first) {
+    var span = J.last - J.first, pos = function(ts) { return Math.max(0, Math.min(100, (ts - J.first) / span * 100)); };
+    var marks = J.ev.filter(function(x) { return x.e.ts !== null; }).slice(0, 400).map(function(x) {
+      var ts = x.k === "gap" ? x.e.ts : x.e.ts, w = x.k === "gap" ? Math.max(0.6, x.ms / span * 100) : 0;
+      return '<button class="la-j-mk mk-' + x.k + '" style="left:' + pos(ts).toFixed(2) + '%' + (w ? ';width:' + w.toFixed(2) + '%' : '') + '" data-act="open-line" data-n="' + x.e.n + '" title="' + laAttr(laWhen(ts) + ' · ' + laMask(laTrunc(x.t, 200))) + '" aria-label="' + laAttr(x.k + ' at ' + laWhen(ts)) + '"></button>';
+    }).join("");
+    h += '<div class="la-j-strip"><div class="la-j-track">' + marks + '<span class="la-j-end" style="left:100%" title="Last line ' + laWhen(J.last) + '"></span></div>' +
+      '<div class="la-j-axis">' + [0, .25, .5, .75, 1].map(function(f) { return '<span>' + laWhen(J.first + span * f) + '</span>'; }).join("") + '</div>' +
+      '<div class="la-j-legend"><span><i class="mk-err"></i>error</span><span><i class="mk-blank"></i>no rows ([[]])</span><span><i class="mk-warn"></i>warning</span><span><i class="mk-gap"></i>wait over ' + (LA_GAP_MS / 1000) + ' s</span></div></div>';
+  }
+  /* where it stopped */
+  var S = laJourneyStop(J);
+  h += '<div class="la-j-stop ' + (J.err ? 'bad' : J.blank ? 'warn' : 'ok') + '"><p>' + laMd(S.head) + '</p>' + (S.lines.length ? '<ul>' + S.lines.map(function(l) { return '<li>' + laMd(l) + '</li>'; }).join("") + '</ul>' : '') + '</div>';
+  /* key events */
+  var evs = J.ev.slice(-40);
+  if (evs.length) h += '<details class="la-j-events"' + (evs.length <= 8 ? ' open' : '') + '><summary>Key events <small>' + J.ev.length + (J.ev.length > 40 ? ', last 40 shown' : '') + '</small></summary><ol>' + evs.map(function(x) {
+    return '<li class="ev-' + x.k + '"><span class="la-j-t">' + (x.e.ts !== null ? laWhen(x.e.ts) : '') + '</span><span class="tag ' + { err: "t-err", warn: "t-warn", blank: "t-blank", gap: "t-warn" }[x.k] + '">' + { err: "error", warn: "warning", blank: "no rows", gap: "wait" }[x.k] + '</span>' +
+      '<span class="la-j-txt">' + laEsc(laTrunc(x.t, 220)) + '</span><button class="la-linkbtn" data-act="open-line" data-n="' + x.e.n + '">' + laEsc(laLineWord(x.e)) + '</button></li>';
+  }).join("") + '</ol></details>';
+  if (logState.jNote) h += laNoteHtml(J);
+  return h;
+}
+function laJourneyStop(J) {
+  var L = J.lastE, out = [], head;
+  var tail = logA.tsMax !== null && J.last !== null ? logA.tsMax - J.last : 0;
+  var lastStep = J.steps.length ? J.steps[J.steps.length - 1].name : "";
+  var actTxt = J.acts.length ? " (activity " + J.acts[J.acts.length - 1] + ")" : "";
+  if (J.lastErr) head = "**Stopped" + (lastStep ? " at " + lastStep : "") + actTxt + "**" + (J.lastErr.ts !== null ? ", " + laWhen(J.lastErr.ts) : "") + ": `" + laTrunc(J.lastErr.sig, 160) + "`";
+  else head = "**No error logged.** Last line" + (L.ts !== null ? " at " + laWhen(L.ts) : "") + (lastStep ? " in " + lastStep : "") + actTxt + ": `" + laTrunc(L.msg, 140) + "`";
+  var b = J.lastBlank;
+  if (b && (!J.lastErr || (b.n <= J.lastErr.n && (b.ts === null || J.lastErr.ts === null || J.lastErr.ts - b.ts <= 120000))))
+    out.push("Just before" + (b.ts !== null ? ", at " + laWhen(b.ts) : "") + ", " + (b.empty.sql ? "`" + laTrunc(b.empty.sql, 160) + "` returned **no rows**" : "a query returned **no rows**") + ". Check whether the row is missing" + (b.empty.sql && /\bfrom\s+([\w$#."]+)/i.test(b.empty.sql) ? " in **" + /\bfrom\s+([\w$#."]+)/i.exec(b.empty.sql)[1] + "**" : "") + ".");
+  if (J.apiErr) out.push("The API answered with error code **" + J.apiErr.code + "**" + (J.apiErr.msg ? ": `" + laTrunc(J.apiErr.msg, 100) + "`" : "") + ".");
+  if (J.kb) out.push("Known problem: **" + J.kb.t + "**. " + J.kb.k);
+  var big = J.gaps.slice().sort(function(a, b) { return b.ms - a.ms; })[0];
+  if (big && big.ms >= 15000) out.push("Longest wait: **" + laDur(big.ms) + "** after `" + laTrunc(big.e.msg, 90) + "`.");
+  if (tail >= 600000) out.push("No more lines for this application in the last **" + laDur(tail) + "** of the log: it did not continue (left by the user, or the step hung).");
+  return { head: head, lines: out };
+}
+function laJourneyText(J) {
+  var S = laJourneyStop(J), t = [];
+  t.push("Application " + J.id + (J.acts.length ? " · activity " + J.acts.join(" > ") : "") + (J.first !== null ? " · " + laWhen(J.first) + " to " + laWhen(J.last) : "") + " · " + J.list.length + " entries, " + J.err + " errors, " + J.blank + " blank results");
+  if (J.steps.length) t.push("Steps: " + J.steps.map(function(s) { return s.name + (s.err ? " (error)" : s.blank ? " (no rows)" : ""); }).join(" > "));
+  t.push(laPlain(S.head));
+  S.lines.forEach(function(l) { t.push("- " + laPlain(l)); });
+  if (J.ev.length) { t.push(""); t.push("Key events:"); J.ev.slice(-20).forEach(function(x) { t.push((x.e.ts !== null ? laWhen(x.e.ts) + "  " : "") + { err: "ERROR  ", warn: "WARN   ", blank: "NO ROWS", gap: "WAIT   " }[x.k] + "  " + laTrunc(x.t, 200) + "  (" + laLineWord(x.e) + ")"); }); }
+  return laMask(t.join("\n"));
+}
+
+/* ── Ticket note ── */
+var LA_NOTE_DEF = { sum: true, err: true, blank: true, check: true, wfq: true, faq: true, ext: false, style: "int" };
+function laNoteOpts() { if (!logState.noteOpt) logState.noteOpt = JSON.parse(JSON.stringify(LA_NOTE_DEF)); return logState.noteOpt; }
+function laNoteTable(J) { var b = J.lastBlank; var m = b && b.empty.sql ? /\bfrom\s+([\w$#."]+)/i.exec(b.empty.sql) : null; return m ? m[1].replace(/"/g, "") : ""; }
+function laNoteWf(J) {
+  var t = laNoteTable(J); if (!t || typeof WF_DATA === "undefined") return [];
+  var name = t.split(".").pop().toLowerCase(), re = new RegExp("\\b(?:\\{schema\\}\\.|[\\w$#]+\\.)?" + name.replace(/[$#]/g, "\\$&") + "\\b", "i");
+  return WF_DATA.filter(function(r) { return re.test(r.sql); }).slice(0, 3).map(function(r) {
+    var sch = wfSchemaVal(r.journey);
+    var sql = r.sql.replace(/\{schema\}\./gi, sch ? sch + "." : "").replace(/\{app_id\}/gi, J.id);
+    return { label: [r.tab, r.section, r.subsection, r.name].filter(Boolean).filter(function(x, i, a) { return a.indexOf(x) === i; }).join(" › "), sql: sql };
+  });
+}
+function laNoteFaq(J) {
+  if (typeof FAQ_DATA === "undefined" || !FAQ_DATA.length) return null;
+  var src = ((J.lastErr ? J.lastErr.sig : "") + " " + (J.kb ? J.kb.t : "") + " " + laNoteTable(J)).toLowerCase();
+  var words = (src.match(/[a-z]{5,}/g) || []).filter(function(w, i, a) { return a.indexOf(w) === i && !/^(error|failed|exception|response|status|inside|value|false|null)$/.test(w); });
+  if (words.length < 2) return null;
+  var best = null, bs = 0;
+  FAQ_DATA.forEach(function(r) { var t = (r.question + " " + r.answer).toLowerCase(), s = 0; words.forEach(function(w) { if (t.indexOf(w) > -1) s++; }); if (s > bs) { bs = s; best = r; } });
+  return bs >= 2 ? best : null;
+}
+function laNoteText(J) {
+  var o = laNoteOpts(), S = laJourneyStop(J), t = [], lastStep = J.steps.length ? J.steps[J.steps.length - 1].name : "";
+  var when = J.lastErr && J.lastErr.ts !== null ? J.lastErr.ts : J.last, b = J.lastBlank, tbl = laNoteTable(J), wfq = laNoteWf(J), faq = laNoteFaq(J);
+  var errTxt = J.lastErr ? laPlain(laTrunc(J.lastErr.sig, 200)) : "";
+  if (o.style === "br") {
+    t.push("Dear Team,");
+    t.push("");
+    t.push("We have checked application " + J.id + (when !== null ? " for " + laDate(when) + ", " + laClock(when) : "") + ".");
+    if (o.sum) t.push(J.lastErr ? "The application stopped" + (lastStep ? " at the " + lastStep.replace(/^(F_|ALV_|QNL_)/, "").replace(/_/g, " ") + " step" : "") + " because of a system error." : "We found no system error for this application" + (lastStep ? "; the last step was " + lastStep.replace(/^(F_|ALV_|QNL_)/, "").replace(/_/g, " ") : "") + ".");
+    if (o.blank && b) t.push("Some required details were not found for this application" + (tbl ? " (" + tbl.split(".").pop() + ")" : "") + ", which is why the next step could not continue.");
+    if (o.faq && faq) { t.push(""); t.push(faq.answer); }
+    t.push("");
+    t.push("We have taken this up with the technical team and will update you shortly.");
+    t.push("");
+    t.push("Regards,");
+    t.push("L2 Support");
+    return laMask(t.join("\n"));
+  }
+  if (o.sum) t.push(J.id + (J.acts.length ? " · " + J.acts[J.acts.length - 1] : "") + (lastStep ? " · " + lastStep : "") + (when !== null ? " · " + laDate(when) + ", " + laClock(when) : ""));
+  if (o.err) t.push("What happened: " + (J.lastErr ? errTxt + (J.lastErr.ts !== null ? " at " + laClock(J.lastErr.ts) : "") + " (" + laLineWord(J.lastErr) + ")." : "no error logged; the last line" + (J.lastE.ts !== null ? " at " + laClock(J.lastE.ts) : "") + " was: " + laTrunc(J.lastE.msg, 160)));
+  if (o.blank && b) t.push("Likely cause: " + (tbl ? "no data in " + tbl + ". " : "") + "The query at " + (b.ts !== null ? laClock(b.ts) : laLineWord(b)) + " returned no rows ([[]])" + (J.lastErr && b.n <= J.lastErr.n ? ", just before the error." : "."));
+  else if (o.err && J.kb) t.push("Likely cause: " + J.kb.t + ". " + J.kb.m);
+  if (J.apiErr && o.err) t.push("API error code: " + J.apiErr.code + (J.apiErr.msg ? " (" + laTrunc(J.apiErr.msg, 120) + ")" : "") + ".");
+  if (o.check && b && b.empty.sql) { t.push(""); t.push("Check (the query that found nothing):"); t.push(b.empty.sql.replace(/;?\s*$/, ";")); }
+  if (o.wfq && wfq.length) { t.push(""); t.push("Related queries (Queries by workflow):"); wfq.forEach(function(q) { t.push("-- " + q.label); t.push(q.sql.replace(/;?\s*$/, ";")); }); }
+  t.push("");
+  t.push("Next step: " + (b ? "if the row is missing, the data needs to be created / synced for this application before the step is retried." : J.kb ? J.kb.k : J.lastErr ? "check the error above with the owning team; full log lines can be shared on request." : "confirm with the user whether the application was continued; the log shows no failure."));
+  if (o.faq && faq) { t.push(""); t.push("Saved reply that may fit (" + faq.question + "):"); t.push(faq.answer); }
+  if (o.ext) {
+    t.push(""); t.push("Log extract:");
+    var lastIdx = J.lastErr ? J.list.indexOf(J.lastErr) : J.list.length - 1, from = Math.max(0, lastIdx - 6);
+    J.list.slice(from, lastIdx + 2).forEach(function(e) { t.push(laTrunc(e.raw, 400)); });
+  }
+  return laMask(t.join("\n"));
+}
+function laNoteHtml(J) {
+  var o = laNoteOpts(), b = J.lastBlank, wfq = laNoteWf(J), faq = laNoteFaq(J);
+  function cb(k, label, dis) { return '<label class="tt-check' + (dis ? ' is-off' : '') + '"><input type="checkbox" data-note="' + k + '"' + (o[k] && !dis ? ' checked' : '') + (dis ? ' disabled' : '') + '> ' + label + '</label>'; }
+  return '<div class="la-note" id="laNote"><div class="la-note-opts">' +
+    '<div class="tt-modes la-note-style" role="group" aria-label="Who it is for"><button class="tt-mode' + (o.style === "int" ? ' active' : '') + '" data-note-style="int">Internal (L2 → L3)</button><button class="tt-mode' + (o.style === "br" ? ' active' : '') + '" data-note-style="br">To branch / user</button></div>' +
+    cb("sum", "Summary line") + cb("err", "Error and time") + cb("blank", "Blank query result", !b) + cb("check", "Check query", !b || !b.empty.sql) +
+    cb("wfq", "Queries by workflow" + (wfq.length ? " (" + wfq.length + ")" : ""), !wfq.length) + cb("faq", "Saved reply" + (faq ? ": " + laEsc(laTrunc(faq.question, 40)) : ""), !faq) + cb("ext", "Log extract") +
+    '</div><textarea class="tt-ta la-note-ta" id="laNoteTa" spellcheck="true" aria-label="Ticket note">' + escapeHtml(laNoteText(J)) + '</textarea>' +
+    '<div class="la-note-act"><button class="la-btn tt-btn-main" data-act="note-copy">' + LA_ICON.copy + 'Copy note</button><span class="la-hint">Edit the text freely before copying. Changing an option rewrites it.' + (logState.mask ? ' Sensitive data is masked.' : '') + '</span></div></div>';
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DB Queries → Data-fix script
+   Builds the whole change script: backup, the change (with a row-count guard),
+   a check query, and the rollback. It refuses to build a script without row IDs.
+   ═══════════════════════════════════════════════════════════════════════ */
+var FX_KEY = "ohb-fx";
+function fxEl(id) { return document.getElementById(id); }
+function fxSchemas() {
+  var o = [];
+  Object.keys(typeof WF_META === "object" && WF_META ? WF_META : {}).forEach(function(j) { wfSchemaOpts(j).forEach(function(s) { if (o.indexOf(s) < 0) o.push(s); }); });
+  if (!o.length) o.push("candlp");
+  return o;
+}
+function fxInit() {
+  var v = fxEl("fxView");
+  if (!v || v.getAttribute("data-ready")) return;
+  v.setAttribute("data-ready", "1");
+  var sch = fxSchemas();
+  v.innerHTML =
+    '<div class="fx-intro"><h2>Data-fix script</h2><p>Fill in the table, what to change and which rows. You get the full script in the order your change process expects: backup, change, check and rollback. A script is only made when the rows are named, so a whole table is never changed by mistake.</p></div>' +
+    '<div class="ct-opts">' +
+      '<fieldset class="ct-group"><legend>Table</legend>' +
+        '<label class="tt-field">Change <select id="fxOp"><option value="update">Update rows</option><option value="delete">Delete rows</option></select></label>' +
+        '<label class="tt-field">Schema <input id="fxSchema" class="ct-txt fx-in" list="fxSchemaList" spellcheck="false" value="' + escapeHtml(sch[0]) + '"></label>' +
+        '<datalist id="fxSchemaList">' + sch.map(function(s) { return '<option value="' + escapeHtml(s) + '">'; }).join("") + '</datalist>' +
+        '<label class="tt-field">Table <input id="fxTable" class="ct-txt fx-in" spellcheck="false" placeholder="los_ext_table"></label>' +
+        '<label class="tt-field">Key column <input id="fxKey" class="ct-txt fx-in fx-short" spellcheck="false" value="pid"></label>' +
+        '<label class="tt-check"><input type="checkbox" id="fxNum"> Keys are numbers</label>' +
+      '</fieldset>' +
+      '<fieldset class="ct-group" id="fxSetBox"><legend>Set</legend>' +
+        '<textarea id="fxSet" class="tt-ta fx-ta" rows="3" spellcheck="false" aria-label="Columns to set, one per line" placeholder="ext_status = P&#10;modified_by = L2_SUPPORT&#10;modified_date = =sysdate"></textarea>' +
+        '<span class="tt-hint">One <b>column = value</b> per line. Text is quoted for you, numbers and NULL are left as they are. Start a value with <b>=</b> for an SQL expression, e.g. <b>=sysdate</b>.</span>' +
+      '</fieldset>' +
+      '<fieldset class="ct-group"><legend>Script</legend>' +
+        '<label class="tt-field">Ticket / CR <input id="fxTicket" class="ct-txt fx-in" spellcheck="false" placeholder="INC0045123"></label>' +
+        '<label class="tt-check"><input type="checkbox" id="fxBackup" checked> Back up the rows first</label>' +
+        '<label class="tt-check" title="Wraps the change in a block that undoes it if a different number of rows changes"><input type="checkbox" id="fxGuard" checked> Stop if the row count is wrong</label>' +
+        '<label class="tt-check"><input type="checkbox" id="fxCheck" checked> Check query after</label>' +
+        '<label class="tt-check"><input type="checkbox" id="fxRb" checked> Rollback script</label>' +
+        '<label class="tt-check"><input type="checkbox" id="fxCommit"> Add COMMIT</label>' +
+      '</fieldset>' +
+    '</div>' +
+    '<div class="fx-checks" id="fxChecks" aria-live="polite"></div>' +
+    '<div class="tt-panes">' +
+      '<section class="tt-pane" aria-label="Rows to change"><div class="tt-pane-head"><span class="tt-pane-title">Which rows</span><span class="tt-hint" id="fxIdInfo"></span>' +
+        '<div class="tt-out-actions"><button class="la-btn la-btn-sm" id="fxIdClear">Clear</button></div></div>' +
+        '<textarea id="fxIds" class="tt-ta fx-ids" spellcheck="false" wrap="off" aria-label="Key values, one per line" placeholder="Paste the key values, one per line (copy a column from Excel).&#10;&#10;Different values per row? Paste Excel rows with a header:&#10;pid&#9;ext_status&#10;LOS-00000000000910042&#9;P&#10;LOS-00000000000910051&#9;R"></textarea>' +
+      '</section>' +
+      '<section class="tt-pane" aria-label="Script"><div class="tt-pane-head"><span class="tt-pane-title">Script</span>' +
+        '<div class="tt-out-actions"><button class="la-btn la-btn-sm tt-btn-main" id="fxCopy">Copy script</button><button class="la-btn la-btn-sm" id="fxRbCopy">Copy rollback</button><button class="la-btn la-btn-sm" id="fxSave">Save .sql</button></div></div>' +
+        '<pre class="fx-code" id="fxOut" tabindex="0" aria-label="Generated script"></pre>' +
+      '</section>' +
+    '</div>';
+  try {
+    var s = JSON.parse(localStorage.getItem(FX_KEY) || "null");
+    if (s) ["fxOp", "fxSchema", "fxTable", "fxKey", "fxSet", "fxTicket"].forEach(function(id) { if (s[id] !== undefined) fxEl(id).value = s[id]; });
+    if (s) ["fxNum", "fxBackup", "fxGuard", "fxCheck", "fxRb", "fxCommit"].forEach(function(id) { if (s[id] !== undefined) fxEl(id).checked = !!s[id]; });
+  } catch (e) {}
+  v.addEventListener("input", debounce(fxGen, 120));
+  v.addEventListener("change", fxGen);
+  fxEl("fxIdClear").addEventListener("click", function() { fxEl("fxIds").value = ""; fxGen(); fxEl("fxIds").focus(); });
+  fxEl("fxCopy").addEventListener("click", function() { if (!fxState.script) { showToast("Fill in the table and the rows first"); return; } writeClipboard(fxState.script, function() { showToast("Script copied"); }); });
+  fxEl("fxRbCopy").addEventListener("click", function() { if (!fxState.rollback) { showToast("No rollback: turn on the backup"); return; } writeClipboard(fxState.rollback, function() { showToast("Rollback copied"); }); });
+  fxEl("fxSave").addEventListener("click", function() {
+    if (!fxState.script) { showToast("Fill in the table and the rows first"); return; }
+    var name = (fxEl("fxTicket").value.trim() || "data-fix").replace(/[^\w.-]+/g, "_") + "-" + (fxEl("fxTable").value.trim() || "table").replace(/[^\w.-]+/g, "_") + ".sql";
+    dsDownloadBlob(new Blob([fxState.script], { type: "text/plain;charset=utf-8" }), name);
+    showToast("Saved " + name);
+  });
+  fxGen();
+}
+var fxState = { script: "", rollback: "" };
+var FX_ID_RE = /^[A-Za-z_][\w$#]{0,127}$/;
+function fxLit(v) {
+  var t = String(v).trim();
+  if (t.charAt(0) === "=") return t.slice(1).trim();
+  if (/^null$/i.test(t)) return "NULL";
+  if (/^'.*'$/.test(t) && t.length > 1) return t;
+  if (/^-?\d+(\.\d+)?$/.test(t) && !/^-?0\d/.test(t)) return t;
+  return "'" + t.replace(/'/g, "''") + "'";
+}
+function fxKeyLit(v, num) { return num ? v : "'" + String(v).replace(/'/g, "''") + "'"; }
+function fxIn(col, lits, alias) {
+  var c = (alias ? alias + "." : "") + col, parts = [];
+  for (var i = 0; i < lits.length; i += 1000) {
+    var chunk = lits.slice(i, i + 1000), rows = [];
+    for (var k = 0; k < chunk.length; k += 4) rows.push(chunk.slice(k, k + 4).join(", "));
+    parts.push(c + " in (" + (rows.length > 1 ? "\n    " + rows.join(",\n    ") + "\n  " : rows[0]) + ")");
+  }
+  return parts.length > 1 ? "(" + parts.join("\n   or ") + ")" : parts[0];
+}
+function fxDay() { var d = new Date(); return d.getFullYear() + laPad(d.getMonth() + 1) + laPad(d.getDate()); }
+function fxGen() {
+  var op = fxEl("fxOp").value, schema = fxEl("fxSchema").value.trim(), table = fxEl("fxTable").value.trim(), key = fxEl("fxKey").value.trim();
+  var num = fxEl("fxNum").checked, ticket = fxEl("fxTicket").value.trim(), opt = {};
+  ["fxBackup", "fxGuard", "fxCheck", "fxRb", "fxCommit"].forEach(function(id) { opt[id] = fxEl(id).checked; });
+  try {
+    var save = {}; ["fxOp", "fxSchema", "fxTable", "fxKey", "fxSet", "fxTicket"].forEach(function(id) { save[id] = fxEl(id).value; });
+    ["fxNum", "fxBackup", "fxGuard", "fxCheck", "fxRb", "fxCommit"].forEach(function(id) { save[id] = fxEl(id).checked; });
+    localStorage.setItem(FX_KEY, JSON.stringify(save)); /* the row IDs are never stored */
+  } catch (e) {}
+  fxEl("fxSetBox").hidden = op === "delete";
+  fxEl("fxRb").parentNode.hidden = false;
+  var errs = [], warns = [], oks = [];
+  /* rows: a plain list, or Excel rows with a header (key + columns to set) */
+  var lines = fxEl("fxIds").value.split(/\r?\n/).filter(function(l) { return l.trim(); }), perRow = null, keys = [], dup = 0, seen = {};
+  if (op === "update" && lines.length > 1 && lines[0].indexOf("\t") > -1) {
+    var head = lines[0].split("\t").map(function(h) { return h.trim(); });
+    if (head.length >= 2 && head.every(function(h) { return FX_ID_RE.test(h); })) {
+      perRow = { key: head[0], cols: head.slice(1), rows: [] };
+      lines.slice(1).forEach(function(l) {
+        var c = l.split("\t"), k = (c[0] || "").trim();
+        if (!k) return;
+        if (seen[k.toLowerCase()]) { dup++; return; }
+        seen[k.toLowerCase()] = 1;
+        perRow.rows.push({ k: k, v: perRow.cols.map(function(_, i) { return c[i + 1] === undefined ? "" : c[i + 1]; }) });
+        keys.push(k);
+      });
+      key = perRow.key;
+    }
+  }
+  if (!perRow) lines.forEach(function(l) {
+    l.split(/[,;\t]/).forEach(function(x) {
+      var k = x.trim().replace(/^['"]|['"]$/g, "");
+      if (!k) return;
+      if (seen[k.toLowerCase()]) { dup++; return; }
+      seen[k.toLowerCase()] = 1; keys.push(k);
+    });
+  });
+  fxEl("fxIdInfo").textContent = keys.length ? keys.length.toLocaleString() + " row" + (keys.length > 1 ? "s" : "") + (perRow ? ", own values per row (" + perRow.cols.join(", ") + ")" : "") + (dup ? " · " + dup + " repeated removed" : "") : "";
+  if (dup) warns.push(dup + " repeated value" + (dup > 1 ? "s" : "") + " removed from the list.");
+  /* columns to set */
+  var sets = [];
+  if (op === "update" && !perRow) fxEl("fxSet").value.split(/\r?\n/).forEach(function(l, i) {
+    if (!l.trim()) return;
+    var m = /^\s*([A-Za-z_][\w$#]*)\s*(?:=|:|\t)\s*([\s\S]*)$/.exec(l);
+    if (!m) { errs.push("Set line " + (i + 1) + " is not <b>column = value</b>."); return; }
+    sets.push({ c: m[1], v: fxLit(m[2]) });
+  });
+  if (!table) errs.push("Type the <b>table</b> name.");
+  else if (!FX_ID_RE.test(table)) errs.push("The table name has characters a table name can't have.");
+  if (schema && !FX_ID_RE.test(schema)) errs.push("The schema name has characters a schema name can't have.");
+  if (!FX_ID_RE.test(key)) errs.push("Type the <b>key column</b> (for example pid).");
+  if (op === "update" && !perRow && !sets.length) errs.push("Add at least one <b>column = value</b> to set.");
+  if (!keys.length) errs.push("Paste the <b>key values</b> of the rows to change. Without them the change would hit the whole table, so no script is made.");
+  if (num && keys.some(function(k) { return !/^-?\d+(\.\d+)?$/.test(k); })) errs.push("<b>Keys are numbers</b> is on, but some values are not numbers.");
+  if (!num && keys.length && keys.every(function(k) { return /^\d+$/.test(k) && !/^0/.test(k); }) && !/id$|pid$/i.test(key)) warns.push("All keys look like numbers. If the column is a NUMBER, tick <b>Keys are numbers</b>.");
+  if (perRow) perRow.cols.forEach(function(c) { if (c.toLowerCase() === key.toLowerCase()) errs.push("The key column can't also be a column to set."); });
+  if (errs.length) {
+    fxState.script = fxState.rollback = "";
+    fxEl("fxOut").innerHTML = '<span class="fx-empty">The script appears here once the table, ' + (op === "update" ? "what to set " : "") + 'and the rows are filled in.</span>';
+    fxChecksRender(errs, warns, oks);
+    return;
+  }
+  var full = (schema ? schema + "." : "") + table, n = keys.length, lits = keys.map(function(k) { return fxKeyLit(k, num); });
+  var bkp = ("bkp_" + (ticket ? ticket.toLowerCase().replace(/[^a-z0-9]+/g, "") : fxDay()) + "_" + table.toLowerCase()).slice(0, 30).replace(/_+$/, "");
+  var bkpFull = (schema ? schema + "." : "") + bkp, where = fxIn(key, lits), out = [], rb = [];
+  var cols = perRow ? perRow.cols : sets.map(function(s) { return s.c; });
+  var day = new Date();
+  out.push("-- " + (ticket ? ticket + " · " : "") + (op === "update" ? "Update " : "Delete from ") + full + " · " + n + " row" + (n > 1 ? "s" : "") + " · " + laDate(day.getTime()));
+  out.push("-- Made with Operate Help Book. Run one step at a time and check each result.");
+  out.push("");
+  var step = 1;
+  if (opt.fxBackup) {
+    out.push("-- " + step++ + ". Backup (expect " + n + " row" + (n > 1 ? "s" : "") + ")");
+    out.push("create table " + bkpFull + " as");
+    out.push("  select * from " + full);
+    out.push("  where " + where + ";");
+    out.push("select count(*) from " + bkpFull + ";");
+    out.push("");
+  }
+  out.push("-- " + step++ + ". " + (op === "update" ? "Change" : "Delete") + " (expect " + n + " row" + (n > 1 ? "s" : "") + ")");
+  var body = [];
+  if (op === "delete") body.push("delete from " + full + "\n  where " + where + ";");
+  else if (perRow) perRow.rows.forEach(function(r) { body.push("update " + full + " set " + perRow.cols.map(function(c, i) { return c + " = " + fxLit(r.v[i]); }).join(", ") + " where " + key + " = " + fxKeyLit(r.k, num) + ";"); });
+  else body.push("update " + full + "\n  set " + sets.map(function(s) { return s.c + " = " + s.v; }).join(",\n      ") + "\n  where " + where + ";");
+  if (opt.fxGuard) {
+    var multi = body.length > 1;
+    out.push(multi ? "declare\n  n number := 0;\nbegin" : "begin");
+    body.forEach(function(b) { out.push("  " + b.replace(/\n/g, "\n  ")); if (multi) out.push("  n := n + sql%rowcount;"); });
+    out.push("  if " + (multi ? "n" : "sql%rowcount") + " <> " + n + " then");
+    out.push("    rollback;");
+    out.push("    raise_application_error(-20001, 'Expected " + n + " rows, got ' || " + (multi ? "n" : "sql%rowcount") + " || '. Nothing was changed.');");
+    out.push("  end if;");
+    out.push("end;");
+    out.push("/");
+  } else body.forEach(function(b) { out.push(b); });
+  out.push("");
+  if (opt.fxCheck) {
+    out.push("-- " + step++ + ". Check");
+    if (op === "delete") out.push("select count(*) from " + full + " where " + where + ";  -- expect 0");
+    else out.push("select " + [key].concat(cols).join(", ") + " from " + full + "\n  where " + where + ";");
+    out.push("");
+  }
+  out.push("-- " + step++ + ". Save the change");
+  out.push(opt.fxCommit ? "commit;" : "-- commit;   (run it once the check looks right)");
+  if (opt.fxRb) {
+    if (!opt.fxBackup) warns.push("No rollback: it needs the backup. Turn on <b>Back up the rows first</b>.");
+    else {
+      rb.push("-- ROLLBACK for " + (ticket ? ticket + " · " : "") + full + " (only if the change has to be undone)");
+      if (op === "delete") rb.push("insert into " + full + "\n  select * from " + bkpFull + ";");
+      else rb.push("update " + full + " t\n  set (" + cols.join(", ") + ") =\n      (select " + cols.map(function(c) { return "b." + c; }).join(", ") + " from " + bkpFull + " b where b." + key + " = t." + key + ")\n  where " + fxIn(key, lits, "t") + ";");
+      rb.push("-- expect " + n + " row" + (n > 1 ? "s" : "") + ", then commit;");
+      rb.push("-- When everything is signed off: drop table " + bkpFull + ";");
+      out.push("");
+      out.push("");
+      out = out.concat(rb);
+    }
+  }
+  fxState.script = out.join("\n") + "\n";
+  fxState.rollback = rb.length ? rb.join("\n") + "\n" : "";
+  oks.push("Limited to <b>" + n + "</b> row" + (n > 1 ? "s" : "") + " by " + key);
+  if (opt.fxBackup) oks.push("Backup into <b>" + escapeHtml(bkp) + "</b> first");
+  if (opt.fxGuard) oks.push("Undone automatically if the row count is not " + n);
+  if (n > 1000) oks.push("Split into " + Math.ceil(n / 1000) + " IN lists (Oracle allows 1,000 values in one list)");
+  if (!opt.fxBackup && (op === "delete")) warns.push("Deleting without a backup can't be undone.");
+  if (!schema) warns.push("No schema: the script runs on whichever schema you are logged in to.");
+  if (/_(uat|sit|dev|test)\d*$/i.test(schema)) warns.push("Schema <b>" + escapeHtml(schema) + "</b> looks like a test schema. Change it for PROD.");
+  fxEl("fxOut").innerHTML = fxState.script.split("\n").map(function(l) { return ttSqlHl(l) || " "; }).join("\n");
+  fxChecksRender(errs, warns, oks);
+}
+function fxChecksRender(errs, warns, oks) {
+  fxEl("fxChecks").innerHTML = errs.map(function(t) { return '<span class="fx-chk fx-err">' + t + '</span>'; }).join("") +
+    warns.map(function(t) { return '<span class="fx-chk fx-warn">' + t + '</span>'; }).join("") +
+    oks.map(function(t) { return '<span class="fx-chk fx-ok">✓ ' + t + '</span>'; }).join("");
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DB Queries → Script check
+   Reads a release .sql script statement by statement and flags what a DBA or CAB
+   would send back: missing WHERE, DROP without backup, test schemas in a PROD
+   script, no COMMIT, & prompts and more. Nothing is run.
+   ═══════════════════════════════════════════════════════════════════════ */
+var SK_TEST_RE = /(^|_)(uat|sit|dev|test|qa)\d*$/i;
+function skInit() {
+  var v = fxEl("skView");
+  if (!v || v.getAttribute("data-ready")) return;
+  v.setAttribute("data-ready", "1");
+  var sch = fxSchemas().filter(function(s) { return !SK_TEST_RE.test(s); })[0] || "candlp";
+  v.innerHTML =
+    '<div class="fx-intro"><h2>Script check</h2><p>Paste a release script or open .sql files. Each statement is checked against the usual review rules before it goes to the DBA or CAB. The script is only read, never run.</p></div>' +
+    '<div class="sk-bar">' +
+      '<label class="tt-field">Script is for <select id="skEnv"><option value="prod">PROD</option><option value="uat">UAT / test</option><option value="any">Any</option></select></label>' +
+      '<label class="tt-field">PROD schema <input id="skSchema" class="ct-txt fx-in fx-short" spellcheck="false" value="' + escapeHtml(sch) + '"></label>' +
+      '<label class="la-btn la-btn-sm sk-file">Open .sql files<input type="file" id="skFile" accept=".sql,.txt,.pls,.pks,.pkb,.prc,.fnc,.trg,.ddl" multiple hidden></label>' +
+      '<button class="la-btn la-btn-sm" id="skClear">Clear</button>' +
+      '<button class="la-btn la-btn-sm" id="skCopy">Copy report</button>' +
+    '</div>' +
+    '<div class="tt-panes sk-panes">' +
+      '<section class="tt-pane" aria-label="Script"><div class="tt-pane-head"><span class="tt-pane-title">Script</span><span class="tt-hint" id="skInfo"></span></div>' +
+        '<div class="tt-editor sk-editor"><pre class="tt-gutter" id="skGutter" aria-hidden="true">1</pre><div class="tt-ed-main"><textarea class="tt-ta" id="skIn" spellcheck="false" wrap="off" aria-label="SQL script" placeholder="Paste the script here, or drop .sql files on this box"></textarea></div></div>' +
+      '</section>' +
+      '<section class="tt-pane" aria-label="Check results"><div class="tt-pane-head"><span class="tt-pane-title">Checks</span><span id="skSum"></span></div>' +
+        '<div class="sk-out" id="skOut"><p class="fx-empty">Results appear here as soon as there is a script.</p></div>' +
+      '</section>' +
+    '</div>';
+  var ta = fxEl("skIn");
+  ta.addEventListener("input", debounce(skRun, 200));
+  ta.addEventListener("scroll", function() { fxEl("skGutter").scrollTop = ta.scrollTop; });
+  ["skEnv", "skSchema"].forEach(function(id) { fxEl(id).addEventListener("input", debounce(skRun, 200)); fxEl(id).addEventListener("change", skRun); });
+  fxEl("skClear").addEventListener("click", function() { ta.value = ""; skRun(); ta.focus(); });
+  fxEl("skCopy").addEventListener("click", function() { if (!skState.report) { showToast("Paste a script first"); return; } writeClipboard(skState.report, function() { showToast("Report copied"); }); });
+  fxEl("skFile").addEventListener("change", function(e) { skLoadFiles(e.target.files); e.target.value = ""; });
+  ta.addEventListener("dragover", function(e) { e.preventDefault(); ta.classList.add("drag-over"); });
+  ta.addEventListener("dragleave", function() { ta.classList.remove("drag-over"); });
+  ta.addEventListener("drop", function(e) { if (e.dataTransfer.files.length) { e.preventDefault(); ta.classList.remove("drag-over"); skLoadFiles(e.dataTransfer.files); } });
+  fxEl("skOut").addEventListener("click", function(e) { var b = e.target.closest("[data-skline]"); if (b) skGoLine(+b.getAttribute("data-skline")); });
+  skRun();
+}
+var skState = { report: "" };
+function skLoadFiles(list) {
+  var files = Array.prototype.filter.call(list || [], function(f) { return !ohbMacJunk(f); });
+  if (!files.length) return;
+  Promise.all(files.map(function(f) { return f.arrayBuffer().then(function(b) { var d = dsDecode(new Uint8Array(b)); return { name: f.name, text: d ? d.text : "" }; }); })).then(function(rs) {
+    fxEl("skIn").value = rs.length === 1 ? rs[0].text : rs.map(function(r) { return "-- ===== file: " + r.name + " =====\n" + r.text.replace(/\s+$/, ""); }).join("\n\n");
+    skRun();
+    showToast(rs.length + " file" + (rs.length > 1 ? "s" : "") + " loaded");
+  });
+}
+function skGoLine(n) {
+  var ta = fxEl("skIn"), lines = ta.value.split("\n"), pos = 0;
+  for (var i = 0; i < n - 1 && i < lines.length; i++) pos += lines[i].length + 1;
+  ta.focus();
+  ta.setSelectionRange(pos, pos + (lines[n - 1] || "").length);
+  ta.scrollTop = Math.max(0, (n - 4) * 20);
+}
+/* Split into statements: ; ends SQL, a line with only / ends PL/SQL, SQL*Plus commands are one line */
+function skSplit(text) {
+  var lines = text.split(/\r?\n/), out = [], cur = null, st = 0, plsql = false;
+  function start(li) { cur = { line: li + 1, end: li + 1, raw: "", code: "", plus: false }; }
+  function push(li) { if (cur && cur.code.trim()) { cur.end = li + 1; cur.plsql = plsql; out.push(cur); } cur = null; plsql = false; }
+  for (var li = 0; li < lines.length; li++) {
+    var line = lines[li], t = line.trim();
+    if (st === 0 && (!cur || !cur.code.trim())) {
+      if (!t) continue;
+      if (/^(set|prompt|spool|whenever|define|undefine|show|exit|quit|rem|remark|col|column|ttitle|btitle|pause|accept|var|variable|exec|execute|connect|conn)\b/i.test(t) || /^@@?/.test(t)) {
+        out.push({ line: li + 1, end: li + 1, raw: line, code: t, plus: true }); continue;
+      }
+      if (t === "/") continue;
+    }
+    if (plsql && st === 0 && t === "/") { push(li); continue; }
+    if (!cur) start(li);
+    for (var i = 0; i <= line.length; i++) {
+      var c = i < line.length ? line.charAt(i) : "\n", nx = line.charAt(i + 1);
+      if (st === 1) { if (c === "\n") { st = 0; cur.code += "\n"; } continue; }               /* -- comment */
+      if (st === 2) { if (c === "*" && nx === "/") { st = 0; i++; cur.code += " "; } else if (c === "\n") cur.code += "\n"; continue; } /* block comment */
+      if (st === 3) { cur.code += c; if (c === "'") { if (nx === "'") { cur.code += nx; i++; } else st = 0; } continue; }   /* 'string' */
+      if (st === 4) { cur.code += c; if (c === '"') st = 0; continue; }
+      if (c === "-" && nx === "-") { st = 1; i++; continue; }
+      if (c === "/" && nx === "*") { st = 2; i++; continue; }
+      if (c === "'") { st = 3; cur.code += c; continue; }
+      if (c === '"') { st = 4; cur.code += c; continue; }
+      if (!cur.code.trim() && /\S/.test(c)) cur.line = li + 1;
+      cur.code += c;
+      if (!plsql && /^\s*(declare|begin|create\s+(or\s+replace\s+)?(editionable\s+|noneditionable\s+)?(procedure|function|package|trigger|type)\b)/i.test(cur.code) && /\s|\(|;/.test(c)) plsql = true;
+      if (c === ";" && !plsql) { cur.code = cur.code.slice(0, -1); cur.term = true; push(li); start(li); }
+    }
+    if (st === 1) st = 0;
+  }
+  if (cur && cur.code.trim()) { cur.end = lines.length; cur.plsql = plsql; cur.open = true; out.push(cur); }
+  return out;
+}
+function skTop(code) {
+  /* text outside brackets, strings blanked, so a WHERE inside a sub-query doesn't count */
+  var s = code.replace(/'(?:[^']|'')*'/g, "''"), prev;
+  do { prev = s; s = s.replace(/\([^()]*\)/g, " ~ "); } while (s !== prev);
+  return s.replace(/\s+/g, " ").trim();
+}
+function skObj(code) {
+  var m = /^\s*(?:update|delete\s+(?:from\s+)?|insert\s+(?:all\s+)?into|merge\s+into|alter\s+table|drop\s+(?:table|view|index|sequence|synonym|procedure|function|package(?:\s+body)?|trigger)|truncate\s+table|create\s+(?:or\s+replace\s+)?(?:global\s+temporary\s+)?(?:table|view|index|sequence|synonym)|comment\s+on\s+(?:table|column))\s+((?:"?[\w$#]+"?\.)?"?[\w$#]+"?)/i.exec(code);
+  if (!m) return null;
+  var o = m[1].replace(/"/g, ""), parts = o.split(".");
+  return { full: o, schema: parts.length > 1 ? parts[0] : "", name: parts[parts.length - 1] };
+}
+function skKind(code) {
+  var c = code.replace(/^\s+/, "").toLowerCase();
+  var m = /^(select|with|insert|update|delete|merge|commit|rollback|savepoint|grant|revoke|truncate|drop|alter|create|comment|rename|declare|begin|lock|analyze)\b/.exec(c);
+  if (!m) return "other";
+  var k = m[1];
+  if (k === "with") return "select";
+  if (k === "declare" || k === "begin") return "plsql";
+  return k;
+}
+function skRun() {
+  var ta = fxEl("skIn"); if (!ta) return;
+  var text = ta.value, env = fxEl("skEnv").value, prodSchema = fxEl("skSchema").value.trim().toLowerCase();
+  var lc = text.split("\n").length, g = [];
+  for (var i = 1; i <= lc; i++) g.push(i);
+  fxEl("skGutter").textContent = g.join("\n");
+  if (!text.trim()) { fxEl("skOut").innerHTML = '<p class="fx-empty">Results appear here as soon as there is a script.</p>'; fxEl("skSum").innerHTML = ""; fxEl("skInfo").textContent = ""; skState.report = ""; return; }
+  var S = skSplit(text), F = [], kinds = {}, backups = {}, dmlSince = null, lastDml = null, commitAfter = false, defineOff = false, hasAmp = null;
+  var ran = { where: 0, always: 0, backup: 0, schema: 0, env: 0, cols: 0, star: 0, commit: 0, ddl: 0, grant: 0, dropcol: 0, amp: 0, term: 0, purge: 0 };
+  function add(lv, line, rule, t) { F.push({ lv: lv, line: line, rule: rule, t: t }); }
+  S.forEach(function(s) {
+    if (s.plus) {
+      if (/^set\s+define\s+off\b/i.test(s.code) || /^set\s+(def|define)\s+off/i.test(s.code)) defineOff = true;
+      return;
+    }
+    var code = s.code.trim(), k = skKind(code), top = skTop(code), o = skObj(code), low = code.toLowerCase();
+    kinds[k] = (kinds[k] || 0) + 1;
+    if (!defineOff && hasAmp === null && /&[A-Za-z_]/.test(code)) hasAmp = s.line;
+    /* schema names used anywhere in the statement */
+    var schemas = [], sm, sre = /\b([A-Za-z_][\w$#]*)\.([A-Za-z_][\w$#]*)\b/g;
+    var bare = code.replace(/'(?:[^']|'')*'/g, "''");
+    while ((sm = sre.exec(bare))) { var sc = sm[1].toLowerCase(); if (/^(t|b|a|x|y|s|sys|dual|dbms_\w+|utl_\w+)$/.test(sc) || sc.length < 3) continue; if (schemas.indexOf(sc) < 0) schemas.push(sc); }
+    if (env === "prod") schemas.forEach(function(sc) { if (SK_TEST_RE.test(sc)) { ran.env++; add("err", s.line, "env", "Test schema <b>" + escapeHtml(sc) + "</b> in a script for PROD."); } });
+    if (env === "uat" && prodSchema) schemas.forEach(function(sc) { if (sc === prodSchema) { ran.env++; add("warn", s.line, "env", "PROD schema <b>" + escapeHtml(sc) + "</b> in a script for UAT."); } });
+    if (k === "update" || k === "delete") {
+      lastDml = s.line; commitAfter = false; if (dmlSince === null) dmlSince = s.line;
+      if (!/\bwhere\b/i.test(top)) { ran.where++; add("err", s.line, "where", (k === "update" ? "UPDATE" : "DELETE") + " without WHERE changes <b>every row</b>" + (o ? " in " + escapeHtml(o.full) : "") + "."); }
+      else if (/\bwhere\s+(?:1\s*=\s*1|'(\w*)'\s*=\s*'\1'|0\s*=\s*0)\s*$/i.test(top)) { ran.always++; add("err", s.line, "always", "WHERE " + escapeHtml(/where\s+(.*)$/i.exec(top)[1]) + " is always true, so every row changes."); }
+    }
+    if (k === "insert" || k === "merge") {
+      lastDml = s.line; commitAfter = false; if (dmlSince === null) dmlSince = s.line;
+      if (k === "insert" && /^\s*insert\s+into\s+[\w$#."]+\s+values\b/i.test(code)) { ran.cols++; add("warn", s.line, "cols", "INSERT without a column list breaks if the table's columns change."); }
+      if (k === "insert" && /^\s*insert\s+into\s+[\w$#."]+\s+(?:\(\s*\)\s*)?select\s+\*/i.test(code)) { ran.star++; add("warn", s.line, "star", "INSERT … SELECT * depends on both tables having the same column order."); }
+    }
+    if (k === "commit") { commitAfter = true; dmlSince = null; }
+    if (k === "rollback") { dmlSince = null; commitAfter = true; }
+    if (k === "plsql" && /\b(update|delete|insert|merge)\b/i.test(code)) { lastDml = s.line; commitAfter = /\bcommit\s*;/i.test(code); if (dmlSince === null && !commitAfter) dmlSince = s.line; }
+    if (/^(create|alter|drop|truncate|grant|revoke|rename|comment)$/.test(k)) {
+      if (dmlSince !== null) { ran.ddl++; add("warn", s.line, "ddl", k.toUpperCase() + " commits automatically: the changes from line " + dmlSince + " are committed here, before your checks."); dmlSince = null; commitAfter = true; }
+    }
+    if (k === "create" && /^\s*create\s+table\s+[\w$#."]+\s+as\s+select\b[\s\S]*?\bfrom\s+((?:"?[\w$#]+"?\.)?"?[\w$#]+"?)/i.test(code)) {
+      var bm = /\bfrom\s+((?:"?[\w$#]+"?\.)?"?[\w$#]+"?)/i.exec(code); if (bm) backups[bm[1].replace(/"/g, "").split(".").pop().toLowerCase()] = s.line;
+    }
+    if ((k === "drop" && /^\s*drop\s+table/i.test(code)) || k === "truncate") {
+      if (o && !backups[o.name.toLowerCase()]) { ran.backup++; add("err", s.line, "backup", (k === "truncate" ? "TRUNCATE" : "DROP TABLE") + " <b>" + escapeHtml(o.full) + "</b> with no backup earlier in the script (create table … as select * from " + escapeHtml(o.name) + ")."); }
+      if (/\bpurge\b/i.test(code)) { ran.purge++; add("warn", s.line, "purge", "PURGE skips the recycle bin, so the table can't be restored with FLASHBACK."); }
+    }
+    if (k === "alter" && /\bdrop\s+(?:column\b|\(|unused\b)/i.test(code)) { ran.dropcol++; add("err", s.line, "dropcol", "Dropping a column deletes its data for every row."); }
+    if (k === "grant" || k === "revoke") { ran.grant++; add("warn", s.line, "grant", k.toUpperCase() + " changes access rights; it usually needs security approval."); }
+    if (o && !o.schema && /^(update|delete|insert|merge|alter|drop|truncate|create|comment)$/.test(k) && !/^\s*create\s+(?:or\s+replace\s+)?(?:public\s+)?synonym/i.test(code)) {
+      ran.schema++; add("warn", s.line, "schema", "<b>" + escapeHtml(o.name) + "</b> has no schema prefix; it runs on whichever schema you are logged in to.");
+    }
+    if (s.open) { ran.term++; add("warn", s.line, "term", "The last statement has no " + (s.plsql ? "<b>/</b> line" : "<b>;</b>") + " at the end, so it may not run."); }
+  });
+  if (lastDml !== null && !commitAfter) { ran.commit++; add("warn", lastDml, "commit", "No COMMIT after the changes (last at line " + lastDml + "). Add one, or confirm the DBA will commit."); }
+  if (hasAmp !== null) { ran.amp++; add("warn", hasAmp, "amp", "<b>&amp;</b> in the script makes SQL*Plus / SQL Developer ask for a value. Add <b>set define off</b> at the top if it's text."); }
+  F.sort(function(a, b) { return (a.lv === b.lv ? 0 : a.lv === "err" ? -1 : 1) || a.line - b.line; });
+  var RULES = { where: "UPDATE / DELETE have a WHERE", always: "No always-true WHERE", backup: "DROP / TRUNCATE have a backup", env: "No schema from the wrong environment", schema: "Tables have a schema prefix", cols: "INSERTs list their columns", star: "No INSERT … SELECT *", commit: "COMMIT after the changes", ddl: "No DDL between changes and checks", grant: "No GRANT / REVOKE", dropcol: "No column dropped", amp: "No & prompts", term: "Every statement is ended", purge: "No DROP … PURGE" };
+  var passed = Object.keys(RULES).filter(function(r) { return !ran[r]; });
+  var nE = F.filter(function(f) { return f.lv === "err"; }).length, nW = F.length - nE, stmts = S.filter(function(s) { return !s.plus; }).length;
+  fxEl("skInfo").textContent = stmts + " statement" + (stmts !== 1 ? "s" : "") + " · " + Object.keys(kinds).map(function(k) { return kinds[k] + " " + k.toUpperCase(); }).join(", ");
+  fxEl("skSum").innerHTML = (nE ? '<span class="tag t-err">' + nE + ' must fix</span>' : '') + (nW ? '<span class="tag t-warn">' + nW + ' to review</span>' : '') + '<span class="tag t-ok">' + passed.length + ' passed</span>';
+  fxEl("skOut").innerHTML = (F.length ? F.map(function(f) {
+    return '<button class="sk-f sk-' + f.lv + '" data-skline="' + f.line + '"><span class="sk-ln">line ' + f.line + '</span><span>' + f.t + '</span></button>';
+  }).join("") : '<p class="sk-clean">No problems found.</p>') +
+    '<details class="sk-passed"><summary>' + passed.length + ' checks passed</summary><ul>' + passed.map(function(r) { return '<li>✓ ' + RULES[r] + '</li>'; }).join("") + '</ul></details>';
+  var tmp = document.createElement("div");
+  skState.report = "Script check (" + (env === "prod" ? "PROD" : env === "uat" ? "UAT" : "any environment") + "): " + nE + " must fix, " + nW + " to review, " + passed.length + " passed\n" +
+    F.map(function(f) { tmp.innerHTML = f.t; return (f.lv === "err" ? "[MUST FIX] " : "[REVIEW]   ") + "line " + f.line + ": " + tmp.textContent; }).join("\n") + "\n";
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Formatter & Tools → Config compare
+   The same config from two or three environments (.properties, .env, YAML, XML,
+   JSON). Keys are matched, not lines, so order and formatting don't matter.
+   Secrets are never shown and nothing is stored.
+   ═══════════════════════════════════════════════════════════════════════ */
+var CF_SECRET_RE = /(pass(word|wd|phrase)?|pwd|secret|token|api[-_.]?key|private[-_.]?key|credential|salt|client[-_.]?secret)/i;
+var CF_TESTISH = /(^|[^a-z])(uat|sit|dev|test|qa|stg|staging)([^a-z]|$)/i;
+var cf = { panes: 3, only: true, q: "" };
+function cfInit() {
+  var v = fxEl("cfView");
+  if (!v || v.getAttribute("data-ready")) return;
+  v.setAttribute("data-ready", "1");
+  var labels = ["UAT", "PROD", "DR"];
+  v.innerHTML =
+    '<div class="fx-intro"><h2>Config compare</h2><p>Paste or drop the same config file from each environment: .properties, .env, YAML, XML (standalone.xml) or JSON. Keys are matched, so order and spacing don\'t matter. Passwords and secrets are never shown, and nothing is saved.</p></div>' +
+    '<div class="cf-cols">' + labels.map(function(l, i) {
+      return '<section class="cf-col" data-i="' + i + '"><div class="cf-head"><input class="cf-name" id="cfName' + i + '" value="' + l + '" aria-label="Environment name ' + (i + 1) + '" spellcheck="false">' +
+        '<span class="tt-hint cf-meta" id="cfMeta' + i + '"></span>' +
+        '<label class="la-btn la-btn-sm">Open file<input type="file" id="cfFile' + i + '" hidden></label></div>' +
+        '<textarea class="tt-ta cf-ta" id="cfIn' + i + '" spellcheck="false" wrap="off" aria-label="Config for ' + l + '" placeholder="' + (i === 2 ? 'Optional third environment' : 'Paste or drop the ' + l + ' file') + '"></textarea></section>';
+    }).join("") + '</div>' +
+    '<div class="cf-bar">' +
+      '<div class="tt-modes cf-show" role="group" aria-label="Rows to show"><button class="tt-mode active" data-cf="only">Differences</button><button class="tt-mode" data-cf="all">All keys</button></div>' +
+      '<input type="search" class="ct-txt cf-q" id="cfQ" placeholder="Filter keys" aria-label="Filter keys" spellcheck="false">' +
+      '<span id="cfSum" class="cf-sum" aria-live="polite"></span>' +
+      '<span class="cf-act"><button class="la-btn la-btn-sm tt-btn-main" id="cfCopy">Copy differences</button><button class="la-btn la-btn-sm" id="cfXl">Excel</button><button class="la-btn la-btn-sm" id="cfClear">Clear</button></span>' +
+    '</div>' +
+    '<div id="cfOut" class="cf-out"></div>';
+  for (var i = 0; i < 3; i++) (function(i) {
+    var ta = fxEl("cfIn" + i);
+    ta.addEventListener("input", debounce(cfRun, 200));
+    ta.addEventListener("dragover", function(e) { e.preventDefault(); ta.classList.add("drag-over"); });
+    ta.addEventListener("dragleave", function() { ta.classList.remove("drag-over"); });
+    ta.addEventListener("drop", function(e) { if (e.dataTransfer.files.length) { e.preventDefault(); ta.classList.remove("drag-over"); cfLoad(i, e.dataTransfer.files[0]); } });
+    fxEl("cfFile" + i).addEventListener("change", function(e) { if (e.target.files[0]) cfLoad(i, e.target.files[0]); e.target.value = ""; });
+    fxEl("cfName" + i).addEventListener("input", debounce(cfRun, 200));
+  })(i);
+  v.querySelector(".cf-show").addEventListener("click", function(e) {
+    var b = e.target.closest("[data-cf]"); if (!b) return;
+    cf.only = b.getAttribute("data-cf") === "only";
+    v.querySelectorAll(".cf-show .tt-mode").forEach(function(x) { x.classList.toggle("active", x === b); });
+    cfRun();
+  });
+  fxEl("cfQ").addEventListener("input", debounce(function() { cf.q = fxEl("cfQ").value.trim().toLowerCase(); cfRun(); }, 150));
+  fxEl("cfClear").addEventListener("click", function() { for (var k = 0; k < 3; k++) fxEl("cfIn" + k).value = ""; cfRun(); fxEl("cfIn0").focus(); });
+  fxEl("cfCopy").addEventListener("click", function() {
+    if (!cf.res || !cf.res.diff.length) { showToast(cf.res ? "No differences to copy" : "Paste at least two configs"); return; }
+    var L = cf.res.labels, lines = [["Key"].concat(L).concat(["Status"]).join("\t")];
+    cf.res.diff.forEach(function(r) { lines.push([r.k].concat(r.shown).concat([r.status]).join("\t")); });
+    writeClipboard(lines.join("\n"), function() { showToast(cf.res.diff.length + " differences copied (secrets hidden)"); });
+  });
+  fxEl("cfXl").addEventListener("click", function() {
+    if (!cf.res) { showToast("Paste at least two configs"); return; }
+    var L = cf.res.labels, rows = [["Key"].concat(L).concat(["Status"])];
+    (cf.only ? cf.res.diff : cf.res.rows).forEach(function(r) { rows.push([r.k].concat(r.shown).concat([r.status])); });
+    var wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(rows);
+    ws["!cols"] = [{ wch: 44 }].concat(L.map(function() { return { wch: 40 }; })).concat([{ wch: 24 }]);
+    XLSX.utils.book_append_sheet(wb, ws, "Config compare");
+    var name = "config-compare-" + L.join("-").replace(/[^\w-]+/g, "") + ".xlsx";
+    dsDownloadBlob(new Blob([XLSX.write(wb, { bookType: "xlsx", type: "array" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), name);
+    showToast("Saved " + name + " (secrets hidden)");
+  });
+  cfRun();
+}
+function cfLoad(i, f) {
+  f.arrayBuffer().then(function(b) {
+    var d = dsDecode(new Uint8Array(b));
+    if (!d) { showToast(f.name + " is not a text file"); return; }
+    fxEl("cfIn" + i).value = d.text;
+    fxEl("cfIn" + i).setAttribute("data-name", f.name);
+    cfRun();
+  });
+}
+/* ── parsers: every format becomes a flat list of key → value ── */
+function cfDetect(t) {
+  var s = t.replace(/^﻿/, "").trim();
+  if (!s) return "";
+  if (/^[\[{]/.test(s)) { try { JSON.parse(s); return "json"; } catch (e) {} }
+  if (/^</.test(s)) return "xml";
+  var eq = 0, col = 0, ind = 0;
+  s.split(/\r?\n/).slice(0, 400).forEach(function(l) {
+    if (/^\s*[#!;]/.test(l) || !l.trim()) return;
+    if (/^\s*(export\s+)?[\w.\-\/\[\]]+\s*=/.test(l)) eq++;
+    else if (/^\s*-?\s*[\w.\-"']+\s*:(\s|$)/.test(l)) { col++; if (/^\s+\S/.test(l)) ind++; }
+  });
+  if (/^---\s*$/m.test(s) || (col > eq && ind > 0)) return "yaml";
+  return col > eq * 2 ? "yaml" : "props";
+}
+function cfUnq(v) { v = v.trim(); if (/^(['"])[\s\S]*\1$/.test(v) && v.length > 1) v = v.slice(1, -1); return v; }
+function cfProps(t) {
+  var out = [], lines = t.split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i];
+    if (/^\s*[#!;]/.test(l) || !l.trim() || /^\s*\[.*\]\s*$/.test(l)) continue;
+    while (/\\$/.test(l) && i + 1 < lines.length) l = l.slice(0, -1) + lines[++i].replace(/^\s+/, "");
+    var m = /^\s*(?:export\s+)?([^=:\s][^=:]*?)\s*(?:=|:|\s)\s*([\s\S]*)$/.exec(l);
+    if (m) out.push([m[1].trim(), cfUnq(m[2].replace(/\s+#.*$/, ""))]);
+  }
+  return out;
+}
+function cfYaml(t) {
+  var out = [], stack = [], counters = {};
+  function pathOf() { return stack.map(function(f) { return f.key; }).join(".").replace(/\.\[/g, "["); }
+  t.split(/\r?\n/).forEach(function(raw) {
+    if (/^\s*#/.test(raw) || !raw.trim() || /^(---|\.\.\.)\s*$/.test(raw.trim())) return;
+    var l = raw.replace(/\s+#.*$/, ""), ind = l.match(/^\s*/)[0].length, body = l.trim(), m;
+    while (stack.length && stack[stack.length - 1].ind >= ind) stack.pop();
+    var path = pathOf();
+    if (/^-(\s|$)/.test(body)) {
+      var ck = path + "@" + ind, n = counters[ck] = counters[ck] === undefined ? 0 : counters[ck] + 1;
+      var item = body.replace(/^-\s*/, ""), ik = path + "[" + n + "]";
+      if (!/^["']/.test(item) && (m = /^([^:\s][^:]*?)\s*:(?:\s+(.*)|\s*)$/.exec(item))) {
+        stack.push({ ind: ind, key: "[" + n + "]" });
+        var v0 = (m[2] || "").trim();
+        if (v0 && !/^[|>]-?$/.test(v0)) out.push([ik + "." + cfUnq(m[1]), cfUnq(v0)]);
+        else stack.push({ ind: ind + 2, key: cfUnq(m[1]) });
+      } else if (item) out.push([ik, cfUnq(item)]);
+      return;
+    }
+    if ((m = /^([^:]+?)\s*:(?:\s+(.*)|\s*)$/.exec(body))) {
+      var k = cfUnq(m[1]), v = (m[2] || "").trim();
+      if (v && !/^[|>]-?$/.test(v)) out.push([(path ? path + "." : "") + k, cfUnq(v)]);
+      else stack.push({ ind: ind, key: k });
+    }
+  });
+  return out;
+}
+function cfJson(t) {
+  var out = [];
+  (function walk(o, p) {
+    if (o !== null && typeof o === "object") {
+      var ks = Object.keys(o);
+      if (!ks.length) out.push([p || "(root)", Array.isArray(o) ? "[]" : "{}"]);
+      ks.forEach(function(k) { walk(o[k], Array.isArray(o) ? p + "[" + k + "]" : (p ? p + "." : "") + k); });
+    } else out.push([p || "(root)", o === null ? "null" : String(o)]);
+  })(JSON.parse(t.replace(/^﻿/, "")), "");
+  return out;
+}
+var CF_XML_ID = ["name", "jndi-name", "pool-name", "id", "key", "module", "socket-binding", "category"];
+function cfXml(t) {
+  var doc = new DOMParser().parseFromString(t.replace(/^﻿/, ""), "application/xml");
+  if (doc.getElementsByTagName("parsererror").length) throw new Error("The XML is not valid");
+  var out = [];
+  (function walk(el, p) {
+    var counts = {}, kids = Array.prototype.filter.call(el.childNodes, function(n) { return n.nodeType === 1; });
+    kids.forEach(function(c) { counts[c.localName] = (counts[c.localName] || 0) + 1; });
+    var seen = {};
+    kids.forEach(function(c) {
+      var id = null;
+      for (var a = 0; a < CF_XML_ID.length && !id; a++) if (c.hasAttribute(CF_XML_ID[a])) id = CF_XML_ID[a] + "=" + c.getAttribute(CF_XML_ID[a]);
+      var nm = c.localName + (id ? "[" + id + "]" : counts[c.localName] > 1 ? "[" + (seen[c.localName] = (seen[c.localName] || 0) + 1) + "]" : "");
+      var cp = p ? p + "/" + nm : nm;
+      Array.prototype.forEach.call(c.attributes, function(at) { if (id && id.indexOf(at.name + "=") === 0) return; if (/^xmlns/.test(at.name)) return; out.push([cp + "@" + at.name, at.value]); });
+      var hasKids = Array.prototype.some.call(c.childNodes, function(n) { return n.nodeType === 1; });
+      var txt = hasKids ? "" : c.textContent.trim();
+      if (txt) out.push([cp, txt]);
+      if (hasKids) walk(c, cp);
+    });
+  })(doc, "");
+  return out;
+}
+function cfParse(t) {
+  var f = cfDetect(t);
+  if (!f) return null;
+  try {
+    var kv = f === "json" ? cfJson(t) : f === "xml" ? cfXml(t) : f === "yaml" ? cfYaml(t) : cfProps(t);
+    return { fmt: { json: "JSON", xml: "XML", yaml: "YAML", props: "properties" }[f], kv: kv };
+  } catch (e) { return { fmt: f.toUpperCase(), kv: [], err: e.message }; }
+}
+function cfRun() {
+  var P = [], labels = [];
+  for (var i = 0; i < 3; i++) {
+    var t = fxEl("cfIn" + i).value, p = t.trim() ? cfParse(t) : null, lab = fxEl("cfName" + i).value.trim() || ["UAT", "PROD", "DR"][i];
+    fxEl("cfMeta" + i).textContent = p ? (p.err ? p.fmt + ": " + p.err : p.kv.length.toLocaleString() + " keys · " + p.fmt) : "";
+    if (p && !p.err) { P.push({ i: i, map: {}, dup: 0, label: lab, test: CF_TESTISH.test(lab) }); p.kv.forEach(function(x) { var m = P[P.length - 1].map; if (m[x[0]] !== undefined) P[P.length - 1].dup++; m[x[0]] = x[1]; }); P[P.length - 1].order = p.kv.map(function(x) { return x[0]; }); labels.push(lab); }
+  }
+  var out = fxEl("cfOut");
+  if (P.length < 2) { cf.res = null; fxEl("cfSum").innerHTML = ""; out.innerHTML = '<p class="fx-empty">Paste or drop at least two configs to compare them.</p>'; return; }
+  var keys = [], seen = {};
+  P.forEach(function(p) { p.order.forEach(function(k) { if (!seen[k]) { seen[k] = 1; keys.push(k); } }); });
+  var rows = keys.map(function(k) {
+    var vals = P.map(function(p) { return p.map[k]; }), secret = CF_SECRET_RE.test(k), flags = [];
+    var present = vals.filter(function(v) { return v !== undefined; }), miss = P.filter(function(p, j) { return vals[j] === undefined; }).map(function(p) { return p.label; });
+    var norm = vals.map(function(v) { return v === undefined ? undefined : String(v).trim(); }), distinct = [];
+    norm.forEach(function(v) { if (v !== undefined && distinct.indexOf(v) < 0) distinct.push(v); });
+    var status = "same", cls = "ok", odd = [];
+    if (miss.length) { status = "missing in " + miss.join(", "); cls = "err"; }
+    if (distinct.length > 1) {
+      norm.forEach(function(v, j) { if (v === undefined) return; var same = norm.filter(function(x) { return x === v; }).length; if (same === 1 && present.length > 2) odd.push(j); });
+      var dtxt = odd.length === 1 && distinct.length === 2 ? P[odd[0]].label + " differs" : "values differ";
+      status = miss.length ? status + "; " + dtxt : dtxt; cls = miss.length ? "err" : "warn";
+    }
+    /* a PROD / DR value that names a test environment, while the test environment's value doesn't */
+    P.forEach(function(p, j) {
+      var v = norm[j];
+      if (v === undefined || p.test || secret) return;
+      if (CF_TESTISH.test(v) && !P.some(function(q, x) { return !q.test && x !== j && norm[x] !== undefined && CF_TESTISH.test(norm[x]); }) && P.some(function(q, x) { return x !== j && norm[x] !== undefined && norm[x] !== v; })) flags.push(p.label + " points to a test system");
+    });
+    if (secret) P.forEach(function(p, j) {
+      if (p.test || norm[j] === undefined || norm[j] === "") return;
+      P.forEach(function(q, x) { if (q.test && norm[x] === norm[j]) flags.push(p.label + " uses the same secret as " + q.label); });
+    });
+    if (flags.length) { status = flags.join("; ") + (status !== "same" ? "; " + status : ""); if (cls === "ok") cls = "warn"; }
+    var shown = vals.map(function(v) { return v === undefined ? "(missing)" : secret ? (v === "" ? "(empty)" : "●●●●●●" + (distinct.length > 1 ? " #" + (distinct.indexOf(String(v).trim()) + 1) : "")) : v; });
+    return { k: k, vals: vals, shown: shown, status: status, cls: cls, secret: secret, diffCols: odd, distinct: distinct.length, flags: flags };
+  });
+  var diff = rows.filter(function(r) { return r.cls !== "ok"; });
+  cf.res = { labels: labels, rows: rows, diff: diff };
+  var nMiss = rows.filter(function(r) { return /missing/.test(r.status); }).length, nDiff = rows.filter(function(r) { return r.distinct > 1; }).length, nFlag = rows.filter(function(r) { return r.flags.length; }).length;
+  fxEl("cfSum").innerHTML = '<span class="tag t-err">' + nMiss + ' missing</span><span class="tag t-warn">' + nDiff + ' differ</span>' + (nFlag ? '<span class="tag t-err">' + nFlag + ' risky</span>' : '') + '<span class="tag t-ok">' + (rows.length - diff.length) + ' same</span>';
+  var list = (cf.only ? diff : rows).filter(function(r) { return !cf.q || r.k.toLowerCase().indexOf(cf.q) > -1 || (!r.secret && r.vals.some(function(v) { return v !== undefined && String(v).toLowerCase().indexOf(cf.q) > -1; })); });
+  if (!list.length) { out.innerHTML = '<p class="fx-empty">' + (cf.only && !diff.length ? 'No differences: all ' + rows.length + ' keys match.' : 'Nothing matches the filter.') + '</p>'; return; }
+  var cap = 1500;
+  out.innerHTML = '<div class="la-tblwrap"><table class="la-tbl cf-tbl"><thead><tr><th scope="col">Key</th>' + labels.map(function(l) { return '<th scope="col">' + escapeHtml(l) + '</th>'; }).join("") + '<th scope="col">Status</th></tr></thead><tbody>' +
+    list.slice(0, cap).map(function(r) {
+      return '<tr class="cf-' + r.cls + '"><td class="cf-k">' + escapeHtml(r.k) + (r.secret ? ' <span class="cf-lock" title="Secret: value hidden">secret</span>' : '') + '</td>' +
+        r.shown.map(function(s, j) {
+          var c = r.vals[j] === undefined ? "cf-miss" : (r.distinct > 1 && (r.diffCols.indexOf(j) > -1 || (r.diffCols.length === 0 && j > 0 && String(r.vals[j]).trim() !== String(r.vals[0] === undefined ? "" : r.vals[0]).trim()))) ? "cf-diff" : "";
+          return '<td class="cf-v ' + c + '">' + escapeHtml(s) + '</td>';
+        }).join("") +
+        '<td><span class="tag ' + (r.cls === "err" ? "t-err" : r.cls === "warn" ? "t-warn" : "t-ok") + '">' + escapeHtml(r.status) + '</span></td></tr>';
+    }).join("") + '</tbody></table></div>' + (list.length > cap ? '<p class="la-hint">Showing ' + cap + ' of ' + list.length + ' keys. Use the filter or Excel for the rest.</p>' : '');
+}
+
+function laJourneyRefresh() {
+  var box = document.getElementById("laJBody"); if (!box) return;
+  box.innerHTML = laJourneyBody();
+  var sel = document.getElementById("laJCase"); if (sel) sel.value = logState.jCase;
+}
+
 macKeysPage();
 
 </script>
