@@ -1078,7 +1078,13 @@
     .xl-menu > summary::-webkit-details-marker { display: none; }
     .xl-menu > summary::after { content: "\25BE"; font-size: .65rem; margin-left: .1rem; }
     .xl-menu[open] > summary { border-color: var(--navy-30); background: var(--navy-06); }
-    .xl-list-menu { left: auto; right: 0; min-width: 240px; }
+    .xl-menu > .xl-list-menu { left: auto; right: 0; min-width: 250px; max-width: calc(100vw - 24px); }
+    #saveMenu .tt-menu-list { min-width: 270px; }
+    #saveMenu .tt-menu-list button { flex-direction: column; align-items: flex-start; gap: .1rem; padding: .5rem .6rem; }
+    #saveMenu .tt-menu-list button span { font-weight: 700; }
+    @media (max-width: 480px) {
+      .xl-menu > .xl-list-menu, #saveMenu .tt-menu-list { position: fixed; top: 54px; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); min-width: 0; max-width: none; }
+    }
     @media (max-width: 560px) { .xl-lbl { display: none; } }
     @media (max-width: 440px) { .sd-lbl { display: none; } }
     @media (max-width: 360px) { #mainLoadLabel { max-width: 3.8rem; } .top-bar .load-excel-btn { padding: .28rem .5rem; gap: .25rem; } }
@@ -2496,15 +2502,18 @@
         <button role="menuitem" data-xlx="urls"><span>Project URLs</span><small></small></button>
       </div>
     </details>
-    <button class="load-excel-btn" id="saveDataBtn" aria-label="Save data file" title="Download operate-data.js — keep it in the same folder as the HTML, data loads automatically on open">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
-      </svg>
-      <span class="sd-lbl">Save Data</span>
-    </button>
+    <details class="xl-menu" id="saveMenu">
+      <summary class="load-excel-btn" aria-label="Save" title="Save everything as one HTML file to share, or as operate-data.js">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span class="sd-lbl">Save</span>
+      </summary>
+      <div class="tt-menu-list xl-list-menu" role="menu">
+        <button role="menuitem" id="saveHtmlBtn"><span>Save as HTML</span><small>one file with everything, to share</small></button>
+        <button role="menuitem" id="saveDataBtn"><span>Save data file</span><small>operate-data.js, for the same folder</small></button>
+      </div>
+    </details>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
       <!-- Icon injected by JS -->
     </button>
@@ -3192,10 +3201,12 @@
 </div>
 
 <script src="xlsx.mini.min.js"></script>
-<script src="faq-data.js"></script>
-<script src="db-data.js"></script>
-<script src="wf-data.js"></script>
+<script src="faq-data.js" data-ohb-data="faq-data.js"></script>
+<script src="db-data.js" data-ohb-data="db-data.js"></script>
+<script src="wf-data.js" data-ohb-data="wf-data.js"></script>
 <script>
+/* A clean copy of this page as it was opened, used by "Save as HTML" */
+var OHB_PAGE = (function() { try { return document.documentElement.cloneNode(true); } catch (e) { return null; } })();
 /* ─── Data is loaded from faq-data.js / db-data.js ─────────────────── */
 
 var ALL_CATEGORIES = ["All"];
@@ -4715,6 +4726,38 @@ modalCopyQA.addEventListener("click", function(){
 });
 
 /* (Load File handler is the unified one above — no separate per-section handler) */
+
+/* ─── Save as HTML: this page with today's data built in ─────────────── */
+function ohbDataScript(at) {
+  function js(v) { return JSON.stringify(v, null, 1).replace(/<\/(script)/gi, "<\\/$1").replace(/<!--/g, "<\\!--"); }
+  return "\n// Data built into this copy of the Operate Help Book, saved " + new Date(at).toLocaleString() + ".\n" +
+    "// Load File + Save as HTML again to update it.\n" +
+    "var OHB_EMBED_AT = " + at + ";\n" +
+    "var FAQ_DATA = " + js(FAQ_DATA) + ";\n" +
+    "var DB_DATA = " + js(DB_DATA) + ";\n" +
+    "var WF_DATA = " + js(WF_DATA) + ";\n" +
+    "var WF_META = " + js(WF_META) + ";\n" +
+    "var URL_DATA = " + js(URL_DATA) + ";\n";
+}
+function ohbSaveHtml() {
+  if (!OHB_PAGE) { showToast("This browser could not copy the page. Use Save data file instead.", 4000); return; }
+  var page = OHB_PAGE.cloneNode(true), at = Date.now();
+  var olds = page.querySelectorAll("script[data-ohb-data]");
+  var tag = document.createElement("script");
+  tag.setAttribute("data-ohb-data", "embedded");
+  tag.textContent = ohbDataScript(at);
+  if (olds.length) { olds[0].parentNode.insertBefore(tag, olds[0]); olds.forEach(function(o) { o.parentNode.removeChild(o); }); }
+  else { var main = page.querySelector("body > script:last-of-type"); main.parentNode.insertBefore(tag, main); }
+  var notLocal = Array.prototype.some.call(page.querySelectorAll("script[src]"), function(sc) { return !/^(https?:|data:)/.test(sc.getAttribute("src")); });
+  var html = "<!DOCTYPE html>\n" + page.outerHTML;
+  var d = new Date(at), stamp = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  dsDownloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "operate-help-book-" + stamp + ".html");
+  showToast(notLocal ? "Saved. This copy still needs the .js files next to it; save from the single-file version to get one file that works anywhere."
+    : "Saved one HTML file with " + FAQ_DATA.length + " replies, " + DB_DATA.length + " queries, " + WF_DATA.length + " workflow queries and " + URL_DATA.length + " URLs. Share just this file.", 6000);
+}
+document.getElementById("saveHtmlBtn").addEventListener("click", function() { document.getElementById("saveMenu").open = false; ohbSaveHtml(); });
+document.getElementById("saveDataBtn").addEventListener("click", function() { document.getElementById("saveMenu").open = false; }, true);
+document.addEventListener("click", function(e) { var m = document.getElementById("saveMenu"); if (m.open && !m.contains(e.target)) m.open = false; });
 
 /* ─── Save Data (download operate-data.js companion file) ────────────── */
 document.getElementById("saveDataBtn").addEventListener("click", function() {
@@ -10698,7 +10741,9 @@ dsWork.addEventListener("change", async function(e) {
     mainLoadLabel.textContent = local.name.length > 24 ? local.name.slice(0, 22) + "…" : local.name;
     mainLoadBtn.title = "Showing " + local.name + ", loaded in this browser" + (local.at ? " on " + new Date(local.at).toLocaleString() : "") + ". Click to load another Excel file.";
   }
-  var embedded = { faq: FAQ_DATA, db: DB_DATA };
+  var embedded = { faq: FAQ_DATA, db: DB_DATA, wf: WF_DATA, wfMeta: WF_META, urls: URL_DATA };
+  /* a copy made with Save as HTML carries its save time; data remembered in this browser only wins if newer */
+  var embedAt = typeof OHB_EMBED_AT === "number" ? OHB_EMBED_AT : 0;
   var localWf = null;
   try { localWf = JSON.parse(localStorage.getItem("ohb-wf") || "null"); if (!localWf || !Array.isArray(localWf.rows)) localWf = null; } catch (e) { localWf = null; }
   var localUrl = null;
@@ -10715,6 +10760,7 @@ dsWork.addEventListener("change", async function(e) {
   s.onload  = function() {
     /* operate-data.js has overwritten FAQ_DATA / DB_DATA; an Excel loaded in this browser after it was saved wins */
     var savedAt = typeof OHB_SAVED_AT === "number" ? OHB_SAVED_AT : 0;
+    if (embedAt > savedAt) { FAQ_DATA = embedded.faq; DB_DATA = embedded.db; WF_DATA = embedded.wf; WF_META = embedded.wfMeta; URL_DATA = embedded.urls; savedAt = embedAt; }
     pickWf(savedAt);
     if (local && local.at > savedAt) useLocal();
     else { mainLoadBtn.classList.add("loaded"); mainLoadLabel.textContent = "operate-data.js"; mainLoadBtn.title = "Showing operate-data.js from this folder" + (savedAt ? ", saved " + new Date(savedAt).toLocaleString() : "") + ". Click to load an Excel file."; }
@@ -10722,8 +10768,8 @@ dsWork.addEventListener("change", async function(e) {
   };
   s.onerror = function() {
     /* No operate-data.js: the last Excel loaded in this browser, else the built-in examples */
-    pickWf(null);
-    if (local) useLocal(); else { FAQ_DATA = embedded.faq; DB_DATA = embedded.db; }
+    pickWf(embedAt || null);
+    if (local && local.at > embedAt) useLocal(); else { FAQ_DATA = embedded.faq; DB_DATA = embedded.db; }
     render();
   };
   document.head.appendChild(s);
