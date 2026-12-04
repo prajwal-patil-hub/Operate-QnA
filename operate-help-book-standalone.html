@@ -46,6 +46,13 @@
       --syn-kw:       #1d4ed8;
       --syn-com:      #6b7280;
       --hit-row:      rgba(250,204,21,.22);
+      /* marked text in the log reader: background, and a strong colour for the side strip */
+      --mk1: #bfdbfe; --mk1s: #1d4ed8;
+      --mk2: #bbf7d0; --mk2s: #15803d;
+      --mk3: #fbcfe8; --mk3s: #be185d;
+      --mk4: #fed7aa; --mk4s: #c2410c;
+      --mk5: #ddd6fe; --mk5s: #6d28d9;
+      --blank-row: rgba(234,179,8,.16); --blank-c: #a16207;
     }
 
     /* ── Dark tokens ─────────────────────────────────────────────────── */
@@ -82,6 +89,12 @@
       --syn-kw:       #93c5fd;
       --syn-com:      #9ca3af;
       --hit-row:      rgba(250,204,21,.12);
+      --mk1: rgba(96,165,250,.38); --mk1s: #93c5fd;
+      --mk2: rgba(74,222,128,.32); --mk2s: #86efac;
+      --mk3: rgba(244,114,182,.34); --mk3s: #f9a8d4;
+      --mk4: rgba(251,146,60,.34); --mk4s: #fdba74;
+      --mk5: rgba(167,139,250,.38); --mk5s: #c4b5fd;
+      --blank-row: rgba(250,204,21,.12); --blank-c: #fde047;
     }
 
     html { scroll-behavior: smooth; font-size: 16px; }
@@ -2163,6 +2176,51 @@
     .fv-row mark { background: var(--highlight); color: inherit; border-radius: 2px; }
     .fv-map { width: 16px; flex-shrink: 0; border-left: 1.5px solid var(--border); background: var(--navy-06); cursor: pointer; position: relative; }
     .fv-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .fv-mk { border-radius: 2px; color: inherit; box-shadow: 0 0 0 1px var(--mks); }
+    .fv-row mark.fv-mk { background: var(--mkb); }
+    .fv-mkc1 { --mkb: var(--mk1); --mks: var(--mk1s); } .fv-mkc2 { --mkb: var(--mk2); --mks: var(--mk2s); } .fv-mkc3 { --mkb: var(--mk3); --mks: var(--mk3s); }
+    .fv-mkc4 { --mkb: var(--mk4); --mks: var(--mk4s); } .fv-mkc5 { --mkb: var(--mk5); --mks: var(--mk5s); }
+    .fv-focus { padding-top: .5rem; border-top: 1px dashed var(--border); }
+    .fv-focus[hidden] { display: none; }
+    .fv-marks { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+    .fv-mkchip { display: inline-flex; align-items: stretch; border: 1.5px solid var(--mks); border-radius: 999px; overflow: hidden; background: var(--mkb); }
+    .fv-mkchip button { border: 0; background: transparent; font-family: var(--mono); font-size: .7rem; font-weight: 700; color: var(--navy); padding: .2rem .45rem; cursor: pointer; }
+    .fv-mkchip button:hover { background: var(--navy-06); }
+    .fv-mkchip .n { font-family: var(--font); font-weight: 600; color: var(--navy-60); margin-left: .25rem; }
+    .fv-mkchip .x { border-left: 1px solid var(--mks); font-family: var(--font); }
+    .fv-only { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin-left: auto; font-size: .72rem; color: var(--navy-60); }
+    .fv-only label { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; color: var(--navy); }
+    .fv-only select, .fv-only input { font-family: var(--font); font-size: .74rem; color: var(--navy); background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: .22rem .4rem; min-width: 0; }
+    .fv-only select { max-width: 15rem; }
+    .fv-only-info { font-variant-numeric: tabular-nums; }
+    .fv-only-info b { color: var(--navy); }
+    .fv-only[data-on="0"] .fv-when, .fv-only[data-on="0"] .fv-only-act { display: none; }
+    .fv-row.fv-gap { height: 20px; background: repeating-linear-gradient(135deg, var(--navy-06) 0 6px, transparent 6px 12px); }
+    .fv-gapbtn { border: 0; background: none; font-family: var(--font); font-size: .7rem; font-weight: 600; color: var(--navy-60); cursor: pointer; padding: 0 .7rem; white-space: nowrap; }
+    .fv-gapbtn:hover, .fv-gapbtn:focus-visible { color: var(--accent); text-decoration: underline; }
+    .fv-row.fv-ctx .fv-t { opacity: .55; }
+    .fv-row.fv-blank { background: var(--blank-row); }
+    .fv-row.fv-blank .fv-n { box-shadow: inset 3px 0 0 var(--blank-c); color: var(--blank-c); background: var(--blank-row); }
+    .fv-lvl.lv-EMPTY { --c: var(--blank-c); }
+    .fv-selpop {
+      position: absolute; z-index: 5; display: flex; gap: 2px; padding: 3px; border-radius: 10px;
+      background: var(--navy); box-shadow: 0 8px 24px rgba(10,15,40,.3);
+    }
+    .fv-selpop[hidden] { display: none; }
+    .fv-selpop button { border: 0; border-radius: 7px; background: transparent; color: var(--bg); font-family: var(--font); font-size: .72rem; font-weight: 700; padding: .3rem .6rem; cursor: pointer; }
+    .fv-selpop button:hover, .fv-selpop button:focus-visible { background: rgba(255,255,255,.16); }
+    .fv-panel { position: relative; }
+    .la-sql { font-family: var(--mono); font-size: .72rem; color: var(--navy); word-break: break-word; }
+    .la-empty-tbl td.la-sqlc { min-width: 13rem; }
+    .la-act-c { white-space: nowrap; }
+    .la-empty-tbl .la-cs { white-space: nowrap; }
+    .la-empty-tbl td:nth-child(4) { font-size: .72rem; min-width: 4.5rem; }
+    .la-tblname { font-size: .7rem; color: var(--navy-60); margin-top: .2rem; }
+    .la-empty-tbl .la-cs .la-linkbtn { font-family: var(--mono); font-size: .72rem; }
+    .la-empty-tbl .la-cs { display: table-cell; }
+    .la-act-c .la-btn { display: flex; width: 100%; justify-content: center; }
+    .la-act-c .la-btn + .la-btn { margin-top: .3rem; }
+    .la-read-case { margin-left: .35rem; vertical-align: middle; }
     .fv-foot { padding: .4rem .9rem; border-top: 1.5px solid var(--border); font-size: .7rem; color: var(--navy-60); display: flex; gap: 1rem; flex-wrap: wrap; }
     .la-linkbtn {
       border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline;
@@ -3167,13 +3225,25 @@
           <button class="la-btn la-btn-sm" id="fvPrev" aria-label="Previous match">&#8593;</button>
           <button class="la-btn la-btn-sm" id="fvNext" aria-label="Next match">&#8595;</button>
           <span class="fv-count" id="fvCount" aria-live="polite"></span>
+          <button class="la-btn la-btn-sm" id="fvMarkBtn" title="Mark the text in the find box, or the text you selected, in colour (M)">Mark</button>
         </div>
         <input class="fv-input fv-goto" id="fvGoto" inputmode="numeric" placeholder="Go to line" aria-label="Go to line number">
         <button class="la-btn" id="fvClose">Close <span class="la-n">Esc</span></button>
       </div>
       <div class="fv-bar-row">
         <div class="fv-levels" id="fvLevels" role="group" aria-label="Colour and jump between levels"></div>
-        <span class="fv-hint">Click a level to colour it, arrows jump between them. The strip on the right marks where they are.</span>
+        <span class="fv-hint">Select an application ID or any text to mark it or show only its lines. Arrows jump between levels.</span>
+      </div>
+      <div class="fv-bar-row fv-focus" id="fvFocus" hidden>
+        <div class="fv-marks" id="fvMarks" role="group" aria-label="Marked text"></div>
+        <div class="fv-only" id="fvOnlyBox" data-on="0">
+          <label>Show only <select id="fvOnly" aria-label="Show only the lines of"></select></label>
+          <label class="fv-when">from <input type="datetime-local" step="1" id="fvFrom" aria-label="From time"></label>
+          <label class="fv-when">to <input type="datetime-local" step="1" id="fvTo" aria-label="To time"></label>
+          <span class="fv-only-info" id="fvOnlyInfo" aria-live="polite"></span>
+          <button class="la-btn la-btn-sm fv-only-act" id="fvOnlyCopy" title="Copy the lines shown, to paste into a ticket">Copy shown lines</button>
+          <button class="la-btn la-btn-sm fv-only-act" id="fvOnlySave" title="Save the lines shown as a .log file">Save as .log</button>
+        </div>
       </div>
     </div>
     <div class="fv-body">
@@ -3182,7 +3252,12 @@
       </div>
       <div class="fv-map" id="fvMap" title="Overview of the whole file. Click to jump."><canvas id="fvCanvas"></canvas></div>
     </div>
-    <div class="fv-foot"><span id="fvPos"></span><span>Showing the file exactly as uploaded. Lines longer than 4,000 characters are shortened on screen.</span></div>
+    <div class="fv-selpop" id="fvSelPop" role="toolbar" aria-label="Selected text" hidden>
+      <button type="button" data-fvsel="mark">Mark</button>
+      <button type="button" data-fvsel="only">Show only this</button>
+      <button type="button" data-fvsel="find">Find</button>
+    </div>
+    <div class="fv-foot"><span id="fvPos"></span><span id="fvFootNote">Showing the file exactly as uploaded. Lines longer than 4,000 characters are shortened on screen.</span></div>
   </div>
 </div>
 
@@ -5823,6 +5898,52 @@ function laRangeMs() {
   return { since: isNaN(s) ? null : s, until: isNaN(u) ? null : u };
 }
 
+/* ── Queries that came back empty ──
+   "result==>[[]]" or "end execute query ******[[]]": the query before it (same case, same file) found no rows.
+   Often the reason a screen is blank or a later step fails for that application. */
+var LA_EMPTY_RE = /\[\s*\[\s*\]\s*\]|\b(?:result(?:set)?|query[ _]?result|rows|records)\s*(?:==>|=>|->|::|:|=)\s*\[\s*\](?=\s*$|[\s,;)])/i;
+var LA_SQL_RE = /\b(select|update|delete|insert|merge)\b[\s\S]{1,4000}?\b(from|into|set|using)\b/i;
+function laSqlOf(t, cut) {
+  var m = LA_SQL_RE.exec(t);
+  if (!m) return "";
+  var q = t.slice(m.index);
+  if (cut) { var k = q.search(LA_EMPTY_RE); if (k > -1) q = q.slice(0, k); }
+  return q.replace(/[\s*=>:-]+$/, "").replace(/\s+/g, " ").trim().slice(0, 4000);
+}
+function laSqlSig(q) {
+  return q.toLowerCase().replace(/'(?:[^']|'')*'/g, "'?'").replace(/\b\d+\b/g, "?").replace(/\s+/g, " ").trim().slice(0, 400);
+}
+function laEmpties(ALL, E) {
+  ALL.forEach(function(e) { if (e.empty) e.empty = null; });
+  var last = {}, gmap = {}, groups = [], total = 0, cases = {};
+  E.forEach(function(e, idx) {
+    /* the line as logged: the cleaned-up message drops "[]" */
+    var t = e.raw.length > 6000 ? e.raw.slice(0, 6000) : e.raw;
+    if (e.extra.length) t += "\n" + e.extra.slice(0, 20).join("\n");
+    var key = (e.f || 0) + ":" + (e.caseId || ""), isEmpty = LA_EMPTY_RE.test(t), q = laSqlOf(t, isEmpty);
+    if (isEmpty) {
+      var src = q ? { sql: q, n: e.n, ts: e.ts, idx: idx } : last[key];
+      if (src && !q && (idx - src.idx > 400 || (e.ts !== null && src.ts !== null && e.ts - src.ts > 120000))) src = null;
+      var sql = src ? src.sql : "";
+      /* an UPDATE / INSERT / DELETE normally returns nothing: only a SELECT that found nothing counts */
+      if (sql && !/^(select|with)\b/i.test(sql)) return;
+      var sig = sql ? laSqlSig(sql) : "(query not found) " + laSig(t);
+      var tbl = sql ? ((sql.match(/\b(?:from|into|update)\s+([\w$#."]+)/i) || [])[1] || "") : "";
+      e.empty = { sql: sql, qn: src ? src.n : null };
+      var g = gmap[sig];
+      if (!g) { g = gmap[sig] = { sig: sig, sql: sql, table: tbl.replace(/"/g, ""), count: 0, items: [], cs: {}, first: null, last: null, text: laTrunc(t.replace(/\s+/g, " "), 300) }; groups.push(g); }
+      g.count++; total++;
+      if (g.items.length < 5000) g.items.push(idx);
+      laMinMax(g, e.ts);
+      if (e.caseId) { g.cs[e.caseId] = (g.cs[e.caseId] || 0) + 1; cases[e.caseId] = 1; }
+      return;
+    }
+    if (q) last[key] = { sql: q, n: e.n, ts: e.ts, idx: idx };
+  });
+  groups.sort(function(a, b) { return b.count - a.count; });
+  return { total: total, groups: groups, cases: Object.keys(cases).length };
+}
+
 function laAnalyse(P) {
   var R = laRangeMs(), ALL = P.entries;
   var E = (R.since !== null || R.until !== null) ? ALL.filter(function(e) {
@@ -5940,6 +6061,7 @@ function laAnalyse(P) {
     : counts.WARN ? { cls: "warn", text: "Warnings only, no errors" }
     : { cls: "ok", text: "Healthy: no errors or warnings" };
   if (A.jenkins && A.jenkins.result && A.jenkins.result !== "SUCCESS") A.verdict = { cls: A.jenkins.result === "FAILURE" ? "crit" : "warn", text: "Build " + A.jenkins.result.toLowerCase().replace("_", " ") };
+  A.empties = laEmpties(ALL, E);
   logA = A; /* line labels and times in the findings read the new analysis */
   A.insights = laInsights(A);
   return A;
@@ -6103,6 +6225,13 @@ function laInsights(A) {
   if (rs.length)
     add("WARN", "**Start/stop activity** on " + rs.length + " line" + (rs.length > 1 ? "s" : "") + ": " +
       laList(rs.slice(0, 4).map(function(e) { return (e.ts !== null ? laWhen(e.ts) + " " : "") + "`" + laTrunc(e.msg, 50) + "`"; })) + ".");
+  var EM = A.empties;
+  if (EM && EM.total) {
+    var eg0 = EM.groups[0];
+    add("WARN", "**" + EM.total + " database quer" + (EM.total > 1 ? "ies" : "y") + " returned no rows** (blank `[[]]` result)" +
+      (EM.cases ? " in **" + EM.cases + "** case" + (EM.cases > 1 ? "s" : "") : "") + ". Most often: `" + laTrunc(eg0.sql || eg0.text, 110) + "` (" + eg0.count + "×)" +
+      (eg0.table ? ", table **" + eg0.table + "**" : "") + ". Missing data here often explains a blank screen or a failed step later. See **Queries with no rows** below.");
+  }
   var txn = A.ids["Transaction ID"] || A.ids["UTR"] || A.ids["Reference"];
   if (txn) add("ERROR", "**" + txn.order.length + "** distinct transaction reference" + (txn.order.length > 1 ? "s appear" : " appears") + " on error lines. Use Copy summary to get the list.");
   return out;
@@ -6177,6 +6306,7 @@ function laRender() {
         '<button role="menuitem" data-act="export" data-x="issues">Issues <small>' + A.groups.length + ' patterns</small></button>' +
         (A.kb.length ? '<button role="menuitem" data-act="export" data-x="kb">Known problems <small>' + A.kb.length + '</small></button>' : '') +
         (A.apis.length ? '<button role="menuitem" data-act="export" data-x="apis">APIs and endpoints <small>' + A.apis.length + '</small></button>' : '') +
+        (A.empties && A.empties.total ? '<button role="menuitem" data-act="export" data-x="empty">Queries with no rows <small>' + A.empties.groups.length + '</small></button>' : '') +
         (A.cases.length ? '<button role="menuitem" data-act="export" data-x="cases">Cases <small>' + A.cases.length + '</small></button>' : '') +
         '<button role="menuitem" data-act="export" data-x="lines">Filtered log lines <small>as shown below</small></button>' +
         '<hr><button role="menuitem" data-act="export" data-x="json">Full report <small>JSON</small></button>' +
@@ -6209,6 +6339,8 @@ function laRender() {
       : '<section class="la-card"><h3 class="la-h">By case <small>errors / all entries</small></h3><div id="laSvc"></div></section>') +
   '</div>';
   if (A.apis.length) h += '<section class="la-card"><h3 class="la-h">APIs and endpoints <small>URLs and service names found in the log; failures include errors logged right after a call in the same case</small></h3><div id="laApis"></div></section>';
+  if (A.empties && A.empties.total) h += '<section class="la-card" id="laEmptyBox"><div class="la-h-row"><h3 class="la-h">Queries with no rows <small>' + A.empties.total + ' blank results ([[]]), with the query run just before in the same case</small></h3>' +
+    '<div class="la-actions"><button class="la-btn la-btn-sm" data-act="export" data-x="empty">' + LA_ICON.down + 'Export</button></div></div>' + laEmptyHtml() + '</section>';
   if (A.cases.length) h += '<section class="la-card"><div class="la-h-row"><h3 class="la-h">Cases <small>' + A.cases.length + ' case / work-item IDs at the start of log lines</small></h3>' +
     '<div class="la-actions"><button class="la-btn la-btn-sm" data-act="copy-cases">' + LA_ICON.copy + 'Copy cases with errors</button></div></div><div id="laCases"></div></section>';
 
@@ -6323,11 +6455,27 @@ function laApisHtml() {
   return h;
 }
 
+function laEmptyHtml() {
+  var A = logA, list = A.empties.groups, h = '<div class="la-tblwrap"><table class="la-tbl la-empty-tbl"><thead><tr><th scope="col">Query that found nothing</th><th scope="col" class="r">Times</th><th scope="col">Cases</th><th scope="col">Time</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>';
+  list.slice(0, 60).forEach(function(g, gi) {
+    var e = A.entries[g.items[0]], cs = Object.keys(g.cs);
+    h += '<tr><td class="la-sqlc">' + (g.sql ? '<code class="la-sql" title="' + laAttr(laMask(g.sql)) + '">' + laEsc(laTrunc(g.sql, 220)) + '</code>' : '<span class="la-hint">Query not found in the lines before. Result line: </span><code class="la-sql">' + laEsc(laTrunc(g.text, 160)) + '</code>') +
+      (g.table ? '<div class="la-tblname">Table <b>' + laEsc(g.table) + '</b></div>' : '') + '</td><td class="r"><b>' + g.count + '</b></td>' +
+      '<td class="la-cs">' + cs.slice(0, 3).map(function(c) { return '<button class="la-linkbtn" data-act="read-case" data-k="' + laAttr(c) + '" title="Read only this case\'s lines">' + laEsc(c) + '</button>'; }).join(" ") + (cs.length > 3 ? ' <span class="la-hint">+' + (cs.length - 3) + ' more</span>' : '') + '</td>' +
+      '<td>' + (g.first !== null ? laWhen(g.first) + (g.last > g.first ? ' to ' + laWhen(g.last) : '') : '') + '</td>' +
+      '<td class="la-act-c"><button class="la-btn la-btn-sm" data-act="open-line" data-n="' + (e.empty && e.empty.qn ? e.empty.qn : e.n) + '" title="Open the reader at the query">Open</button>' +
+      (g.sql ? '<button class="la-btn la-btn-sm" data-act="copy-empty" data-g="' + gi + '" title="Copy the query exactly as logged, to run it again">' + LA_ICON.copy + 'Copy</button>' : '') + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  if (list.length > 60) h += '<p class="la-hint">Showing 60 of ' + list.length + ' queries. Export to see all of them.</p>';
+  return h;
+}
+
 function laCasesHtml() {
   var list = logA.cases, h = '<div class="la-tblwrap"><table class="la-tbl"><thead><tr><th scope="col">Case</th><th scope="col" class="r">Entries</th><th scope="col" class="r">Errors</th><th scope="col" class="r">Warnings</th><th scope="col">Time</th><th scope="col">Most frequent error</th></tr></thead><tbody>';
   list.slice(0, 50).forEach(function(c) {
     var on = logState.caseId === c.id, top = laTopKeys(c.top, 1)[0];
-    h += '<tr class="' + (on ? 'on' : '') + (c.err ? ' bad' : '') + '"><td class="la-tk"><button class="la-linkbtn" data-act="case" data-k="' + laAttr(c.id) + '" aria-pressed="' + on + '" title="Show only this case\'s lines">' + laEsc(c.id) + '</button></td>' +
+    h += '<tr class="' + (on ? 'on' : '') + (c.err ? ' bad' : '') + '"><td class="la-tk"><button class="la-linkbtn" data-act="case" data-k="' + laAttr(c.id) + '" aria-pressed="' + on + '" title="Show only this case\'s lines">' + laEsc(c.id) + '</button> <button class="la-btn la-btn-sm la-read-case" data-act="read-case" data-k="' + laAttr(c.id) + '" title="Open the full file with only this case\'s lines">Read</button></td>' +
       '<td class="r">' + c.n.toLocaleString() + '</td><td class="r">' + (c.err ? '<b class="la-bad">' + c.err + '</b>' : '0') + '</td><td class="r">' + c.warn + '</td>' +
       '<td>' + (c.first !== null ? laWhen(c.first) + (c.last > c.first ? ' to ' + laWhen(c.last) : '') : '') + '</td>' +
       '<td>' + (top ? '<span class="la-tmsg" title="' + laAttr(laMask(top)) + '">' + laEsc(laTrunc(top, 80)) + '</span>' + (c.top[top] > 1 ? ' ×' + c.top[top] : '') : '') + '</td></tr>';
@@ -6713,6 +6861,10 @@ function laExportRows(kind) {
   if (kind === "cases") return [["Case", "Entries", "Errors", "Warnings", "First seen", "Last seen", "Most frequent error"]].concat(A.cases.map(function(c) {
     return [c.id, c.n, c.err, c.warn, laStamp(c.first), laStamp(c.last), laTopKeys(c.top, 1)[0] || ""];
   }));
+  if (kind === "empty") return [["Query", "Table", "Times", "Cases", "First seen", "Last seen", "Query line", "Result lines"]].concat(A.empties.groups.map(function(g) {
+    var e = A.entries[g.items[0]];
+    return [g.sql || "(not found) " + g.text, g.table, g.count, Object.keys(g.cs).join("; "), laStamp(g.first), laStamp(g.last), e.empty && e.empty.qn ? e.empty.qn : "", g.items.slice(0, 20).map(function(i) { return laLn(A.entries[i]); }).join("; ")];
+  }));
   if (kind === "lines") return [["Line", "Time", "Level", "Level inferred", "Service", "Case", "Message", "More lines"]].concat(laRawFiltered().map(function(e) {
     return [laLn(e), laStamp(e.ts), e.level, e.inf ? "yes" : "", e.service, e.caseId || "", laTrunc(e.raw, 30000), e.extra.length ? laTrunc(e.extra.join("\n"), 30000) : ""];
   }));
@@ -6736,7 +6888,7 @@ function laExportJson() {
 function laExport(kind) {
   var name, text, type;
   if (kind === "json") { name = laExportName("report", "json"); text = laExportJson(); type = "application/json"; }
-  else { name = laExportName(kind === "kb" ? "known-problems" : kind, "csv"); text = laCsv(laExportRows(kind)); type = "text/csv"; }
+  else { name = laExportName(kind === "kb" ? "known-problems" : kind === "empty" ? "queries-with-no-rows" : kind, "csv"); text = laCsv(laExportRows(kind)); type = "text/csv"; }
   dsDownloadBlob(new Blob([text], { type: type + ";charset=utf-8" }), name);
   showToast("Saved " + name + (logState.mask ? " (masked)" : ""));
 }
@@ -6965,6 +7117,11 @@ logResults.addEventListener("click", function(ev) {
     fvOpen();
   } else if (act === "open-line") {
     fvOpen(+b.getAttribute("data-n"));
+  } else if (act === "read-case") {
+    fvOpen(null, { only: b.getAttribute("data-k") });
+  } else if (act === "copy-empty") {
+    var eg = logA.empties.groups[+b.getAttribute("data-g")];
+    writeClipboard(laMask(eg.sql), function() { showToast("Query copied" + (logState.mask ? " (masked)" : "")); });
   } else if (act === "mask") {
     logState.mask = !logState.mask;
     laRender();
@@ -8290,16 +8447,36 @@ var fvMap = document.getElementById("fvMap"), fvCanvas = document.getElementById
 var fvFind = document.getElementById("fvFind"), fvCount = document.getElementById("fvCount");
 var fvGoto = document.getElementById("fvGoto"), fvLevels = document.getElementById("fvLevels");
 var fvState = {
-  show: { FATAL: true, ERROR: true, WARN: true, INFO: false, DEBUG: false, TRACE: false, OTHER: false },
-  q: "", matches: [], mi: -1, cur: -1, range: [-1, -1], heads: null, base: null, returnFocus: null
+  show: { FATAL: true, ERROR: true, WARN: true, INFO: false, DEBUG: false, TRACE: false, OTHER: false, EMPTY: true },
+  q: "", matches: [], mi: -1, cur: -1, range: [-1, -1], heads: null, base: null, returnFocus: null,
+  /* marked text, "show only" and the collapsed view */
+  forA: null, lower: null, marks: [], mkNext: 1, only: -1, from: null, to: null, timesSet: false,
+  view: null, rowOf: null, gaps: [], ctx: null, open: {}, shown: 0
 };
 var FV_LT_RE = /\b(FATAL|CRITICAL|CRIT|EMERG|ALERT|PANIC|SEVERE|ERROR|ERR|WARNING|WARN|NOTICE|INFO|INFORMATION|DEBUG|FINEST|FINER|FINE|TRACE)\b/;
+var FV_MK_MAX = 5;
 
-function fvOpen(lineNo) {
+/* Rows on screen: every line, or (with "Show only") the chosen lines with "N lines hidden" bars between the chunks */
+function fvRowsN() { return fvState.view ? fvState.view.length : logA.lines.length; }
+function fvLineAtRow(r) { return fvState.view ? fvState.view[r] : r; }
+function fvRowOfLine(i) { return fvState.view ? fvState.rowOf[i] : i; }
+function fvVisible(i) { return !fvState.view || fvState.rowOf[i] > -1; }
+function fvNearestRow(i) {
+  if (!fvState.view) return i;
+  var R = fvState.rowOf, k;
+  for (k = i; k < R.length; k++) if (R[k] > -1) return R[k];
+  for (k = i; k >= 0; k--) if (R[k] > -1) return R[k];
+  return 0;
+}
+
+function fvOpen(lineNo, opt) {
   if (!logA) return;
   var A = logA, heads = {};
+  if (fvState.forA !== A) { fvState.forA = A; fvState.lower = null; fvState.marks = []; fvState.mkNext = 1; fvState.only = -1; fvState.open = {}; fvState.timesSet = false; }
+  else fvState.marks.forEach(function(m) { m.lines = fvFindLines(m.lc); });
   LA_LEVELS.forEach(function(l) { heads[l] = []; });
-  (A.all || A.entries).forEach(function(e) { heads[e.level].push(e.n - 1); });
+  heads.EMPTY = [];
+  (A.all || A.entries).forEach(function(e) { heads[e.level].push(e.n - 1); if (e.empty) heads.EMPTY.push(e.n - 1); });
   fvState.heads = heads;
   fvState.returnFocus = document.activeElement;
   document.getElementById("fvTitle").textContent = A.file.name;
@@ -8308,7 +8485,6 @@ function fvOpen(lineNo) {
     (logState.mask ? " · sensitive data masked" : "");
   var maxLen = 0;
   for (var i = 0; i < A.lines.length; i++) if (A.lines[i].length > maxLen) maxLen = A.lines[i].length;
-  fvSpacer.style.height = (A.lines.length * FV_RH) + "px";
   fvSpacer.style.minWidth = "calc(" + Math.min(maxLen, FV_MAXLEN + 30) + "ch + 7rem)";
   fvOverlay.classList.add("is-open");
   fvOverlay.setAttribute("aria-hidden", "false");
@@ -8318,9 +8494,14 @@ function fvOpen(lineNo) {
   fvState.range = [-1, -1];
   fvScroll.scrollTop = 0; fvScroll.scrollLeft = 0;
   fvSearch();
+  if (opt && opt.only) { var mi = fvMarkAdd(opt.only, true); fvSetOnly(mi, false, true); }
+  else fvComputeView();
+  fvMarksRender();
   fvBuildMap();
-  if (lineNo) fvGo(lineNo - 1); else { fvState.cur = -1; fvRender(true); }
-  setTimeout(function() { (lineNo ? fvScroll : fvFind).focus(); }, 30);
+  if (lineNo) fvGo(lineNo - 1);
+  else if (opt && opt.only && fvState.view && fvState.view.length) { fvState.cur = -1; fvScroll.scrollTop = 0; fvRender(true); }
+  else { fvState.cur = -1; fvRender(true); }
+  setTimeout(function() { (lineNo || (opt && opt.only) ? fvScroll : fvFind).focus(); }, 30);
 }
 
 function fvClose() {
@@ -8328,6 +8509,7 @@ function fvClose() {
   fvOverlay.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
   fvRows.innerHTML = "";
+  fvSelHide();
   if (fvState.returnFocus && fvState.returnFocus.focus) fvState.returnFocus.focus();
 }
 
@@ -8342,6 +8524,14 @@ function fvLevelsRender() {
       '<button class="fv-jump" data-lv="' + l + '" data-dir="-1" aria-label="Previous ' + LA_LABEL[l].toLowerCase() + '">&#8249;</button>' +
       '<button class="fv-jump" data-lv="' + l + '" data-dir="1" aria-label="Next ' + LA_LABEL[l].toLowerCase() + '">&#8250;</button></span>';
   });
+  var ne = fvState.heads && fvState.heads.EMPTY ? fvState.heads.EMPTY.length : 0;
+  if (ne) {
+    var on2 = fvState.show.EMPTY;
+    h += '<span class="fv-lvl lv-EMPTY' + (on2 ? ' on' : '') + '">' +
+      '<button class="fv-tog" data-lv="EMPTY" aria-pressed="' + on2 + '" title="Queries that returned no rows ([[]])">Blank results <span class="n">' + ne.toLocaleString() + '</span></button>' +
+      '<button class="fv-jump" data-lv="EMPTY" data-dir="-1" aria-label="Previous blank result">&#8249;</button>' +
+      '<button class="fv-jump" data-lv="EMPTY" data-dir="1" aria-label="Next blank result">&#8250;</button></span>';
+  }
   fvLevels.innerHTML = h;
 }
 
@@ -8350,26 +8540,39 @@ function fvHl(html) {
   var q = escapeHtml(fvState.q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return html.replace(new RegExp("(" + q + ")(?![^<]*>)", "gi"), "<mark>$1</mark>");
 }
+function fvMk(html) {
+  fvState.marks.forEach(function(m) { html = html.replace(m.re, '<mark class="fv-mk fv-mkc' + m.c + '">$1</mark>'); });
+  return html;
+}
 
 function fvRender(force) {
   if (!logA || !fvOverlay.classList.contains("is-open")) return;
-  var A = logA, map = A.lineEntry, E = A.all || A.entries, n = A.lines.length;
+  var A = logA, map = A.lineEntry, E = A.all || A.entries, n = fvRowsN();
   var first = Math.max(0, Math.floor(fvScroll.scrollTop / FV_RH) - 25);
   var last = Math.min(n, Math.ceil((fvScroll.scrollTop + fvScroll.clientHeight) / FV_RH) + 25);
   if (!force && first === fvState.range[0] && last === fvState.range[1]) { fvPos(); return; }
   fvState.range = [first, last];
   var h = "";
-  for (var i = first; i < last; i++) {
+  for (var r = first; r < last; r++) {
+    var i = fvLineAtRow(r);
+    if (i < 0) {
+      var g = fvState.gaps[-i - 1];
+      h += '<div class="fv-row fv-gap"><span class="fv-n"></span><button class="fv-gapbtn" data-gap="' + (-i - 1) + '">··· ' + g.n.toLocaleString() + ' line' + (g.n > 1 ? 's' : '') + ' hidden' +
+        (g.t0 !== null ? ' · ' + laWhen(g.t0) + (g.t1 !== null && g.t1 !== g.t0 ? ' to ' + laWhen(g.t1) : '') : '') + ' · show them</button></div>';
+      continue;
+    }
     var ei = map[i], e = ei > -1 ? E[ei] : null, lv = e ? e.level : "OTHER", head = !!e && e.n - 1 === i;
     var on = !!e && fvState.show[lv];
     var cls = "fv-row";
     if (on) cls += " fv-on lv-" + lv + (head ? " fv-head" : " fv-cont") + (LA_RANK[lv] > 2 ? " fv-soft" : "");
+    if (e && e.empty && fvState.show.EMPTY && !(on && LA_RANK[lv] <= 2)) cls += " fv-blank";
+    if (fvState.ctx && fvState.ctx[i]) cls += " fv-ctx";
     if (i === fvState.cur) cls += " fv-cur";
     var t = A.lines[i];
     if (t.length > FV_MAXLEN) t = t.slice(0, FV_MAXLEN) + " … [+" + (t.length - FV_MAXLEN).toLocaleString() + " characters]";
     var html = laEsc(t);
     if (on && head) html = html.replace(FV_LT_RE, '<span class="fv-lt">$1</span>');
-    h += '<div class="' + cls + '"><span class="fv-n">' + (i + 1) + '</span><span class="fv-t">' + (fvHl(html) || " ") + '</span></div>';
+    h += '<div class="' + cls + '"><span class="fv-n">' + (i + 1) + '</span><span class="fv-t">' + (fvHl(fvMk(html)) || " ") + '</span></div>';
   }
   fvRows.style.transform = "translateY(" + (first * FV_RH) + "px)";
   fvRows.innerHTML = h;
@@ -8377,72 +8580,304 @@ function fvRender(force) {
   fvDrawView();
 }
 
-function fvTopLine() { return Math.floor(fvScroll.scrollTop / FV_RH); }
+function fvTopLine() {
+  var r = Math.floor(fvScroll.scrollTop / FV_RH), n = fvRowsN();
+  for (; r < n; r++) { var i = fvLineAtRow(r); if (i > -1) return i; }
+  return 0;
+}
 
 function fvPos() {
-  var top = fvTopLine() + 1, vis = Math.floor(fvScroll.clientHeight / FV_RH);
-  document.getElementById("fvPos").textContent = "Lines " + top.toLocaleString() + " to " +
-    Math.min(logA.lines.length, top + vis - 1).toLocaleString() + " of " + logA.lines.length.toLocaleString() +
+  var n = fvRowsN(), r0 = Math.min(n - 1, Math.floor(fvScroll.scrollTop / FV_RH)), r1 = Math.min(n - 1, r0 + Math.floor(fvScroll.clientHeight / FV_RH) - 1);
+  var a = -1, b = -1, r;
+  for (r = r0; r <= r1 && a < 0; r++) a = fvLineAtRow(r);
+  for (r = r1; r >= r0 && b < 0; r--) b = fvLineAtRow(r);
+  var total = logA.lines.length;
+  document.getElementById("fvPos").textContent = (a > -1 ? "Lines " + (a + 1).toLocaleString() + " to " + (b + 1).toLocaleString() + " of " + total.toLocaleString() : total.toLocaleString() + " lines") +
+    (fvState.view ? " · showing " + fvState.shown.toLocaleString() + " lines" : "") +
     (fvState.cur > -1 ? " · marked line " + (fvState.cur + 1).toLocaleString() : "");
 }
 
 function fvGo(idx) {
   idx = Math.max(0, Math.min(logA.lines.length - 1, idx));
+  if (!fvVisible(idx)) {
+    showToast("Line " + (idx + 1).toLocaleString() + " is hidden by Show only. Choose All lines to see it.");
+    var nr = fvNearestRow(idx); fvScroll.scrollTop = Math.max(0, nr * FV_RH - fvScroll.clientHeight / 3); fvRender(true); return;
+  }
   fvState.cur = idx;
-  fvScroll.scrollTop = Math.max(0, idx * FV_RH - fvScroll.clientHeight / 3);
+  fvScroll.scrollTop = Math.max(0, fvRowOfLine(idx) * FV_RH - fvScroll.clientHeight / 3);
   fvRender(true);
 }
 
+function fvPick(arr, dir) {
+  var ref = fvState.cur > -1 ? fvState.cur : (dir > 0 ? fvTopLine() - 1 : fvTopLine() + 1), i;
+  if (dir > 0) { for (i = 0; i < arr.length; i++) if (arr[i] > ref && fvVisible(arr[i])) return i; for (i = 0; i < arr.length; i++) if (fvVisible(arr[i])) return i; }
+  else { for (i = arr.length - 1; i >= 0; i--) if (arr[i] < ref && fvVisible(arr[i])) return i; for (i = arr.length - 1; i >= 0; i--) if (fvVisible(arr[i])) return i; }
+  return -1;
+}
 function fvJump(level, dir) {
   var arr = fvState.heads[level];
   if (!arr || !arr.length) return;
-  var ref = fvState.cur > -1 ? fvState.cur : (dir > 0 ? fvTopLine() - 1 : fvTopLine() + 1);
-  var target = -1;
-  if (dir > 0) { for (var i = 0; i < arr.length; i++) if (arr[i] > ref) { target = arr[i]; break; } if (target < 0) target = arr[0]; }
-  else { for (var j = arr.length - 1; j >= 0; j--) if (arr[j] < ref) { target = arr[j]; break; } if (target < 0) target = arr[arr.length - 1]; }
+  var k = fvPick(arr, dir);
+  if (k < 0) { showToast("None in the lines shown"); return; }
   if (!fvState.show[level]) { fvState.show[level] = true; fvLevelsRender(); fvBuildMap(); }
-  fvGo(target);
-  var pos = arr.indexOf(target) + 1;
-  document.getElementById("fvPos").textContent += " · " + LA_LABEL[level].toLowerCase().replace(/s$/, "") + " " + pos + " of " + arr.length;
+  fvGo(arr[k]);
+  var name = level === "EMPTY" ? "blank result" : LA_LABEL[level].toLowerCase().replace(/s$/, "");
+  document.getElementById("fvPos").textContent += " · " + name + " " + (k + 1) + " of " + arr.length;
 }
 
 function fvSearch() {
-  var q = fvFind.value.trim(), L = logA.lines, out = [];
+  var q = fvFind.value.trim(), out = [];
   fvState.q = q;
-  if (q) {
-    var lq = q.toLowerCase();
-    for (var i = 0; i < L.length && out.length < 50000; i++) if (L[i].toLowerCase().indexOf(lq) > -1) out.push(i);
-  }
+  if (q) out = fvFindLines(q.toLowerCase(), 50000);
   fvState.matches = out;
   fvState.mi = -1;
-  fvCount.textContent = q ? (out.length ? out.length.toLocaleString() + " lines" : "No matches") : "";
+  fvCountText();
+}
+function fvCountText() {
+  var m = fvState.matches, q = fvState.q;
+  if (!q) { fvCount.textContent = ""; return; }
+  if (!m.length) { fvCount.textContent = "No matches"; return; }
+  var vis = fvState.view ? m.filter(fvVisible).length : m.length;
+  fvCount.textContent = m.length.toLocaleString() + " lines" + (vis !== m.length ? " (" + vis.toLocaleString() + " shown)" : "");
 }
 
 function fvStep(dir) {
   var m = fvState.matches;
   if (!m.length) return;
-  var ref = fvState.cur > -1 ? fvState.cur : fvTopLine() - 1, k = -1;
-  if (dir > 0) { for (var i = 0; i < m.length; i++) if (m[i] > ref) { k = i; break; } if (k < 0) k = 0; }
-  else { for (var j = m.length - 1; j >= 0; j--) if (m[j] < ref) { k = j; break; } if (k < 0) k = m.length - 1; }
+  var k = fvPick(m, dir);
+  if (k < 0) { fvCount.textContent = "None in the lines shown"; return; }
   fvState.mi = k;
   fvCount.textContent = (k + 1).toLocaleString() + " / " + m.length.toLocaleString();
   fvGo(m[k]);
 }
 
+/* ── Marked text ── */
+function fvLowerLines() {
+  if (!fvState.lower) fvState.lower = logA.lines.map(function(l) { return l.toLowerCase(); });
+  return fvState.lower;
+}
+function fvFindLines(lq, cap) {
+  var L = fvLowerLines(), out = [];
+  for (var i = 0; i < L.length; i++) if (L[i].indexOf(lq) > -1) { out.push(i); if (cap && out.length >= cap) break; }
+  return out;
+}
+function fvMarkAdd(text, quiet) {
+  var t = String(text || "").replace(/\s+/g, " ").trim();
+  if (t.length < 2) { if (!quiet) showToast("Select or type at least 2 characters to mark"); return -1; }
+  if (t.length > 200) t = t.slice(0, 200);
+  var lc = t.toLowerCase();
+  for (var k = 0; k < fvState.marks.length; k++) if (fvState.marks[k].lc === lc) return k;
+  if (fvState.marks.length >= FV_MK_MAX) {
+    var drop = fvState.marks.findIndex(function(m, j) { return j !== fvState.only; });
+    fvState.marks.splice(drop, 1);
+    if (fvState.only > drop) fvState.only--;
+  }
+  var c = fvState.mkNext; fvState.mkNext = c % FV_MK_MAX + 1;
+  var m = { t: t, lc: lc, c: c, lines: fvFindLines(lc), re: new RegExp("(" + escapeHtml(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![^<]*>)", "gi") };
+  fvState.marks.push(m);
+  if (!quiet) showToast(m.lines.length ? "Marked \"" + laTrunc(t, 40) + "\": " + m.lines.length.toLocaleString() + " line" + (m.lines.length > 1 ? "s" : "") : "\"" + laTrunc(t, 40) + "\" is not in this file");
+  return fvState.marks.length - 1;
+}
+function fvMarkRemove(k) {
+  fvState.marks.splice(k, 1);
+  if (fvState.only === k) { fvState.only = -1; fvState.timesSet = false; }
+  else if (fvState.only > k) fvState.only--;
+  fvComputeView(); fvMarksRender(); fvBuildMap(); fvRender(true);
+}
+function fvMarksRender() {
+  var M = fvState.marks, box = document.getElementById("fvFocus");
+  box.hidden = !M.length;
+  document.getElementById("fvMarks").innerHTML = M.map(function(m, k) {
+    return '<span class="fv-mkchip fv-mkc' + m.c + '">' +
+      '<button data-mk="next" data-k="' + k + '" title="Next line with this">' + laEsc(laTrunc(m.t, 34)) + '<span class="n">' + m.lines.length.toLocaleString() + '</span></button>' +
+      '<button data-mk="prev" data-k="' + k + '" aria-label="Previous line with ' + laAttr(m.t) + '">&#8249;</button>' +
+      '<button data-mk="next" data-k="' + k + '" aria-label="Next line with ' + laAttr(m.t) + '">&#8250;</button>' +
+      '<button class="x" data-mk="del" data-k="' + k + '" aria-label="Remove mark ' + laAttr(m.t) + '">&times;</button></span>';
+  }).join("");
+  var sel = document.getElementById("fvOnly");
+  sel.innerHTML = '<option value="-1">All lines</option>' + M.map(function(m, k) { return '<option value="' + k + '"' + (k === fvState.only ? ' selected' : '') + '>Lines with ' + laEsc(laTrunc(m.t, 40)) + '</option>'; }).join("");
+  sel.value = String(fvState.only);
+  document.getElementById("fvOnlyBox").setAttribute("data-on", fvState.only > -1 ? "1" : "0");
+  var info = document.getElementById("fvOnlyInfo");
+  if (fvState.only > -1 && fvState.view) {
+    var chunks = fvState.gaps.length;
+    info.innerHTML = '<b>' + fvState.shown.toLocaleString() + '</b> of ' + logA.lines.length.toLocaleString() + ' lines' + (chunks ? ', ' + chunks + ' gap' + (chunks > 1 ? 's' : '') + ' hidden' : '');
+  } else info.textContent = "";
+  document.getElementById("fvFootNote").textContent = fvState.view
+    ? "Showing only the lines of \"" + laTrunc(fvState.marks[fvState.only].t, 50) + "\" (each log entry kept whole). Click a hidden bar to see those lines."
+    : "Showing the file exactly as uploaded. Lines longer than 4,000 characters are shortened on screen.";
+}
+function fvMarkStep(k, dir) {
+  var m = fvState.marks[k];
+  if (!m || !m.lines.length) { showToast("Not in this file"); return; }
+  var j = fvPick(m.lines, dir);
+  if (j < 0) { showToast("None in the lines shown"); return; }
+  fvGo(m.lines[j]);
+  document.getElementById("fvPos").textContent += " · \"" + laTrunc(m.t, 24) + "\" " + (j + 1) + " of " + m.lines.length;
+}
+
+/* ── Show only: whole log entries that contain the marked text, within the From / To times ── */
+function fvEntryTs(ei) {
+  var E = logA.all || logA.entries;
+  for (var k = ei; k >= 0 && k > ei - 50; k--) if (E[k].ts !== null) return E[k].ts;
+  return null;
+}
+function fvIsoLocal(ms) { return laIsoLocal(ms).slice(0, 19).replace(" ", "T"); }
+function fvSetOnly(k, keepTimes, quiet) {
+  fvState.only = k;
+  fvState.open = {};
+  if (k > -1 && !keepTimes) {
+    var m = fvState.marks[k], map = logA.lineEntry, lo = null, hi = null;
+    m.lines.forEach(function(i) { var ei = map[i]; if (ei < 0) return; var ts = fvEntryTs(ei); if (ts === null) return; if (lo === null || ts < lo) lo = ts; if (hi === null || ts > hi) hi = ts; });
+    fvState.from = lo; fvState.to = hi; fvState.timesSet = false;
+    document.getElementById("fvFrom").value = lo !== null ? fvIsoLocal(lo) : "";
+    document.getElementById("fvTo").value = hi !== null ? fvIsoLocal(hi) : "";
+    document.getElementById("fvFrom").disabled = document.getElementById("fvTo").disabled = lo === null;
+  }
+  fvComputeView();
+  if (k > -1 && !quiet) showToast(fvState.shown ? "Showing " + fvState.shown.toLocaleString() + " lines of \"" + laTrunc(fvState.marks[k].t, 40) + "\"" : "No lines in that time range");
+}
+function fvComputeView() {
+  var A = logA, n = A.lines.length;
+  fvState.view = null; fvState.rowOf = null; fvState.gaps = []; fvState.ctx = null; fvState.shown = n;
+  var m = fvState.only > -1 ? fvState.marks[fvState.only] : null;
+  if (m) {
+    var map = A.lineEntry, E = A.all || A.entries, keep = new Uint8Array(n), from = fvState.from, to = fvState.to !== null ? fvState.to + 999 : null, done = {};
+    m.lines.forEach(function(i) {
+      var ei = map[i];
+      if (ei < 0) { if (from === null && to === null) keep[i] = 1; return; }
+      if (done[ei]) return;
+      done[ei] = 1;
+      var ts = fvEntryTs(ei);
+      if (ts !== null && ((from !== null && ts < from) || (to !== null && ts > to))) return;
+      var j = E[ei].n - 1;
+      while (j > 0 && map[j - 1] === ei) j--;
+      for (; j < n && map[j] === ei; j++) keep[j] = 1;
+    });
+    var view = [], rowOf = new Int32Array(n).fill(-1), ctx = new Uint8Array(n), gaps = [], shown = 0, i = 0;
+    while (i < n) {
+      if (keep[i]) { rowOf[i] = view.length; view.push(i); shown++; i++; continue; }
+      var a = i;
+      while (i < n && !keep[i]) i++;
+      if (fvState.open[a]) { for (var x = a; x < i; x++) { rowOf[x] = view.length; view.push(x); ctx[x] = 1; } continue; }
+      var t0 = null, t1 = null;
+      for (var y = a; y < i && y < a + 200; y++) if (map[y] > -1) { t0 = fvEntryTs(map[y]); if (t0 !== null) break; }
+      for (var z = i - 1; z >= a && z > i - 200; z--) if (map[z] > -1) { t1 = fvEntryTs(map[z]); if (t1 !== null) break; }
+      gaps.push({ a: a, b: i - 1, n: i - a, t0: t0, t1: t1 });
+      view.push(-gaps.length);
+    }
+    fvState.view = view; fvState.rowOf = rowOf; fvState.gaps = gaps; fvState.ctx = ctx; fvState.shown = shown;
+  }
+  fvSpacer.style.height = (fvRowsN() * FV_RH) + "px";
+  fvState.range = [-1, -1];
+  if (fvState.cur > -1 && !fvVisible(fvState.cur)) fvState.cur = -1;
+  fvCountText();
+}
+function fvShownText() {
+  var out = [];
+  for (var r = 0; r < fvRowsN(); r++) {
+    var i = fvLineAtRow(r);
+    if (i < 0) { var g = fvState.gaps[-i - 1]; out.push("... " + g.n + " line" + (g.n > 1 ? "s" : "") + " of other activity not included ..."); }
+    else out.push(logA.lines[i]);
+  }
+  return laMask(out.join("\n"));
+}
+
+/* ── Selecting text in the reader ── */
+var fvSelPop = document.getElementById("fvSelPop"), fvSelText = "";
+function fvSelHide() { fvSelPop.hidden = true; fvSelText = ""; }
+function fvSelGet() {
+  var s = window.getSelection ? window.getSelection() : null;
+  if (!s || s.isCollapsed || !s.rangeCount || !fvRows.contains(s.anchorNode)) return "";
+  var t = s.toString();
+  if (/\n/.test(t.trim())) return "";
+  return t.trim();
+}
+fvScroll.addEventListener("mouseup", function(ev) {
+  setTimeout(function() {
+    var t = fvSelGet();
+    if (!t || t.length < 2 || t.length > 200) { fvSelHide(); return; }
+    fvSelText = t;
+    var pr = fvOverlay.querySelector(".fv-panel").getBoundingClientRect();
+    fvSelPop.hidden = false;
+    var w = fvSelPop.offsetWidth, x = Math.min(Math.max(8, ev.clientX - pr.left - w / 2), pr.width - w - 8), y = ev.clientY - pr.top + 14;
+    if (y + 44 > pr.height) y = ev.clientY - pr.top - 50;
+    fvSelPop.style.left = x + "px"; fvSelPop.style.top = y + "px";
+  }, 0);
+});
+fvScroll.addEventListener("scroll", function() { if (!fvSelPop.hidden) fvSelHide(); }, { passive: true });
+document.addEventListener("mousedown", function(ev) { if (!fvSelPop.hidden && !fvSelPop.contains(ev.target)) fvSelHide(); });
+function fvSelAct(act, text) {
+  text = text || fvSelText || fvSelGet();
+  fvSelHide();
+  if (!text) return;
+  if (act === "find") { fvFind.value = text; fvSearch(); fvBuildMap(); fvRender(true); fvStep(1); return; }
+  var k = fvMarkAdd(text, act === "only");
+  if (k < 0) return;
+  if (act === "only") fvSetOnly(k);
+  fvMarksRender(); fvBuildMap(); fvRender(true);
+  if (act === "only") { fvScroll.scrollTop = 0; fvRender(true); }
+  if (window.getSelection) window.getSelection().removeAllRanges();
+  fvScroll.focus();
+}
+fvSelPop.addEventListener("click", function(ev) { var b = ev.target.closest("[data-fvsel]"); if (b) fvSelAct(b.getAttribute("data-fvsel")); });
+document.getElementById("fvMarkBtn").addEventListener("click", function() {
+  var t = fvSelGet() || fvFind.value.trim();
+  if (!t) { showToast("Select text in the file, or type it in the find box, then Mark"); fvFind.focus(); return; }
+  fvSelAct("mark", t);
+});
+document.getElementById("fvMarks").addEventListener("click", function(ev) {
+  var b = ev.target.closest("[data-mk]"); if (!b) return;
+  var k = +b.getAttribute("data-k"), a = b.getAttribute("data-mk");
+  if (a === "del") fvMarkRemove(k); else fvMarkStep(k, a === "prev" ? -1 : 1);
+});
+document.getElementById("fvOnly").addEventListener("change", function() {
+  fvSetOnly(+this.value);
+  fvMarksRender(); fvBuildMap(); fvScroll.scrollTop = 0; fvRender(true);
+});
+["fvFrom", "fvTo"].forEach(function(id) {
+  document.getElementById(id).addEventListener("change", function() {
+    var v = this.value ? new Date(this.value).getTime() : null;
+    if (v !== null && isNaN(v)) return;
+    if (id === "fvFrom") fvState.from = v; else fvState.to = v;
+    fvState.timesSet = true; fvState.open = {};
+    fvComputeView(); fvMarksRender(); fvBuildMap(); fvScroll.scrollTop = 0; fvRender(true);
+  });
+});
+fvRows.addEventListener("click", function(ev) {
+  var b = ev.target.closest(".fv-gapbtn"); if (!b) return;
+  var g = fvState.gaps[+b.getAttribute("data-gap")], top = fvScroll.scrollTop;
+  fvState.open[g.a] = 1;
+  fvComputeView(); fvMarksRender(); fvBuildMap();
+  fvScroll.scrollTop = top; fvRender(true);
+});
+document.getElementById("fvOnlyCopy").addEventListener("click", function() {
+  var t = fvShownText();
+  writeClipboard(t, function() { showToast(fvState.shown.toLocaleString() + " lines copied" + (logState.mask ? " (masked)" : "")); });
+});
+document.getElementById("fvOnlySave").addEventListener("click", function() {
+  var m = fvState.marks[fvState.only], base = (logA.multi ? "logs" : logA.file.name.replace(/\.[^.]+$/, "")).replace(/[^\w.-]+/g, "_").slice(0, 50);
+  var name = base + "-" + m.t.replace(/[^\w.-]+/g, "_").slice(0, 40) + ".log";
+  dsDownloadBlob(new Blob([fvShownText()], { type: "text/plain;charset=utf-8" }), name);
+  showToast("Saved " + name);
+});
+
 function fvColor(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888"; }
 
 function fvBuildMap() {
-  var dpr = window.devicePixelRatio || 1, w = fvMap.clientWidth, hgt = fvMap.clientHeight, n = logA.lines.length;
+  var dpr = window.devicePixelRatio || 1, w = fvMap.clientWidth, hgt = fvMap.clientHeight, n = fvRowsN();
   if (!w || !hgt) return;
   var base = document.createElement("canvas");
   base.width = Math.round(w * dpr); base.height = Math.round(hgt * dpr);
   var ctx = base.getContext("2d"), tick = Math.max(2, Math.round(2 * dpr));
   function draw(lines, color, x0, x1) {
     ctx.fillStyle = color;
-    for (var i = 0; i < lines.length; i++) ctx.fillRect(x0 * base.width, Math.floor(lines[i] / n * base.height), (x1 - x0) * base.width, tick);
+    for (var i = 0; i < lines.length; i++) { var r = fvRowOfLine(lines[i]); if (r < 0) continue; ctx.fillRect(x0 * base.width, Math.floor(r / n * base.height), (x1 - x0) * base.width, tick); }
   }
   var order = [["DEBUG", "--navy-30"], ["INFO", "--accent"], ["WARN", "--amber"], ["ERROR", "--red"], ["FATAL", "--fatal"]];
   order.forEach(function(o) { if (fvState.show[o[0]] && fvState.heads[o[0]]) draw(fvState.heads[o[0]], fvColor(o[1]), 0, 0.62); });
+  if (fvState.show.EMPTY && fvState.heads.EMPTY) draw(fvState.heads.EMPTY, fvColor("--blank-c"), 0, 0.62);
+  fvState.marks.forEach(function(m) { draw(m.lines, fvColor("--mk" + m.c + "s"), 0.66, 1); });
   if (fvState.matches.length) draw(fvState.matches, fvColor("--navy"), 0.66, 1);
   fvState.base = base;
   fvDrawView();
@@ -8506,7 +8941,10 @@ fvGoto.addEventListener("keydown", function(e) {
 document.getElementById("fvClose").addEventListener("click", fvClose);
 document.addEventListener("keydown", function(e) {
   if (!fvOverlay.classList.contains("is-open")) return;
-  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); fvClose(); }
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (!fvSelPop.hidden) fvSelHide(); else fvClose(); }
+  else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "m" || e.key === "M" || e.key === "o" || e.key === "O") && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && fvSelGet()) {
+    e.preventDefault(); fvSelAct(e.key.toLowerCase() === "m" ? "mark" : "only");
+  }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") { e.preventDefault(); fvFind.focus(); fvFind.select(); }
   else if (e.key === "F3") { e.preventDefault(); fvStep(e.shiftKey ? -1 : 1); }
 });
