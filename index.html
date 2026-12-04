@@ -2478,8 +2478,8 @@
     <span class="app-logo__name">Operate Help Book</span>
   </div>
   <div style="display:flex;align-items:center;gap:.6rem;">
-    <input type="file" id="mainExcelInput" accept=".xlsx,.xls,.xlsm,.csv" style="display:none" aria-hidden="true">
-    <button class="load-excel-btn" id="mainLoadBtn" aria-label="Load data from Excel file" title="Load Excel file (both sheets)">
+    <input type="file" id="mainExcelInput" accept=".xlsx,.xlsm,.xlsb,.xls,.numbers,.ods,.fods,.csv,.tsv,.txt" style="display:none" aria-hidden="true">
+    <button class="load-excel-btn" id="mainLoadBtn" aria-label="Load data from an Excel, Numbers or CSV file" title="Load an Excel, Numbers (Mac) or CSV file">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -3049,7 +3049,7 @@
           </div>
           <div class="ds-drop-text">
             <div class="log-drop-title">Drop files to sanitize</div>
-            <div class="log-drop-sub">Excel (.xlsx), Word (.docx), PowerPoint (.pptx), CSV and any text file such as .txt, .log, .json, .xml or .sql. Several at once is fine. Files are read on this PC only.</div>
+            <div class="log-drop-sub">Excel (.xlsx, .xls), Numbers, Word (.docx), PowerPoint (.pptx), CSV and any text file such as .txt, .log, .json, .xml or .sql. Several at once is fine. Files are read on this PC only.</div>
           </div>
           <button class="log-drop-btn" id="dsPick" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px" aria-hidden="true"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
@@ -3205,13 +3205,39 @@
   </div>
 </div>
 
-<script src="xlsx.mini.min.js"></script>
+<script src="xlsx.core.min.js"></script>
 <script src="faq-data.js" data-ohb-data="faq-data.js"></script>
 <script src="db-data.js" data-ohb-data="db-data.js"></script>
 <script src="wf-data.js" data-ohb-data="wf-data.js"></script>
 <script>
 /* A clean copy of this page as it was opened, used by "Save as HTML" */
 var OHB_PAGE = (function() { try { return document.documentElement.cloneNode(true); } catch (e) { return null; } })();
+/* Older Safari (before 16.4) cannot read some search patterns. They are built here so the page still opens there,
+   with a close-enough pattern instead of failing. */
+var RX_FULL = (function() { try { new RegExp("(?<!a)b", "d"); return true; } catch (e) { return false; } })();
+function RX(src, flags) {
+  if (RX_FULL) return new RegExp(src, flags);
+  return new RegExp(src.replace(/\(\?<[!=]\[(?:\\.|[^\]\\])*\]\)/g, "\\b").replace(/\(\?<[!=]\\w\)/g, "\\b"), flags.replace(/[ds]/g, ""));
+}
+/* Mac: show ⌘ instead of Ctrl in hints and messages (⌘H hides the browser on a Mac, so replace is ⌘⌥F there) */
+var IS_MAC = /Mac|iPhone|iPad|iPod/.test((navigator.platform || "") + " " + (navigator.userAgent || ""));
+function macKeys(s) {
+  return IS_MAC ? String(s).replace(/Ctrl\+H\b/g, "\u2318\u2325F").replace(/Ctrl\+Shift\+/g, "\u2318\u21E7").replace(/Ctrl\+/g, "\u2318") : s;
+}
+function macKeysPage(root) {
+  if (!IS_MAC) return;
+  var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.indexOf("Ctrl+") > -1) n.nodeValue = macKeys(n.nodeValue);
+  (root || document.body).querySelectorAll("[title*='Ctrl+'],[placeholder*='Ctrl+'],[aria-label*='Ctrl+']").forEach(function(el) {
+    ["title", "placeholder", "aria-label"].forEach(function(a) { var v = el.getAttribute(a); if (v && v.indexOf("Ctrl+") > -1) el.setAttribute(a, macKeys(v)); });
+  });
+}
+function rxSpan(m, g) {
+  if (!g) return [m.index, m.index + m[0].length];
+  if (m[g] === undefined) return null;
+  var at = m[0].lastIndexOf(m[g]);
+  return at < 0 ? null : [m.index + at, m.index + at + m[g].length];
+}
 /* ─── Data is loaded from faq-data.js / db-data.js ─────────────────── */
 
 var ALL_CATEGORIES = ["All"];
@@ -3360,7 +3386,7 @@ function highlightText(text, query) {
 var toastTimer;
 function showToast(msg, dur) {
   dur = dur || 2200;
-  toastEl.textContent = msg;
+  toastEl.textContent = macKeys(msg);
   toastEl.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, dur);
@@ -4196,7 +4222,8 @@ mainExcelInput.addEventListener("change", function(e) {
   var reader = new FileReader();
   reader.onload = function(ev) {
     try {
-      var workbook = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+      var workbook = ohbReadBook(new Uint8Array(ev.target.result), file.name);
+      if (workbook.err) { showToast(workbook.err, 6000); mainExcelInput.value = ""; return; }
       var parsed = xlReadWorkbook(workbook);
       if (!Object.keys(parsed.found).length && !parsed.wfmeta.length) {
         showToast("No data found. Ticket replies need Question and Answer columns; DB queries need Name and SQL columns; workflow queries need Tab, Section and SQL columns; project URLs need Name and UAT / PROD / DR columns.", 6000);
@@ -4205,12 +4232,42 @@ mainExcelInput.addEventListener("change", function(e) {
       }
       xlOpenDialog(parsed, file.name);
     } catch(err) {
-      showToast("Could not read file — make sure it is a valid .xlsx file", 3000);
+      showToast(ohbReadErr(file.name, err), 6000);
     }
+    mainExcelInput.value = "";
+  };
+  reader.onerror = function() {
+    showToast(/\.numbers$/i.test(file.name) ? ohbReadErr(file.name, { message: "package" }) : "Could not open the file. If it is open in Excel or Numbers, close it and try again.", 6000);
     mainExcelInput.value = "";
   };
   reader.readAsArrayBuffer(file);
 });
+
+/* Reads Excel (.xlsx .xlsm .xlsb .xls), Apple Numbers (.numbers), OpenDocument (.ods) and text tables (.csv .tsv .txt).
+   Text files are decoded here first: Numbers and Mac Excel save CSV as UTF-8 without a marker, which the
+   spreadsheet library would otherwise read as Windows text (café → cafÃ©). */
+function ohbReadBook(bytes, name) {
+  var ext = ((String(name).match(/\.([^.]+)$/) || [, ""])[1] || "").toLowerCase();
+  var b0 = bytes[0], b1 = bytes[1];
+  var zip = b0 === 0x50 && b1 === 0x4B, ole = b0 === 0xD0 && b1 === 0xCF;
+  if (/^(pages|key|docx?|pptx?|pdf)$/.test(ext)) return { err: "This is not a spreadsheet. Load an Excel (.xlsx), Numbers (.numbers) or CSV file." };
+  if (!zip && !ole && !/^(xlsb|xls)$/.test(ext) && !(b0 === 0x3C && /^(xml|fods|xls)$/.test(ext))) {
+    var dec = dsDecode(bytes);
+    if (!dec) return { err: "This file is not a spreadsheet or a text table." };
+    var text = dec.text;
+    /* a single column of tab-separated text: make sure tabs win over commas inside the text */
+    var opts = { type: "string", raw: true };
+    if (ext === "tsv" || (ext === "txt" && text.split("\n", 1)[0].indexOf("\t") > -1)) opts.FS = "\t";
+    return XLSX.read(text, opts);
+  }
+  return XLSX.read(bytes, { type: "array" });
+}
+function ohbReadErr(name, err) {
+  var m = String(err && err.message || err || ""), ext = ((String(name).match(/\.([^.]+)$/) || [, ""])[1] || "").toLowerCase();
+  if (ext !== "numbers" && /password|encrypt/i.test(m)) return "This file is password-protected. Save a copy without the password and load that.";
+  if (ext === "numbers") return "Could not read this Numbers file. In Numbers choose File → Export To → Excel…, then load the .xlsx file." + (m === "package" ? " (Older Numbers files saved as a folder can't be opened by a browser.)" : "");
+  return "Could not read " + (name || "the file") + ". Load an Excel (.xlsx / .xls), Numbers (.numbers), OpenDocument (.ods) or CSV file.";
+}
 
 /* ═══════════════════════════════════════════════════════════════════════
    EXCEL IN / OUT
@@ -5236,7 +5293,7 @@ function laSig(msg) {
        .replace(/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{8,}\b/gi, "<hex>")
        .replace(/\b[A-Z]{2,10}-\d{5,}\b/g, "<case>")
        .replace(/\d{5,}/g, "<n>")
-       .replace(/(?<![{\w])\d+(?:[.,]\d+)*/g, "<n>")
+       .replace(RX("(?<![{\\w])\\d+(?:[.,]\\d+)*", "g"), "<n>")
        .replace(/\u0001([a-j]+)\u0001/g, function(_, c) { return c.replace(/[a-j]/g, function(ch) { return ch.charCodeAt(0) - 97; }); });
   return s.replace(/\s+/g, " ").trim().slice(0, 240);
 }
@@ -6757,8 +6814,13 @@ function laReadFile(file) {
   });
 }
 
+/* Hidden files a Mac adds to folders and zips (.DS_Store, ._name, __MACOSX) are not real files: skip them */
+function ohbMacJunk(f) {
+  var n = f && f.name || "", p = (f && (f.fsPath || f.webkitRelativePath)) || "";
+  return n === ".DS_Store" || n.indexOf("._") === 0 || n === "Icon\r" || n === ".localized" || /(^|\/)__MACOSX\//.test(p);
+}
 function handleLogFiles(list, onDone) {
-  var files = Array.prototype.slice.call(list || []).filter(Boolean);
+  var files = Array.prototype.slice.call(list || []).filter(function(f) { return f && !ohbMacJunk(f); });
   if (!files.length) return;
   if (files.length > 20) { showToast("Up to 20 files at a time; the first 20 were used"); files = files.slice(0, 20); }
   logDropZone.classList.add("ds-loading");
@@ -6810,6 +6872,7 @@ function fsAddFiles(list, quiet) {
   var have = {}, added = 0;
   fs.files.forEach(function(f) { have[fsPath(f) + "\u0001" + f.size] = 1; });
   Array.prototype.forEach.call(list, function(f) {
+    if (ohbMacJunk(f)) return;
     var k = fsPath(f) + "\u0001" + f.size;
     if (!have[k]) { have[k] = 1; fs.files.push(f); added++; }
   });
@@ -6874,11 +6937,11 @@ function fsMatcher() {
     var terms = q.split(/[\n,|]+/).map(function(x) { return x.trim(); }).filter(Boolean);
     if (!terms.length) return null;
     var parts = terms.map(function(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
-    if (mode === "all") return { all: parts.map(function(p) { return new RegExp(ww ? "(?<![\\w])" + p + "(?![\\w])" : p, mc ? "g" : "gi"); }), terms: terms };
+    if (mode === "all") return { all: parts.map(function(p) { return RX(ww ? "(?<![\\w])" + p + "(?![\\w])" : p, mc ? "g" : "gi"); }), terms: terms };
     src = parts.join("|");
   } else src = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   if (ww) src = "(?<![\\w])(?:" + src + ")(?![\\w])";
-  try { return { re: new RegExp(src, mc ? "g" : "gi") }; } catch (e) { return { err: e.message }; }
+  try { return { re: RX(src, mc ? "g" : "gi") }; } catch (e) { return { err: e.message }; }
 }
 async function fsSearch() {
   if (fs.busy) { fs.stop = true; return; }
@@ -7074,7 +7137,7 @@ function trPattern(raw) {
     } else parts.push("(?<![\\w])" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\w])");
   });
   if (!parts.length) return null;
-  return { re: new RegExp(parts.join("|"), "gi"), ids: ids, warn: warn };
+  return { re: RX(parts.join("|"), "gi"), ids: ids, warn: warn };
 }
 
 /* Files to trace in: the analysed logs plus the Search in files list */
@@ -8802,7 +8865,7 @@ function ttFoldAll(collapse) {
   }
   if (tt.virtual) { ttVisRebuild(); ttOut.scrollTop = 0; ttVRender(); }
 }
-function ttEmpty(html) { tt.rows = null; tt.blk = null; ttOut.classList.remove("is-wrap", "tt-blockable"); ttOut.innerHTML = '<div class="tt-empty">' + html + '</div>'; ttSearch(tt.q || ""); }
+function ttEmpty(html) { tt.rows = null; tt.blk = null; ttOut.classList.remove("is-wrap", "tt-blockable"); ttOut.innerHTML = '<div class="tt-empty">' + macKeys(html) + '</div>'; ttSearch(tt.q || ""); }
 function ttSetBadge(text, cls) { ttBadge.textContent = text; ttBadge.className = "tt-badge" + (cls ? " " + cls : ""); }
 
 function ttErrorView(kind, text, msg, line, col, hint) {
@@ -9698,7 +9761,8 @@ document.addEventListener("keydown", function(e) {
   if (currentSection !== "tools" || modalOverlay.classList.contains("is-open") || fvOverlay.classList.contains("is-open")) return;
   if (document.getElementById("ttEdit").hidden) return;
   var mod = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
-  if (mod && !e.shiftKey && k === "f") { e.preventDefault(); ttOpenFind(false); }
+  if (mod && e.altKey && e.code === "KeyF") { e.preventDefault(); ttOpenFind(true); }
+  else if (mod && !e.shiftKey && k === "f") { e.preventDefault(); ttOpenFind(false); }
   else if (mod && !e.shiftKey && k === "h") { e.preventDefault(); ttOpenFind(true); }
   else if (mod && !e.shiftKey && k === "g") { e.preventDefault(); ttGoto.focus(); ttGoto.select(); }
   else if (e.key === "F3") { e.preventDefault(); if (ttFind.hidden) ttOpenFind(false); else ttFindStep(e.shiftKey ? -1 : 1); }
@@ -9772,16 +9836,16 @@ function dsNamePart(v) {
 
 /* Detectors run in this order; once text is claimed by one, later ones skip it */
 var DS_DET = [
-  { cat: "secret", re: /\b(password|passwd|pwd|passcode|pin|mpin|tpin|otp|cvv2?|cvc|secret|client[_-]?secret|api[_-]?key|apikey|access[_-]?token|auth[_-]?token|refresh[_-]?token|token|private[_-]?key)\b(["']?[ \t]*[:=][ \t]*["']?)([^\s"',;&<>]+)/gid, g: 3, ok: function(v, text, s, ctx, m) {
+  { cat: "secret", re: RX("\\b(password|passwd|pwd|passcode|pin|mpin|tpin|otp|cvv2?|cvc|secret|client[_-]?secret|api[_-]?key|apikey|access[_-]?token|auth[_-]?token|refresh[_-]?token|token|private[_-]?key)\\b([\"']?[ \\t]*[:=][ \\t]*[\"']?)([^\\s\"',;&<>]+)", "gid"), g: 3, ok: function(v, text, s, ctx, m) {
     if (/^[*X]+$/.test(v)) return false;
     /* after a value is removed, the next word must not be mistaken for a new secret */
     return !(ctx.verify && /[ \t]["']?$/.test(m[2]) && /^[A-Za-z]+$/.test(v));
   } },
-  { cat: "secret", re: /\bBearer[ \t]+([A-Za-z0-9\-._~+\/]{8,}=*)/gid, g: 1 },
-  { cat: "secret", re: /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*/gd, g: 0 },
-  { cat: "email", re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/gd, g: 0 },
-  { cat: "upi", re: /(?<![\w.-])[A-Za-z0-9._-]{2,64}@[A-Za-z]{2,20}\b(?![.@\w-])/gd, g: 0 },
-  { cat: "card", re: /(?<![\dA-Za-z])[2-6]\d{3}(?:[ -]?\d){9,15}(?![\dA-Za-z])/gd, g: 0,
+  { cat: "secret", re: RX("\\bBearer[ \\t]+([A-Za-z0-9\\-._~+\\/]{8,}=*)", "gid"), g: 1 },
+  { cat: "secret", re: RX("\\beyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]*", "gd"), g: 0 },
+  { cat: "email", re: RX("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}\\b", "gd"), g: 0 },
+  { cat: "upi", re: RX("(?<![\\w.-])[A-Za-z0-9._-]{2,64}@[A-Za-z]{2,20}\\b(?![.@\\w-])", "gd"), g: 0 },
+  { cat: "card", re: RX("(?<![\\dA-Za-z])[2-6]\\d{3}(?:[ -]?\\d){9,15}(?![\\dA-Za-z])", "gd"), g: 0,
     ok: function(v, text, s, ctx) {
       var d = v.replace(/\D/g, "");
       if (d.length < 13 || d.length > 19 || /^(\d)\1+$/.test(d) || !laLuhn(d)) return false;
@@ -9790,28 +9854,28 @@ var DS_DET = [
       var before = text.slice(Math.max(0, s - 32), s);
       return !(/(\baccount|\bacct|\ba\/c|\bacc[ _.-]*(no|num|number)\b)[^\n]*$/i.test(before) && !/card/i.test(before));
     } },
-  { cat: "aadhaar", re: /(?<![\dA-Za-z])[2-9]\d{3}([ -]?)\d{4}\1\d{4}(?![\dA-Za-z])/gd, g: 0,
+  { cat: "aadhaar", re: RX("(?<![\\dA-Za-z])[2-9]\\d{3}([ -]?)\\d{4}\\1\\d{4}(?![\\dA-Za-z])", "gd"), g: 0,
     ok: function(v, text, s, ctx) {
       if (!dsVerhoeff(v.replace(/\D/g, ""))) return false;
       return /[ -]/.test(v) || ctx.col === "aadhaar" || /aadh?aar|\buid\b|uidai/i.test(text.slice(Math.max(0, s - 40), s));
     } },
-  { cat: "gstin", re: /\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/gd, g: 0 },
-  { cat: "pan", re: /\b[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]\b/gd, g: 0 },
-  { cat: "ifsc", re: /\b[A-Z]{4}0[A-Z0-9]{6}\b/gd, g: 0 },
-  { cat: "passport", re: /\bpassport\b[^A-Za-z0-9\n]{0,15}(?:(?:no|num|number)\b\.?[^A-Za-z0-9\n]{0,5})?([A-Z][0-9]{7})\b/gid, g: 1 },
-  { cat: "account", re: /\b(?:acc(?:ount)?|a\/c|acct)(?:[ _.-]*(?:no|num|number|id|#))?\.?["']?[ \t]*[:=#-]?[ \t]*["']?(\d(?:[ -]?\d){5,19})(?!\d)/gid, g: 1 },
-  { cat: "mobile", re: /(?<![\dA-Za-z+])(?:\+91[ -]?|91[ -]|0)?[6-9]\d{4}[ -]?\d{5}(?![\dA-Za-z])/gd, g: 0 },
-  { cat: "dob", re: /\b(?:dob|d\.o\.b\.?|date[ _-]?of[ _-]?birth|birth[ _-]?date|birthdate)\b["']?[ \t]*[:=-]?[ \t]*["']?(\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4}|\d{1,2}[ -](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[ -]\d{2,4})/gid, g: 1 },
-  { cat: "ip", re: /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?![\d.])/gd, g: 0 },
-  { cat: "name", re: /\b(?:Mr|Mrs|Ms|Miss|Dr|Shri|Smt|Kumari)\.?[ \t]+([A-Z][a-z]+(?:[ \t]+[A-Z][a-z]+){0,3})\b/gd, g: 1 },
-  { cat: "name", re: /(?<![A-Za-z])((?:customer|cust|full|first|last|middle|account[ _-]?holder|holder|beneficiary|applicant|nominee|guardian|spouse|father'?s?|mother'?s?)?[ _-]?name)(?![A-Za-z])["']?[ \t]*[:=][ \t]*["']?([^\n"',;<>|{}\[\]]{2,60})/gid, g: 2, post: dsNamePart,
+  { cat: "gstin", re: RX("\\b\\d{2}[A-Z]{5}\\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\\b", "gd"), g: 0 },
+  { cat: "pan", re: RX("\\b[A-Z]{3}[PCHFATBLJG][A-Z]\\d{4}[A-Z]\\b", "gd"), g: 0 },
+  { cat: "ifsc", re: RX("\\b[A-Z]{4}0[A-Z0-9]{6}\\b", "gd"), g: 0 },
+  { cat: "passport", re: RX("\\bpassport\\b[^A-Za-z0-9\\n]{0,15}(?:(?:no|num|number)\\b\\.?[^A-Za-z0-9\\n]{0,5})?([A-Z][0-9]{7})\\b", "gid"), g: 1 },
+  { cat: "account", re: RX("\\b(?:acc(?:ount)?|a\\/c|acct)(?:[ _.-]*(?:no|num|number|id|#))?\\.?[\"']?[ \\t]*[:=#-]?[ \\t]*[\"']?(\\d(?:[ -]?\\d){5,19})(?!\\d)", "gid"), g: 1 },
+  { cat: "mobile", re: RX("(?<![\\dA-Za-z+])(?:\\+91[ -]?|91[ -]|0)?[6-9]\\d{4}[ -]?\\d{5}(?![\\dA-Za-z])", "gd"), g: 0 },
+  { cat: "dob", re: RX("\\b(?:dob|d\\.o\\.b\\.?|date[ _-]?of[ _-]?birth|birth[ _-]?date|birthdate)\\b[\"']?[ \\t]*[:=-]?[ \\t]*[\"']?(\\d{1,4}[\\/.-]\\d{1,2}[\\/.-]\\d{1,4}|\\d{1,2}[ -](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[ -]\\d{2,4})", "gid"), g: 1 },
+  { cat: "ip", re: RX("(?<![\\d.])(?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(?![\\d.])", "gd"), g: 0 },
+  { cat: "name", re: RX("\\b(?:Mr|Mrs|Ms|Miss|Dr|Shri|Smt|Kumari)\\.?[ \\t]+([A-Z][a-z]+(?:[ \\t]+[A-Z][a-z]+){0,3})\\b", "gd"), g: 1 },
+  { cat: "name", re: RX("(?<![A-Za-z])((?:customer|cust|full|first|last|middle|account[ _-]?holder|holder|beneficiary|applicant|nominee|guardian|spouse|father'?s?|mother'?s?)?[ _-]?name)(?![A-Za-z])[\"']?[ \\t]*[:=][ \\t]*[\"']?([^\\n\"',;<>|{}\\[\\]]{2,60})", "gid"), g: 2, post: dsNamePart,
     ok: function(v, text, s, ctx, m) { return !(/^[ _-]?name$/i.test(m[1]) && DS_NAME_EXCL.test(text.slice(Math.max(0, m.index - 24), m.index + (m[0].search(/name/i))))); } },
   /* keywords in any case, but the name itself must start with capitals */
-  { cat: "name", re: new RegExp("\\b(?:" + "prepared|reviewed|approved|signed|submitted|raised|reported|handled|verified|checked|assigned|authorised|authorized|requested|escalated|called".split("|").map(function(w) { return "[" + w.charAt(0).toUpperCase() + w.charAt(0) + "]" + w.slice(1); }).join("|") + ")[ \\t]+[Bb]y[ \\t:]+([A-Z][a-z]+(?:[ \\t]+[A-Z][a-z]+){0,3})\\b", "gd"), g: 1 },
-  { cat: "name", re: /\b(?:Dear|Regards,?|Thanks,?|Sincerely,?)[ \t\r\n]+([A-Z][a-z]+(?:[ \t]+[A-Z][a-z]+){0,3})\b/gd, g: 1,
+  { cat: "name", re: RX("\\b(?:" + "prepared|reviewed|approved|signed|submitted|raised|reported|handled|verified|checked|assigned|authorised|authorized|requested|escalated|called".split("|").map(function(w) { return "[" + w.charAt(0).toUpperCase() + w.charAt(0) + "]" + w.slice(1); }).join("|") + ")[ \\t]+[Bb]y[ \\t:]+([A-Z][a-z]+(?:[ \\t]+[A-Z][a-z]+){0,3})\\b", "gd"), g: 1 },
+  { cat: "name", re: RX("\\b(?:Dear|Regards,?|Thanks,?|Sincerely,?)[ \\t\\r\\n]+([A-Z][a-z]+(?:[ \\t]+[A-Z][a-z]+){0,3})\\b", "gd"), g: 1,
     ok: function(v) { return !/^(Sir|Madam|Customer|Team|All|Valued|Client|Team Lead)$/.test(v); } },
-  { cat: "name", re: /(?<![A-Za-z])(?:customer|client|beneficiary|payee|payer|remitter|account[ _-]?holder|card[ _-]?holder|cardholder|applicant|nominee|caller|complainant)["']?[ \t]*[:=-][ \t]*["']?([^\n"',;<>|{}\[\]]{2,60})/gid, g: 1, post: dsNamePart },
-  { cat: "address", re: /(?<![A-Za-z])(?:address|addr)(?:[ _-]?(?:line)?[ _-]?\d)?(?![A-Za-z])["']?[ \t]*[:=][ \t]*["']?([^\n"<>|{}\[\]]{6,160})/gid, g: 1,
+  { cat: "name", re: RX("(?<![A-Za-z])(?:customer|client|beneficiary|payee|payer|remitter|account[ _-]?holder|card[ _-]?holder|cardholder|applicant|nominee|caller|complainant)[\"']?[ \\t]*[:=-][ \\t]*[\"']?([^\\n\"',;<>|{}\\[\\]]{2,60})", "gid"), g: 1, post: dsNamePart },
+  { cat: "address", re: RX("(?<![A-Za-z])(?:address|addr)(?:[ _-]?(?:line)?[ _-]?\\d)?(?![A-Za-z])[\"']?[ \\t]*[:=][ \\t]*[\"']?([^\\n\"<>|{}\\[\\]]{6,160})", "gid"), g: 1,
     post: function(v) { var t = v.replace(/[\s,;'"]+$/, ""); return t.length >= 6 && /[A-Za-z]/.test(t) ? [0, t.length] : null; } }
 ];
 
@@ -9823,7 +9887,7 @@ function dsDetect(text, ctx) {
     d.re.lastIndex = 0;
     while ((m = d.re.exec(text))) {
       if (!m[0].length) { d.re.lastIndex++; continue; }
-      var gi = m.indices[d.g];
+      var gi = m.indices ? m.indices[d.g] : rxSpan(m, d.g);
       if (!gi) continue;
       var s = gi[0], v = m[d.g];
       if (d.post) { var r = d.post(v); if (!r) continue; s += r[0]; v = v.slice(r[0], r[1]); }
@@ -9990,18 +10054,23 @@ async function dsUnzip(buf) {
   for (var j = 0; j < out.length; j++) {
     var e = out[j];
     if (e.method === 0) e.bytes = e.data;
-    else if (e.method === 8) e.bytes = await dsStream(e.data, new DecompressionStream("deflate-raw"));
+    else if (e.method === 8) e.bytes = await dsStream(e.data, dsZipStream("DecompressionStream"));
     else throw new Error("This file uses an unusual compression method the sanitizer cannot read.");
     delete e.data;
   }
   return out;
+}
+/* Safari before 16.4 has no built-in zip (de)compression */
+function dsZipStream(Kind) {
+  try { return new window[Kind]("deflate-raw"); }
+  catch (e) { throw new Error("This browser is too old to open Office files here. Update Safari (16.4 or later) or use Chrome / Edge."); }
 }
 async function dsZip(entries) {
   var enc = new TextEncoder(), parts = [], central = [], off = 0, d = new Date();
   var time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
   for (var i = 0; i < entries.length; i++) {
     var e = entries[i], name = enc.encode(e.name), raw = e.bytes, crc = dsCrc(raw), data = raw, method = 0;
-    if (raw.length > 128) { var c = await dsStream(raw, new CompressionStream("deflate-raw")); if (c.length < raw.length) { data = c; method = 8; } }
+    if (raw.length > 128) { var c = await dsStream(raw, dsZipStream("CompressionStream")); if (c.length < raw.length) { data = c; method = 8; } }
     var lh = new DataView(new ArrayBuffer(30));
     lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, method, true);
     lh.setUint16(10, time, true); lh.setUint16(12, date, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true);
@@ -10448,6 +10517,7 @@ async function dsLoad(file) {
   var head = String.fromCharCode.apply(null, bytes.subarray(0, 8));
   if (head.indexOf("%PDF") === 0 || f.ext === "pdf") { f.status = "bad"; f.note = "PDFs can't be edited safely in the browser. Save it as Word (.docx) or text first."; return f; }
   if (/^(png|jpe?g|gif|bmp|tiff?|webp|heic)$/.test(f.ext) || /^\x89PNG|^\xFF\xD8\xFF|^GIF8/.test(head)) { f.status = "bad"; f.note = "Images can't be checked: text inside pictures isn't readable here."; return f; }
+  if (/^(numbers|xlsb)$/.test(f.ext)) { f.kind = "sheetjs"; f.label = f.ext === "xlsb" ? "Excel (binary)" : "Numbers"; f.note = "Saved back as .xlsx" + (f.ext === "xlsb" ? "" : " (opens in Numbers or Excel)") + "; cell formatting may change."; return f; }
   if (bytes[0] === 0x50 && bytes[1] === 0x4B) {
     try {
       var entries = await dsUnzip(bytes), pkg = dsPkg(entries), kind = dsOfficeKind(pkg);
@@ -10457,7 +10527,7 @@ async function dsLoad(file) {
     } catch (e) { f.status = "bad"; f.note = e.message; return f; }
   }
   if (bytes[0] === 0xD0 && bytes[1] === 0xCF && bytes[2] === 0x11 && bytes[3] === 0xE0) {
-    if (/^xls$/.test(f.ext)) { f.status = "bad"; f.note = "Old .xls format: open it in Excel and Save As .xlsx, then add it here."; return f; }
+    if (/^xls$/.test(f.ext)) { f.kind = "sheetjs"; f.label = "Excel 97-2003"; f.note = "Saved back as .xlsx; cell formatting may change."; return f; }
     f.status = "bad"; f.note = "Old Office format (" + (f.ext || "binary") + "): save it as .docx / .xlsx / .pptx first."; return f;
   }
   if (/^(xlsb|ods|numbers)$/.test(f.ext)) { f.kind = "sheetjs"; f.label = "Spreadsheet"; f.note = "Saved back as .xlsx; cell formatting may change."; return f; }
@@ -10615,7 +10685,8 @@ function dsRender() {
 }
 
 async function dsAddFiles(list) {
-  if (!list || !list.length) return;
+  list = Array.prototype.filter.call(list || [], function(f) { return !ohbMacJunk(f); });
+  if (!list.length) return;
   dsDrop.classList.add("ds-loading");
   dsDrop.querySelector(".log-drop-title").textContent = "Reading " + list.length + " file" + (list.length > 1 ? "s" : "") + "…";
   for (var i = 0; i < list.length; i++) ds.files.push(await dsLoad(list[i]));
@@ -10780,7 +10851,7 @@ dsWork.addEventListener("change", async function(e) {
   };
   document.head.appendChild(s);
 })();
-
+macKeysPage();
 
 </script>
 
