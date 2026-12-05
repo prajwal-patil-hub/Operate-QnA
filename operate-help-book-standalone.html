@@ -2335,6 +2335,69 @@
     .la-note-act { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
     /* ── Thread dumps / Slow queries ── */
     .fs-top .tt-modes { flex-wrap: wrap; justify-content: center; }
+    /* ── One report: overview, findings, sections ── */
+    .rp-wrap { margin-bottom: .75rem; }
+    .fx-sep { border-top: 2px solid var(--border); padding-top: 1.2rem; margin-top: .6rem; }
+    .cmp-kind { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .cmp-kind[hidden] { display: none; }
+    .cmp-kind .tt-mode { padding: .3rem .8rem; font-size: .76rem; }
+    .rp-over { display: flex; flex-direction: column; gap: .8rem; }
+    .rp-over-top { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; }
+    .rp-status { display: inline-flex; flex-direction: column; justify-content: center; min-width: 9.5rem; padding: .55rem .9rem; border-radius: 12px; border: 2px solid var(--c); background: var(--cl); color: var(--c); line-height: 1.25; }
+    .rp-status b { font-size: 1.15rem; letter-spacing: .04em; text-transform: uppercase; display: flex; align-items: center; gap: .45rem; }
+    .rp-status span:not(.rp-dot) { font-size: .74rem; font-weight: 700; }
+    .rp-dot { display: none; }
+    .rp-red { --c: var(--red); --cl: var(--red-light); } .rp-amber { --c: var(--amber); --cl: var(--amber-light); } .rp-green { --c: var(--green); --cl: var(--green-light); }
+    .rp-over-main { flex: 1 1 14rem; min-width: 0; }
+    .rp-period { font-size: .95rem; font-weight: 800; color: var(--navy); }
+    .rp-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .rp-files { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .rp-file { font-size: .72rem; border: 1.5px solid var(--border); border-radius: 999px; padding: .18rem .6rem; color: var(--navy); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rp-file b { font-size: .64rem; text-transform: uppercase; letter-spacing: .05em; margin-right: .25rem; }
+    .rp-k-log b { color: var(--accent); } .rp-k-dump b { color: var(--amber); } .rp-k-sql b { color: var(--green); }
+    .rp-k-skip { border-style: dashed; color: var(--navy-60); } .rp-k-skip b { color: var(--red); }
+    .rp-skipped { margin: 0; padding: .5rem .8rem .5rem 1.6rem; font-size: .76rem; background: var(--amber-light); color: var(--navy); border-radius: 10px; line-height: 1.5; }
+    .rp-metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .45rem; }
+    .rp-metrics > div { border: 1.5px solid var(--border); border-radius: 10px; padding: .4rem .65rem; display: flex; flex-direction: column; min-width: 0; }
+    .rp-metrics .lbl { font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--navy-60); }
+    .rp-metrics b { font-size: 1.05rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .rp-fh { margin: .2rem 0 0; }
+    .rp-mgroups { display: flex; flex-direction: column; gap: .35rem; }
+    .rp-mg { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.1rem; padding: .45rem .75rem; border: 1.5px solid var(--border); border-radius: 10px; font-size: .8rem; color: var(--navy-60); }
+    .rp-mg .lbl { font-size: .64rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); min-width: 5.5rem; }
+    .rp-mi b { font-size: 1rem; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .rp-mi.bad b { color: var(--red); } .rp-mi.warn b { color: var(--amber); }
+    .rp-more > summary { cursor: pointer; font-size: .8rem; font-weight: 800; color: var(--accent); margin: .2rem 0 .4rem; }
+    .rp-findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; }
+    .rp-f { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) auto; gap: .7rem; align-items: start; border: 1.5px solid var(--border); border-left: 5px solid var(--c); border-radius: 10px; padding: .55rem .75rem; background: var(--surface); }
+    .rp-crit, .rp-high { --c: var(--red); --cl: var(--red-light); } .rp-med { --c: var(--amber); --cl: var(--amber-light); } .rp-low { --c: var(--green); --cl: var(--green-light); }
+    .rp-crit { background: var(--red-light); }
+    .rp-sev { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--c); background: var(--cl); border-radius: 6px; padding: .2rem .4rem; text-align: center; }
+    .rp-crit .rp-sev { background: var(--red); color: #fff; }
+    .rp-fbody { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+    .rp-ft { font-size: .84rem; font-weight: 700; color: var(--navy); line-height: 1.4; word-break: break-word; }
+    .rp-area { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--navy-60); margin-right: .45rem; }
+    .rp-ev { font-size: .74rem; color: var(--navy-60); font-family: var(--mono); word-break: break-word; line-height: 1.45; }
+    .rp-act { font-size: .78rem; color: var(--navy); line-height: 1.45; }
+    .rp-act b { color: var(--accent); }
+    .rp-go { font-size: .74rem; white-space: nowrap; }
+    @media (max-width: 600px) { .rp-f { grid-template-columns: minmax(0, 1fr); } .rp-sev { justify-self: start; } }
+    .rp-none { margin: 0; font-size: .85rem; font-weight: 700; color: var(--green); }
+    .rp-meta { font-size: .78rem; border-top: 1px dashed var(--border); padding-top: .6rem; }
+    .rp-meta summary { cursor: pointer; font-weight: 800; color: var(--navy); }
+    .rp-meta-row { display: flex; flex-wrap: wrap; gap: .5rem .9rem; margin-top: .55rem; align-items: center; }
+    .rp-meta-row .ct-txt { width: 10rem; }
+    .rp-meta-row select { font-size: .76rem; border: 1.5px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--navy); padding: .25rem .4rem; }
+    .rp-jumps { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; font-size: .76rem; font-weight: 700; color: var(--navy-60); }
+    .rp-jumps a { color: var(--accent); }
+    .rp-sec-h { font-size: 1.05rem; font-weight: 800; color: var(--navy); margin: 1.4rem 0 .5rem; padding-bottom: .35rem; border-bottom: 2px solid var(--navy); scroll-margin-top: 80px; }
+    .rp-under[hidden] { display: none; }
+    .rp-under { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: flex-start; margin-top: .6rem; }
+    .rp-paste { flex: 1 1 100%; font-size: .8rem; }
+    .rp-paste summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+    .rp-paste .tt-ta.rp-paste-ta { position: static; display: block; width: 100%; box-sizing: border-box; height: 10rem; resize: vertical; margin: .5rem 0; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); padding: .5rem .65rem; font-family: var(--mono); font-size: .74rem; line-height: 18px; color: var(--navy); white-space: pre; overflow: auto; }
+    .rp-dropmsg { margin-top: .6rem; padding: .6rem .9rem; border-radius: 10px; background: var(--red-light); color: var(--navy); font-size: .8rem; line-height: 1.5; }
+    .rp-dropmsg ul { margin: .3rem 0 0; padding-left: 1.1rem; }
     .pf-drop { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: .6rem; margin-top: .6rem; }
     @media (max-width: 760px) { .pf-drop { grid-template-columns: minmax(0, 1fr); } }
     .pf-drop.drag-over .pf-paste { background: var(--accent-light); border-color: var(--accent); }
@@ -2383,6 +2446,7 @@
     .pf-colgrid { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .35rem; }
     .pf-colgrid select { font-size: .72rem; max-width: 11rem; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--navy); padding: .15rem .3rem; }
     .pf-sort .tt-mode { padding: .28rem .7rem; font-size: .72rem; }
+    .pf-sort { flex-wrap: wrap; max-width: 100%; border-radius: 14px; }
     #sqFilter { width: 13rem; }
     #sqList { display: flex; flex-direction: column; gap: .35rem; }
     .pf-q { border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); }
@@ -2904,8 +2968,7 @@
           <button class="tt-mode active" id="dbModeSaved" role="tab" aria-selected="true">Saved queries</button>
           <button class="tt-mode" id="dbModeWf" role="tab" aria-selected="false">Queries by workflow</button>
           <button class="tt-mode" id="dbModeUrl" role="tab" aria-selected="false">Project URLs</button>
-          <button class="tt-mode" id="dbModeFix" role="tab" aria-selected="false">Data-fix script</button>
-          <button class="tt-mode" id="dbModeChk" role="tab" aria-selected="false">Script check</button>
+          <button class="tt-mode" id="dbModeFix" role="tab" aria-selected="false">Data fix &amp; script check</button>
         </div>
       </div>
 
@@ -2938,8 +3001,6 @@
             <button class="tt-mode active" id="fsModeAn" role="tab" aria-selected="true">Analyse logs</button>
             <button class="tt-mode" id="fsModeFs" role="tab" aria-selected="false">Search in files</button>
             <button class="tt-mode" id="fsModeTr" role="tab" aria-selected="false">Trace an ID</button>
-            <button class="tt-mode" id="fsModeTd" role="tab" aria-selected="false">Thread dumps</button>
-            <button class="tt-mode" id="fsModeSq" role="tab" aria-selected="false">Slow queries</button>
           </div>
         </div>
         <div id="trPanel" class="fs" hidden>
@@ -2960,8 +3021,6 @@
           </section>
           <div id="trOut" class="tr-out" aria-live="polite"></div>
         </div>
-        <div id="tdPanel" class="fs" hidden></div>
-        <div id="sqPanel" class="fs" hidden></div>
         <div id="fsPanel" class="fs" hidden>
           <section class="la-card fs-src" aria-label="Where to search">
             <div id="fsDrop" class="fs-drop">
@@ -3017,8 +3076,8 @@
               <line x1="8" y1="17" x2="12" y2="17"/>
             </svg>
           </div>
-          <div class="log-drop-title">Drop log files here</div>
-          <div class="log-drop-sub">One file or several together: application and server logs (JBoss, Tomcat, WebLogic, WebSphere, Spring Boot), Jenkins console output, OpenShift / Kubernetes pod logs and <code>oc get events</code> / <code>get pods</code> output, Nginx / Apache access logs, JSON and XML logs. Everything is analysed in this browser; nothing leaves your PC.</div>
+          <div class="log-drop-title">Drop logs, thread dumps or slow-query reports</div>
+          <div class="log-drop-sub">Everything in one place, recognised automatically: application and server logs (JBoss, Tomcat, WebLogic, WebSphere, Spring Boot, Jenkins, OpenShift), Java thread dumps (jstack, kill -3, IBM javacore) and slow-query lists (v$sql, v$session, AWR HTML, your Excel / CSV report). Zip and .gz files are opened. Files are read on this PC only.</div>
           <button class="log-drop-btn" id="logPickBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px" aria-hidden="true">
               <polyline points="16 16 12 12 8 16"/>
@@ -3028,6 +3087,14 @@
             Choose files
           </button>
         </div>
+        <div class="rp-under">
+          <details class="rp-paste"><summary>Or paste text</summary>
+            <textarea class="tt-ta rp-paste-ta" id="rpPasteTa" spellcheck="false" wrap="off" placeholder="Paste log lines, a thread dump, or rows copied from SQL Developer / Excel (with the header row)" aria-label="Text to analyse"></textarea>
+            <button class="la-btn tt-btn-main" id="rpPasteGo" type="button">Analyse pasted text</button>
+          </details>
+          <span class="la-hint" id="rpProg" aria-live="polite"></span>
+        </div>
+        <div id="rpDropMsg" class="rp-dropmsg" hidden role="alert"></div>
         <div id="logHistBox"></div>
         <div id="logResults" style="display:none" aria-live="polite"></div>
         </div>
@@ -3042,7 +3109,6 @@
             <button class="tt-mode active" id="ttModeEdit" role="tab" aria-selected="true">Format &amp; edit</button>
             <button class="tt-mode" id="ttModeCmp" role="tab" aria-selected="false">Compare</button>
             <button class="tt-mode" id="ttModeCol" role="tab" aria-selected="false">Column to SQL list</button>
-            <button class="tt-mode" id="ttModeCfg" role="tab" aria-selected="false">Config compare</button>
           </div>
           <p class="tt-note">Runs only in this browser. Nothing you paste is saved or sent anywhere.</p>
         </div>
@@ -3195,6 +3261,7 @@
         </div>
 
         <!-- Compare -->
+        <div class="cmp-kind" id="cmpKind" hidden><span class="tt-hint">Compare</span><div class="tt-modes" role="group" aria-label="What to compare"><button class="tt-mode active" data-cmpk="text">Text, line by line</button><button class="tt-mode" data-cmpk="cfg">Config files, by key (UAT / PROD / DR)</button></div></div>
         <div id="cfView" class="tt-stack fx" hidden></div>
         <div id="ttCmp" class="tt-stack" hidden>
           <div class="tt-toolbar" role="toolbar" aria-label="Compare options">
@@ -3801,7 +3868,7 @@ var SECTION_CONFIGS = {
   log: {
     badge: "LOG ANALYSER",
     title: "Log<br>Explorer",
-    sub: "Upload a log file to instantly surface errors, warnings and recurring patterns.",
+    sub: "Drop logs, thread dumps or slow-query reports together. Get one report: what is wrong, the evidence, and what to do.",
     placeholder: "Filter log lines…"
   },
   tools: {
@@ -4389,7 +4456,7 @@ function switchSection(section) {
   viewSan.classList.toggle("active", section === "sanitize");
   snavSan.classList.toggle("active", section === "sanitize");
   snavSan.setAttribute("aria-selected", String(section === "sanitize"));
-  document.querySelector("main .content").classList.toggle("is-wide", section === "tools" || section === "sanitize" || (section === "db" && typeof wf !== "undefined" && wf && wf.mode !== "saved"));
+  document.querySelector("main .content").classList.toggle("is-wide", section === "tools" || section === "sanitize" || (section === "log" && typeof logResults !== "undefined" && logResults.style.display === "block") || (section === "db" && typeof wf !== "undefined" && wf && wf.mode !== "saved"));
   document.querySelector(".search-wrap").hidden = section === "tools" || section === "sanitize";
   snavTickets.classList.toggle("active", section === "tickets");
   snavDB.classList.toggle("active", section === "db");
@@ -4423,7 +4490,7 @@ function getDBFiltered() {
 
 /* ─── DB render ───────────────────────────────────────────────────────── */
 function renderDB() {
-  if (typeof wf !== "undefined" && wf) { if (wf.mode === "wf") { wfRender(); return; } if (wf.mode === "urls") { urRender(); return; } if (wf.mode === "fix") { fxInit(); return; } if (wf.mode === "chk") { skInit(); return; } }
+  if (typeof wf !== "undefined" && wf) { if (wf.mode === "wf") { wfRender(); return; } if (wf.mode === "urls") { urRender(); return; } if (wf.mode === "fix" || wf.mode === "chk") { fxInit(); skInit(); return; } }
   var items = getDBFiltered();
   dbList.innerHTML = "";
 
@@ -6442,8 +6509,10 @@ function laMask(s) {
   if (!logState.mask) return s;
   return s
     .replace(/\b(cvv|cvc|pin|mpin|otp|password|passwd|pwd|secret|token|api[_-]?key)(\s*[=:]\s*)["']?[^\s"',;]+/gi, "$1$2****")
-    .replace(/\b(?:\d[ -]?){12,18}\d\b/g, function(m) {
+    .replace(/\b(?:\d[ -]?){12,18}\d\b/g, function(m, off, str) {
       var d = m.replace(/\D/g, "");
+      /* cards start with 2-6 or 8 (RuPay); a number right after "ABC-" is an application / case ID */
+      if (!/^[2-68]/.test(d) || /[A-Za-z][-_]?$/.test(str.slice(Math.max(0, off - 6), off))) return m;
       return d.length >= 13 && d.length <= 19 && laLuhn(d) ? "XXXX-XXXX-XXXX-" + d.slice(-4) : m;
     })
     .replace(/\b(acc(?:ount)?(?:[_\s-]?(?:no|num|number))?|a\/c(?:\s?no)?)("?\s*[=:]?\s*"?)(\d{5,})(\d{4})\b/gi, function(_, k, sep, a, b) { return k + sep + a.replace(/\d/g, "X") + b; })
@@ -6494,7 +6563,6 @@ function laRender() {
       '<span class="la-verdict ' + A.verdict.cls + '">' + escapeHtml(A.verdict.text) + '</span></div>' +
     '<div class="la-head-actions">' +
       '<button class="la-btn tt-btn-main" data-act="read-full" title="Open every line as uploaded, with fatal, error and warning lines coloured">' + LA_ICON.file + 'Read full file' + (A.multi ? 's' : '') + '</button>' +
-      '<button class="la-btn' + (logState.mask ? ' on' : '') + '" data-act="mask" aria-pressed="' + logState.mask + '" title="Hide card numbers, account numbers, PAN, Aadhaar, emails, phone numbers and secrets on screen, in copies and in exports">' + LA_ICON.shield + 'Mask sensitive data</button>' +
       '<button class="la-btn" data-act="copy-summary">' + LA_ICON.copy + 'Copy summary</button>' +
       '<details class="tt-menu la-export"><summary class="la-btn">' + LA_ICON.down + 'Export</summary><div class="tt-menu-list" role="menu">' +
         '<div class="tt-mh">Spreadsheet (CSV)</div>' +
@@ -6507,7 +6575,6 @@ function laRender() {
         '<hr><button role="menuitem" data-act="export" data-x="json">Full report <small>JSON</small></button>' +
       '</div></details>' +
       '<button class="la-btn" data-act="settings" aria-expanded="false" aria-controls="laSet">' + LA_ICON.gear + 'Settings</button>' +
-      '<button class="la-btn" data-act="new-file">' + LA_ICON.upload + 'Load other files</button>' +
     '</div>' +
     '<details class="la-preview"><summary>First lines' + (A.multi ? ' of each file' : ' of the file') + '</summary><pre class="la-pre">' +
       A.files.map(function(x) {
@@ -6548,7 +6615,9 @@ function laRender() {
     '<div class="la-raw-inner" id="laRaw"></div></details>';
   h += '</div>';
 
-  logResults.innerHTML = h;
+  var rpBox = document.getElementById("rpLogs");
+  if (!rpBox) { rpRender(); return; }
+  rpBox.innerHTML = '<div class="la-wrap"><h2 class="rp-sec-h" id="rp-logs">Logs</h2></div>' + h;
   logResults.style.display = "block";
   logDropZone.style.display = "none";
   document.getElementById("logHistBox").innerHTML = "";
@@ -7274,8 +7343,10 @@ logResults.addEventListener("click", function(ev) {
     return;
   }
   var b = ev.target.closest("[data-act]");
-  if (!b || !logA) return;
+  if (!b) return;
   var act = b.getAttribute("data-act");
+  /* the overview works with or without logs (only thread dumps or query reports loaded) */
+  if (!logA && !/^(rp-|mask$|new-file$)/.test(act)) return;
   var menu = b.closest(".la-export");
   if (menu && act === "export") menu.open = false;
   function toggleKey(k, v) { logState[k] = logState[k] === v ? "" : v; logState.rawLimit = 500; laRefresh(); if (logState[k]) laOpenRaw(); }
@@ -7338,7 +7409,7 @@ logResults.addEventListener("click", function(ev) {
     writeClipboard(laMask(eg.sql), function() { showToast("Query copied" + (logState.mask ? " (masked)" : "")); });
   } else if (act === "mask") {
     logState.mask = !logState.mask;
-    laRender();
+    rpRender();
     showToast(logState.mask ? "Sensitive data masked on screen, in copies and exports" : "Masking turned off");
   } else if (act === "copy-summary") {
     writeClipboard(laSummaryText(), function() { showToast("Summary copied"); });
@@ -7395,8 +7466,16 @@ logResults.addEventListener("click", function(ev) {
     laMemSave();
     laRefreshCompare();
     showToast("Earlier logs forgotten" + (logRemember ? " (also removed from this PC)" : ""));
+  } else if (act === "rp-excel") {
+    rpExcel();
+  } else if (act === "rp-copy") {
+    writeClipboard(rpSummaryText(), function() { showToast("Summary copied" + (logState.mask ? " (masked)" : "")); });
+  } else if (act === "rp-add") {
+    rp.appendNext = true; logFileInput.value = ""; logFileInput.click();
+  } else if (act === "rp-jump") {
+    ev.preventDefault(); var tgt = document.getElementById(b.getAttribute("data-k")); if (tgt) tgt.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (act === "new-file") {
-    logA = null; logSrc = null;
+    logA = null; logSrc = null; td.files = []; td.res = null; sq.files = []; sq.baseFiles = []; sq.cur = null; sq.cmp = null; rp.files = []; rp.raw = []; rpUnder(true);
     logResults.innerHTML = "";
     logResults.style.display = "none";
     logDropZone.style.display = "";
@@ -7450,40 +7529,12 @@ function ohbMacJunk(f) {
   var n = f && f.name || "", p = (f && (f.fsPath || f.webkitRelativePath)) || "";
   return n === ".DS_Store" || n.indexOf("._") === 0 || n === "Icon\r" || n === ".localized" || /(^|\/)__MACOSX\//.test(p);
 }
-function handleLogFiles(list, onDone) {
-  var files = Array.prototype.slice.call(list || []).filter(function(f) { return f && !ohbMacJunk(f); });
-  if (!files.length) return;
-  if (files.length > 20) { showToast("Up to 20 files at a time; the first 20 were used"); files = files.slice(0, 20); }
-  logDropZone.classList.add("ds-loading");
-  Promise.all(files.map(laReadFile)).then(function(rs) {
-    var ok = [], skipped = [];
-    rs.forEach(function(r) {
-      if (r.err) { skipped.push(r.file.name + " (could not be read)"); return; }
-      var text = laDecode(r.buf);
-      if (!text.trim()) { skipped.push(r.file.name + " (empty)"); return; }
-      if (text.slice(0, 4000).indexOf("\u0000") > -1) { skipped.push(r.file.name + " (not a text file)"); return; }
-      ok.push({ name: r.file.name, size: r.file.size, modified: r.file.lastModified, text: laPrep(text) });
-    });
-    logDropZone.classList.remove("ds-loading");
-    if (!ok.length) { showToast(skipped.length === 1 ? "Skipped " + skipped[0] : "None of these files could be analysed", 3500); return; }
-    if (skipped.length) showToast("Skipped " + laList(skipped), 4000);
-    setTimeout(function() {
-      var mask = logState.mask;
-      logState = { query: searchInput.value.trim(), level: "all", service: "", group: "", range: null, tab: "", rawLimit: 500, mask: mask, caseId: "", kb: "", api: "" };
-      logSrc = { files: ok, P: laParseFiles(ok) };
-      logA = laAnalyse(logSrc.P);
-      laRemember(true);
-      laRender();
-      if (onDone) onDone();
-    }, 20);
-  });
-}
 function handleLogFile(file) { handleLogFiles([file]); }
 
 logPickBtn.addEventListener("click", function(e) { e.stopPropagation(); logFileInput.click(); });
 logDropZone.addEventListener("click", function() { logFileInput.click(); });
 logDropZone.addEventListener("keydown", function(e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); logFileInput.click(); } });
-logFileInput.addEventListener("change", function(e) { handleLogFiles(e.target.files); });
+logFileInput.addEventListener("change", function(e) { var ap = rp.appendNext; rp.appendNext = false; handleLogFiles(e.target.files, null, ap); e.target.value = ""; });
 logDropZone.addEventListener("dragover", function(e) { e.preventDefault(); logDropZone.classList.add("drag-over"); });
 logDropZone.addEventListener("dragleave", function() { logDropZone.classList.remove("drag-over"); });
 logDropZone.addEventListener("drop", function(e) {
@@ -7733,7 +7784,7 @@ document.getElementById("fsMask").addEventListener("change", function() { logSta
 /* switch between analysing logs and searching files */
 function laMode(m) {
   if (m === true) m = "fs"; else if (m === false || !m) m = "an";
-  [["an", "laPanel", "fsModeAn"], ["fs", "fsPanel", "fsModeFs"], ["tr", "trPanel", "fsModeTr"], ["td", "tdPanel", "fsModeTd"], ["sq", "sqPanel", "fsModeSq"]].forEach(function(x) {
+  [["an", "laPanel", "fsModeAn"], ["fs", "fsPanel", "fsModeFs"], ["tr", "trPanel", "fsModeTr"]].forEach(function(x) {
     var on = x[0] === m;
     document.getElementById(x[1]).hidden = !on;
     document.getElementById(x[2]).classList.toggle("active", on);
@@ -7743,14 +7794,10 @@ function laMode(m) {
   document.getElementById("trMask").checked = logState.mask;
   if (m === "fs") { fsRenderFiles(); setTimeout(function() { fsQ.focus(); }, 30); }
   if (m === "tr") { trRenderSources(); if (tr.res) trRender(); setTimeout(function() { trQ.focus(); }, 30); }
-  if (m === "td") { tdInit(); if (td.res) tdRender(); }
-  if (m === "sq") { sqInit(); if (sq.cur) sqRender(); }
 }
 document.getElementById("fsModeAn").addEventListener("click", function() { laMode("an"); });
 document.getElementById("fsModeFs").addEventListener("click", function() { laMode("fs"); });
 document.getElementById("fsModeTr").addEventListener("click", function() { laMode("tr"); });
-document.getElementById("fsModeTd").addEventListener("click", function() { laMode("td"); });
-document.getElementById("fsModeSq").addEventListener("click", function() { laMode("sq"); });
 
 /* ─── Trace an ID (application / case ID, UTR, RRN, transaction ID) ───
    Finds every entry that mentions the ID across the analysed logs and the "Search in files" list,
@@ -8269,11 +8316,12 @@ var wfView = document.getElementById("wfView");
 /* DB Queries has three views: saved queries, queries by workflow, project URLs */
 var DB_MODE_PH = { saved: "Search queries…", wf: "Search tables, sections, SQL…", urls: "Search applications, links…", fix: "Search queries…", chk: "Search queries…" };
 function dbSetMode(m) {
+  if (m === "chk") m = "fix";
   wf.mode = m; wf.on = m === "wf"; wfSaveUi();
-  [["saved", "dbModeSaved", "dbSavedView"], ["wf", "dbModeWf", "wfView"], ["urls", "dbModeUrl", "urView"], ["fix", "dbModeFix", "fxView"], ["chk", "dbModeChk", "skView"]].forEach(function(x) {
+  [["saved", "dbModeSaved", ["dbSavedView"]], ["wf", "dbModeWf", ["wfView"]], ["urls", "dbModeUrl", ["urView"]], ["fix", "dbModeFix", ["fxView", "skView"]]].forEach(function(x) {
     var on = x[0] === m, btn = document.getElementById(x[1]);
     btn.classList.toggle("active", on); btn.setAttribute("aria-selected", String(on));
-    document.getElementById(x[2]).hidden = !on;
+    x[2].forEach(function(id) { document.getElementById(id).hidden = !on; });
   });
   document.getElementById("dbExpandAllBtn").style.visibility = m === "saved" ? "" : "hidden";
   document.getElementById("dbResultsMeta").style.display = m === "fix" || m === "chk" ? "none" : "";
@@ -8492,7 +8540,6 @@ document.getElementById("dbModeSaved").addEventListener("click", function() { db
 document.getElementById("dbModeWf").addEventListener("click", function() { dbSetMode("wf"); });
 document.getElementById("dbModeUrl").addEventListener("click", function() { dbSetMode("urls"); });
 document.getElementById("dbModeFix").addEventListener("click", function() { dbSetMode("fix"); });
-document.getElementById("dbModeChk").addEventListener("click", function() { dbSetMode("chk"); });
 wfView.addEventListener("input", function(e) {
   var t = e.target, k = t.getAttribute && t.getAttribute("data-wf-param");
   if (k) {
@@ -10400,18 +10447,23 @@ document.getElementById("ttCClear").addEventListener("click", function() { ttA.v
 
 function ttMode(m) {
   if (m === true) m = "cmp"; else if (m === false || !m) m = "edit";
-  [["edit", "ttEdit", "ttModeEdit"], ["cmp", "ttCmp", "ttModeCmp"], ["col", "ttCol", "ttModeCol"], ["cfg", "cfView", "ttModeCfg"]].forEach(function(x) {
+  if (m === "cfg") { tt.cmpKind = "cfg"; m = "cmp"; }
+  var cfg = m === "cmp" && tt.cmpKind === "cfg";
+  [["edit", "ttEdit", "ttModeEdit"], ["cmp", "ttCmp", "ttModeCmp"], ["col", "ttCol", "ttModeCol"]].forEach(function(x) {
     var on = x[0] === m;
-    document.getElementById(x[1]).hidden = !on;
+    document.getElementById(x[1]).hidden = !on || (x[0] === "cmp" && cfg);
     document.getElementById(x[2]).classList.toggle("active", on);
     document.getElementById(x[2]).setAttribute("aria-selected", String(on));
   });
-  if (m === "cmp") ttCompare(); else if (m === "col") { ctBuild(); ctIn.focus(); } else if (m === "cfg") cfInit(); else { ttGutterFor(ttIn, ttGutter); ttPaintHl(); }
+  document.getElementById("cfView").hidden = !cfg;
+  document.getElementById("cmpKind").hidden = m !== "cmp";
+  document.querySelectorAll("#cmpKind [data-cmpk]").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-cmpk") === (cfg ? "cfg" : "text")); });
+  if (cfg) cfInit(); else if (m === "cmp") ttCompare(); else if (m === "col") { ctBuild(); ctIn.focus(); } else { ttGutterFor(ttIn, ttGutter); ttPaintHl(); }
 }
 document.getElementById("ttModeEdit").addEventListener("click", function() { ttMode("edit"); });
 document.getElementById("ttModeCmp").addEventListener("click", function() { ttMode("cmp"); });
 document.getElementById("ttModeCol").addEventListener("click", function() { ttMode("col"); });
-document.getElementById("ttModeCfg").addEventListener("click", function() { ttMode("cfg"); });
+document.getElementById("cmpKind").addEventListener("click", function(e) { var b = e.target.closest("[data-cmpk]"); if (!b) return; tt.cmpKind = b.getAttribute("data-cmpk"); ttMode("cmp"); });
 
 /* ─── Column → SQL list ──────────────────────────────────────────────── */
 var ctIn = document.getElementById("ctIn"), ctOut = document.getElementById("ctOut"), ctB = document.getElementById("ctB");
@@ -12011,7 +12063,7 @@ function fxInit() {
         '<textarea id="fxIds" class="tt-ta fx-ids" spellcheck="false" wrap="off" aria-label="Key values, one per line" placeholder="Paste the key values, one per line (copy a column from Excel).&#10;&#10;Different values per row? Paste Excel rows with a header:&#10;pid&#9;ext_status&#10;LOS-00000000000910042&#9;P&#10;LOS-00000000000910051&#9;R"></textarea>' +
       '</section>' +
       '<section class="tt-pane" aria-label="Script"><div class="tt-pane-head"><span class="tt-pane-title">Script</span>' +
-        '<div class="tt-out-actions"><button class="la-btn la-btn-sm tt-btn-main" id="fxCopy">Copy script</button><button class="la-btn la-btn-sm" id="fxRbCopy">Copy rollback</button><button class="la-btn la-btn-sm" id="fxSave">Save .sql</button></div></div>' +
+        '<div class="tt-out-actions"><button class="la-btn la-btn-sm tt-btn-main" id="fxCopy">Copy script</button><button class="la-btn la-btn-sm" id="fxRbCopy">Copy rollback</button><button class="la-btn la-btn-sm" id="fxSave">Save .sql</button><button class="la-btn la-btn-sm" id="fxToCheck" title="Run the script check below on this script">Check this script ↓</button></div></div>' +
         '<pre class="fx-code" id="fxOut" tabindex="0" aria-label="Generated script"></pre>' +
       '</section>' +
     '</div>';
@@ -12025,6 +12077,11 @@ function fxInit() {
   fxEl("fxIdClear").addEventListener("click", function() { fxEl("fxIds").value = ""; fxGen(); fxEl("fxIds").focus(); });
   fxEl("fxCopy").addEventListener("click", function() { if (!fxState.script) { showToast("Fill in the table and the rows first"); return; } writeClipboard(fxState.script, function() { showToast("Script copied"); }); });
   fxEl("fxRbCopy").addEventListener("click", function() { if (!fxState.rollback) { showToast("No rollback: turn on the backup"); return; } writeClipboard(fxState.rollback, function() { showToast("Rollback copied"); }); });
+  fxEl("fxToCheck").addEventListener("click", function() {
+    if (!fxState.script) { showToast("Fill in the table and the rows first"); return; }
+    skInit(); fxEl("skIn").value = fxState.script; skRun();
+    fxEl("skView").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   fxEl("fxSave").addEventListener("click", function() {
     if (!fxState.script) { showToast("Fill in the table and the rows first"); return; }
     var name = (fxEl("fxTicket").value.trim() || "data-fix").replace(/[^\w.-]+/g, "_") + "-" + (fxEl("fxTable").value.trim() || "table").replace(/[^\w.-]+/g, "_") + ".sql";
@@ -12202,7 +12259,7 @@ function skInit() {
   v.setAttribute("data-ready", "1");
   var sch = fxSchemas().filter(function(s) { return !SK_TEST_RE.test(s); })[0] || "candlp";
   v.innerHTML =
-    '<div class="fx-intro"><h2>Script check</h2><p>Paste a release script or open .sql files. Each statement is checked against the usual review rules before it goes to the DBA or CAB. The script is only read, never run.</p></div>' +
+    '<div class="fx-intro fx-sep"><h2>Script check</h2><p>Paste a release script or open .sql files. Each statement is checked against the usual review rules before it goes to the DBA or CAB. The script is only read, never run.</p></div>' +
     '<div class="sk-bar">' +
       '<label class="tt-field">Script is for <select id="skEnv"><option value="prod">PROD</option><option value="uat">UAT / test</option><option value="any">Any</option></select></label>' +
       '<label class="tt-field">PROD schema <input id="skSchema" class="ct-txt fx-in fx-short" spellcheck="false" value="' + escapeHtml(sch) + '"></label>' +
@@ -12613,23 +12670,26 @@ function laJourneyRefresh() {
    workbooks are written directly: bold navy header row that stays in view,
    filters, column widths, numbers as numbers, red / amber / green cells.
    ═══════════════════════════════════════════════════════════════════════ */
-var XW_STYLE = { "": 0, head: 1, red: 2, amber: 3, green: 4, wrap: 5, num: 6, int: 7, bold: 8, title: 9, numRed: 10, numAmber: 11, mono: 12, note: 13, intRed: 14, intAmber: 15 };
+var XW_STYLE = { "": 0, head: 1, red: 2, amber: 3, green: 4, wrap: 5, num: 6, int: 7, bold: 8, title: 9, numRed: 10, numAmber: 11, mono: 12, note: 13, intRed: 14, intAmber: 15, link: 16, redBold: 17, amberBold: 18, greenBold: 19, label: 20, sub: 21 };
 function xwEsc(s) {
-  return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function xwCol(i) { var s = ""; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
 function xwSheetXml(sh) {
   var rows = sh.rows, ncol = 0;
   rows.forEach(function(r) { if (r.length > ncol) ncol = r.length; });
+  if (!ncol) ncol = 1;
   var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
-  if (rows.length && ncol) x += '<dimension ref="A1:' + xwCol(ncol - 1) + rows.length + '"/>';
+  x += '<sheetPr>' + (sh.tab ? '<tabColor rgb="' + sh.tab + '"/>' : '') + '<pageSetUpPr fitToPage="1"/></sheetPr>';
+  x += '<dimension ref="A1:' + xwCol(ncol - 1) + Math.max(1, rows.length) + '"/>';
   var fr = sh.freeze || 0;
-  x += '<sheetViews><sheetView workbookViewId="0"' + (sh.first ? ' tabSelected="1"' : '') + '>' + (fr ? '<pane ySplit="' + fr + '" topLeftCell="A' + (fr + 1) + '" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A' + (fr + 1) + '" sqref="A' + (fr + 1) + '"/>' : '') + '</sheetView></sheetViews>';
+  x += '<sheetViews><sheetView workbookViewId="0"' + (sh.first ? ' tabSelected="1"' : '') + (sh.noGrid ? ' showGridLines="0"' : '') + '>' + (fr ? '<pane ySplit="' + fr + '" topLeftCell="A' + (fr + 1) + '" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A' + (fr + 1) + '" sqref="A' + (fr + 1) + '"/>' : '') + '</sheetView></sheetViews>';
   x += '<sheetFormatPr defaultRowHeight="15"/>';
   if (sh.cols && sh.cols.length) x += '<cols>' + sh.cols.map(function(w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join("") + '</cols>';
   x += '<sheetData>';
   rows.forEach(function(r, ri) {
-    x += '<row r="' + (ri + 1) + '">';
+    var ht = sh.heights && sh.heights[ri];
+    x += '<row r="' + (ri + 1) + '"' + (ht ? ' ht="' + ht + '" customHeight="1"' : '') + '>';
     r.forEach(function(c, ci) {
       if (c === null || c === undefined || c === "") return;
       var v = c, s = 0;
@@ -12642,54 +12702,77 @@ function xwSheetXml(sh) {
   });
   x += '</sheetData>';
   if (sh.filter && rows.length > (sh.filterRow || 0) + 1) x += '<autoFilter ref="A' + ((sh.filterRow || 0) + 1) + ':' + xwCol(ncol - 1) + rows.length + '"/>';
-  x += '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>';
+  if (sh.merges && sh.merges.length) x += '<mergeCells count="' + sh.merges.length + '">' + sh.merges.map(function(m) { return '<mergeCell ref="' + m + '"/>'; }).join("") + '</mergeCells>';
+  if (sh.links && sh.links.length) x += '<hyperlinks>' + sh.links.map(function(l) { return '<hyperlink ref="' + l.ref + '" location="' + xwEsc(l.loc) + '" display="' + xwEsc(l.display || l.loc) + '"/>'; }).join("") + '</hyperlinks>';
+  x += '<printOptions gridLines="0"/><pageMargins left="0.4" right="0.4" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>';
+  x += '<pageSetup paperSize="9" orientation="' + (sh.portrait ? 'portrait' : 'landscape') + '" fitToWidth="1" fitToHeight="0"/>';
+  x += '<headerFooter><oddHeader>' + xwEsc("&L&8Operate Help Book&R&8&\"-,Bold\"INTERNAL - CONFIDENTIAL") + '</oddHeader><oddFooter>' + xwEsc("&L&8&A&C&8" + (sh.footer || "") + "&R&8Page &P of &N") + '</oddFooter></headerFooter>';
+  x += '</worksheet>';
   return x;
 }
 var XW_STYLES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
   '<numFmts count="1"><numFmt numFmtId="164" formatCode="0.00"/></numFmts>' +
-  '<fonts count="6"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
-  '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="14"/><color rgb="FF1C2D6E"/><name val="Calibri"/><family val="2"/></font>' +
-  '<font><sz val="10"/><name val="Consolas"/><family val="3"/></font><font><i/><sz val="10"/><color rgb="FF555555"/><name val="Calibri"/><family val="2"/></font></fonts>' +
-  '<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+  '<fonts count="9"><font><sz val="10"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="10"/><name val="Calibri"/><family val="2"/></font>' +
+  '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="18"/><color rgb="FF1C2D6E"/><name val="Calibri"/><family val="2"/></font>' +
+  '<font><sz val="9"/><name val="Consolas"/><family val="3"/></font><font><i/><sz val="9"/><color rgb="FF555555"/><name val="Calibri"/><family val="2"/></font>' +
+  '<font><u/><sz val="10"/><color rgb="FF2B4DB3"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="10"/><color rgb="FF1C2D6E"/><name val="Calibri"/><family val="2"/></font>' +
+  '<font><b/><sz val="12"/><color rgb="FF1C2D6E"/><name val="Calibri"/><family val="2"/></font></fonts>' +
+  '<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
   '<fill><patternFill patternType="solid"><fgColor rgb="FF1C2D6E"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/><bgColor indexed="64"/></patternFill></fill>' +
-  '<fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/><bgColor indexed="64"/></patternFill></fill></fills>' +
-  '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+  '<fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/><bgColor indexed="64"/></patternFill></fill>' +
+  '<fill><patternFill patternType="solid"><fgColor rgb="FFEEF1F8"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+  '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD5DAE8"/></bottom><diagonal/></border></borders>' +
   '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-  '<cellXfs count="16">' +
-    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+  '<cellXfs count="22">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top"/></xf>' +
     '<xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
-    '<xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
-    '<xf numFmtId="0" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
-    '<xf numFmtId="0" fontId="0" fillId="5" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
-    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
-    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
-    '<xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
     '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
-    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
-    '<xf numFmtId="164" fontId="1" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
-    '<xf numFmtId="164" fontId="0" fillId="4" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
-    '<xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf>' +
+    '<xf numFmtId="164" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="164" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
     '<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
-    '<xf numFmtId="3" fontId="1" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
-    '<xf numFmtId="3" fontId="0" fillId="4" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="3" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="3" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="6" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="7" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="8" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="bottom"/></xf>' +
   '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 function xwName(n, used) {
   var s = String(n).replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31).trim() || "Sheet", b = s, k = 2;
   while (used[s.toLowerCase()]) { s = b.slice(0, 28) + " " + k++; }
   used[s.toLowerCase()] = 1; return s;
 }
-/* sheets: [{ name, rows: [[cell]], cols: [widths], freeze: n, filter: true, filterRow: n }]; cell = value or { v, s } */
-async function xwBook(sheets) {
+function xwQ(name) { return "'" + String(name).replace(/'/g, "''") + "'"; }
+/* sheets: [{ name, rows: [[cell]], cols: [widths], freeze, filter, filterRow, merges, links, portrait, noGrid, tab }]; cell = value or { v, s } */
+async function xwBook(sheets, props) {
   var enc = new TextEncoder(), used = {}, names = sheets.map(function(s) { return xwName(s.name, used); });
-  if (sheets.length) sheets[0].first = true;
+  sheets.forEach(function(s, i) { s.first = i === 0; s.realName = names[i]; });
+  props = props || {};
+  var now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+  var dn = [];
+  sheets.forEach(function(s, i) {
+    var nc = Math.max(1, Math.max.apply(null, s.rows.map(function(r) { return r.length; }).concat([1])));
+    if (s.filter && s.rows.length > (s.filterRow || 0) + 1) dn.push('<definedName name="_xlnm._FilterDatabase" localSheetId="' + i + '" hidden="1">' + xwEsc(xwQ(names[i])) + '!$A$' + ((s.filterRow || 0) + 1) + ':$' + xwCol(nc - 1) + '$' + s.rows.length + '</definedName>');
+    if (s.freeze) dn.push('<definedName name="_xlnm.Print_Titles" localSheetId="' + i + '">' + xwEsc(xwQ(names[i])) + '!$1:$' + s.freeze + '</definedName>');
+  });
   var files = [
-    { name: "[Content_Types].xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    { name: "[Content_Types].xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>' +
       sheets.map(function(s, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("") + '</Types>' },
-    { name: "_rels/.rels", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { name: "_rels/.rels", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>' },
+    { name: "docProps/core.xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>' + xwEsc(props.title || "Report") + '</dc:title><dc:subject>' + xwEsc(props.subject || "") + '</dc:subject><dc:creator>' + xwEsc(props.author || "Operate Help Book") + '</dc:creator><cp:keywords>' + xwEsc(props.keywords || "") + '</cp:keywords><dc:description>' + xwEsc(props.description || "") + '</dc:description><dcterms:created xsi:type="dcterms:W3CDTF">' + now + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + now + '</dcterms:modified></cp:coreProperties>' },
+    { name: "docProps/app.xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Operate Help Book</Application><Company>' + xwEsc(props.company || "") + '</Company></Properties>' },
     { name: "xl/workbook.xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>' +
-      names.map(function(n, i) { return '<sheet name="' + xwEsc(n) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join("") + '</sheets>' +
-      (function() { var d = sheets.map(function(s, i) { return s.filter && s.rows.length > (s.filterRow || 0) + 1 ? '<definedName name="_xlnm._FilterDatabase" localSheetId="' + i + '" hidden="1">\'' + xwEsc(names[i]).replace(/'/g, "''") + '\'!$A$' + ((s.filterRow || 0) + 1) + ':$' + xwCol(Math.max.apply(null, s.rows.map(function(r) { return r.length; })) - 1) + '$' + s.rows.length + '</definedName>' : ''; }).join(""); return d ? '<definedNames>' + d + '</definedNames>' : ''; })() +
-      '</workbook>' },
+      names.map(function(n, i) { return '<sheet name="' + xwEsc(n) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join("") + '</sheets>' + (dn.length ? '<definedNames>' + dn.join("") + '</definedNames>' : '') + '</workbook>' },
     { name: "xl/_rels/workbook.xml.rels", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
       sheets.map(function(s, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join("") +
       '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
@@ -12721,39 +12804,7 @@ var TD_FRAMEWORK = /^(java\.|javax\.|jakarta\.|jdk\.|sun\.|com\.sun\.|org\.jboss
 var TD_IDLE_RE = /ThreadPoolExecutor\.getTask|LinkedBlockingQueue\.take|LinkedBlockingQueue\.poll|SynchronousQueue|ArrayBlockingQueue\.take|DelayedWorkQueue\.take|EPoll(?:Array)?Wrapper|EPollSelectorImpl|KQueue|WindowsSelectorImpl|sun\.nio\.ch\.\w+\.(?:select|poll)|ServerSocket(?:Channel)?.*accept|PlainSocketImpl\.socketAccept|ReferenceQueue\.remove|Reference\$ReferenceHandler|Finalizer|Thread\.sleep|ForkJoinPool\.awaitWork|EnhancedQueueExecutor\$PoolThreadNode\.park|org\.xnio\.nio\.WorkerThread\.run|java\.util\.TimerThread\.mainLoop|CleanerImpl/;
 var TD_DB_RE = /oracle\.jdbc|oracle\.net|com\.mysql|org\.postgresql|com\.microsoft\.sqlserver|java\.sql\.(?:Statement|PreparedStatement|Connection)|\.executeQuery|\.executeUpdate|org\.hibernate\.(?:loader|engine\.jdbc)|com\.zaxxer\.hikari|org\.jboss\.jca\.adapters\.jdbc/;
 var TD_NET_RE = /SocketInputStream\.socketRead|NioSocketImpl\.(?:read|timedRead|park)|sun\.net\.www\.|org\.apache\.http\.|okhttp3\.|HttpURLConnection|HttpClientImpl|SSLSocketImpl.*read|javax\.xml\.ws|org\.apache\.cxf|org\.apache\.axis/;
-var td = { dumps: [], own: "", res: null, open: {} };
-function tdInit() {
-  var v = fxEl("tdPanel");
-  if (!v || v.getAttribute("data-ready")) return;
-  v.setAttribute("data-ready", "1");
-  v.innerHTML =
-    '<section class="la-card fs-q" aria-label="Thread dumps">' +
-      '<div class="tr-intro"><b>Read Java thread dumps.</b> <span class="la-hint">From jstack, <code>kill -3</code> (the dump is printed into Console.log / server.log), or several dumps taken a few seconds apart, which shows what is stuck. Files are read on this PC only.</span></div>' +
-      '<div class="pf-drop" id="tdDrop">' +
-        '<textarea class="tt-ta pf-paste" id="tdPaste" spellcheck="false" wrap="off" placeholder="Paste a thread dump here, or drop the files on this box" aria-label="Thread dump text"></textarea>' +
-        '<div class="pf-side"><label class="la-btn tt-btn-main">Open dump files<input type="file" id="tdFile" multiple hidden></label>' +
-          '<button class="la-btn" id="tdClear">Clear</button>' +
-          '<label class="tt-field">Your code starts with <input id="tdOwn" class="ct-txt fx-in" spellcheck="false" placeholder="found automatically"></label>' +
-          '<span class="la-hint" id="tdSrc"></span></div>' +
-      '</div>' +
-    '</section>' +
-    '<div id="tdOut" class="pf-out" aria-live="polite"></div>';
-  fxEl("tdFile").addEventListener("change", function(e) { tdAddFiles(e.target.files); e.target.value = ""; });
-  perfDrop(fxEl("tdDrop"), tdAddFiles);
-  fxEl("tdPaste").addEventListener("input", debounce(function() { tdBuild(); }, 300));
-  fxEl("tdOwn").addEventListener("input", debounce(function() { td.own = fxEl("tdOwn").value.trim(); tdBuild(); }, 300));
-  fxEl("tdClear").addEventListener("click", function() { td.files = []; fxEl("tdPaste").value = ""; td.res = null; tdBuild(); });
-  fxEl("tdOut").addEventListener("click", tdClick);
-  td.files = [];
-  tdBuild();
-}
-function tdAddFiles(list) {
-  perfReadFiles(list).then(function(fs) {
-    fs.forEach(function(f) { var d = dsDecode(f.bytes); if (d) td.files.push({ name: f.name, text: d.text, modified: f.modified }); });
-    tdBuild();
-    showToast(fs.length + " file" + (fs.length > 1 ? "s" : "") + " added");
-  });
-}
+var td = { dumps: [], own: "", res: null, open: {}, files: [] };
 /* split text into dumps and threads */
 function tdParseText(text, src, modified) {
   var lines = text.split(/\r\n|\n|\r/), dumps = [], cur = null, th = null, lastTs = null, inDead = false, deadTxt = [];
@@ -12881,24 +12932,6 @@ function tdAnalyse(dumps, ownIn) {
   }
   return { dumps: dumps, own: own, stuck: stuck };
 }
-function tdBuild() {
-  var dumps = [];
-  (td.files || []).forEach(function(f) { dumps = dumps.concat(tdParseText(f.text, f.name, f.modified)); });
-  var pasted = fxEl("tdPaste") ? fxEl("tdPaste").value : "";
-  if (pasted.trim()) dumps = dumps.concat(tdParseText(pasted, "pasted text"));
-  /* oldest first when the dumps carry times */
-  if (dumps.every(function(d) { return d.ts !== null; })) dumps.sort(function(a, b) { return a.ts - b.ts; });
-  var src = fxEl("tdSrc");
-  if (src) src.textContent = (td.files || []).length ? (td.files || []).map(function(f) { return f.name; }).join(", ") : "";
-  if (!dumps.length) {
-    td.res = null;
-    fxEl("tdOut").innerHTML = (pasted.trim() || (td.files || []).length) ? '<p class="fx-empty">No thread dump found. A dump starts with "Full thread dump" and has lines like <code>"default task-12" #120 prio=5 … tid=0x… nid=0x…</code>.</p>' : '';
-    return;
-  }
-  td.res = tdAnalyse(dumps, td.own);
-  if (fxEl("tdOwn") && !td.own) fxEl("tdOwn").placeholder = td.res.own ? td.res.own + " (found)" : "found automatically";
-  tdRender();
-}
 function tdFindings(R) {
   var out = [], last = R.dumps[R.dumps.length - 1], n = last.threads.length;
   if (R.dumps.length > 1) out.push({ lv: "OTHER", s: "**" + R.dumps.length + " dumps** read" + (R.dumps[0].ts !== null && last.ts !== null ? ", taken over **" + laDur(last.ts - R.dumps[0].ts) + "**" : "") + ". Figures below are for the last dump unless stated." });
@@ -12940,7 +12973,7 @@ function tdRender() {
   var R = td.res, last = R.dumps[R.dumps.length - 1], F = tdFindings(R), h = "";
   var STC = { RUNNABLE: "run", BLOCKED: "blk", WAITING: "wt", TIMED_WAITING: "tw" };
   h += '<section class="la-card"><div class="la-h-row"><h3 class="la-h">Thread dump' + (R.dumps.length > 1 ? 's' : '') + ' <small>' + R.dumps.length + ' dump' + (R.dumps.length > 1 ? 's' : '') + ' · ' + last.threads.length.toLocaleString() + ' threads in the last' + (R.own ? ' · your code: ' + laEsc(R.own) : '') + '</small></h3>' +
-    '<div class="la-actions"><button class="la-btn la-btn-sm" data-td="copy">' + LA_ICON.copy + 'Copy summary</button><button class="la-btn la-btn-sm tt-btn-main" data-td="excel">' + LA_ICON.down + 'Excel report</button></div></div>' +
+    '<div class="la-actions"><label class="tt-field">Your code starts with <input id="tdOwn" class="ct-txt fx-in" spellcheck="false" value="' + laAttr(td.own) + '" placeholder="' + laAttr(R.own ? R.own + ' (found)' : 'found automatically') + '"></label><button class="la-btn la-btn-sm" data-td="copy">' + LA_ICON.copy + 'Copy summary</button></div></div>' +
     '<ul class="la-insights">' + F.map(function(x) { return '<li class="lv-' + x.lv + '"><i class="la-dot" aria-hidden="true"></i><span>' + laMd(x.s) + '</span></li>'; }).join("") + '</ul></section>';
   /* states per dump */
   h += '<section class="la-card"><h3 class="la-h">Thread states' + (R.dumps.length > 1 ? ' per dump' : '') + '</h3><div class="pf-bars">' + R.dumps.map(function(d) {
@@ -12989,9 +13022,9 @@ function tdClick(e) {
     var g = last.groups[+b.getAttribute("data-gi")];
     var s = g.n + " thread(s), " + g.st + ", e.g. \"" + g.names[0] + "\"\n" + g.t.frames.map(function(f) { return "\tat " + f.m + (f.src ? "(" + f.src + ")" : ""); }).join("\n");
     writeClipboard(laMask(s), function() { showToast("Stack copied"); });
-  } else if (a === "excel") tdExcel();
+  }
 }
-function tdExcel() {
+function tdSheets() {
   var R = td.res, last = R.dumps[R.dumps.length - 1], F = tdFindings(R), H = function(arr) { return arr.map(function(x) { return { v: x, s: "head" }; }); };
   var sum = [[{ v: "Thread dump report", s: "title" }], ["Made with Operate Help Book · " + laDate(Date.now()) + " " + laClock(Date.now())], [{ v: R.dumps.length + " dump" + (R.dumps.length > 1 ? "s" : "") + " · " + last.threads.length + " threads in the last · your code: " + (R.own || "not found"), s: "bold" }], [], H(["Finding"])];
   F.forEach(function(x) { sum.push([{ v: laPlain(x.s), s: x.lv === "FATAL" || x.lv === "ERROR" ? "red" : x.lv === "WARN" ? "amber" : "wrap" }]); });
@@ -13010,7 +13043,7 @@ function tdExcel() {
     { name: "Threads", rows: thr, cols: [7, 36, 24, 15, 24, 48, 48, 30, 26, 30, 9, 8], freeze: 1, filter: true }, { name: "Stacks", rows: grp, cols: [9, 15, 24, 46, 46, 34, 90], freeze: 1, filter: true }];
   if (last.chains.length) { var bl = [H(["Lock", "Lock id", "Held by", "Holder state", "Holder at", "Threads waiting", "Waiting threads"])]; last.chains.forEach(function(c) { bl.push([c.cls, c.id, c.holder ? c.holder.name : "(not in dump)", c.holder ? c.holder.st : "", { v: c.holder ? c.holder.ownFrame || c.holder.top : "", s: "mono" }, { v: c.waiters.length, s: c.waiters.length >= 5 ? "intRed" : "int" }, { v: c.waiters.map(function(t) { return t.name; }).join(", "), s: "wrap" }]); }); sheets.push({ name: "Blocking", rows: bl, cols: [40, 18, 30, 14, 50, 10, 60], freeze: 1, filter: true }); }
   if (R.stuck.length) { var sk = [H(["Thread", "Doing", "Your code", "Top frame", "Dumps", "For at least (s)"])]; R.stuck.forEach(function(s) { sk.push([s.t.name, TD_DOING[s.t.doing], { v: s.t.ownFrame, s: "mono" }, { v: s.t.top, s: "mono" }, s.n, s.ms !== null ? { v: Math.round(s.ms / 1000), s: "intRed" } : ""]); }); sheets.push({ name: "Stuck", rows: sk, cols: [36, 26, 50, 50, 8, 14], freeze: 1, filter: true }); }
-  xwBook(sheets).then(function(blob) { var name = "thread-dump-report-" + xwStamp() + ".xlsx"; dsDownloadBlob(blob, name); showToast("Saved " + name); });
+  return sheets;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -13039,7 +13072,7 @@ var SQ_ROLES = [
   ["status", "Status", /^(status|state|event|wait_?event)$/],
   ["op", "Operation", /^(opname|target|operation)$/]
 ];
-var sq = { cur: null, base: null, sort: "total", slow: 2, q: "", open: {}, roles: null };
+var sq = { cur: null, base: null, sort: "total", slow: 2, q: "", open: {}, roles: {}, files: [], baseFiles: [] };
 function sqNormHead(h) { return String(h === undefined || h === null ? "" : h).toLowerCase().replace(/\([^)]*\)/g, function(m) { return "_" + m.replace(/[()]/g, ""); }).replace(/%/g, "pct").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, ""); }
 function sqUnitOf(h) {
   var s = String(h || "").toLowerCase();
@@ -13140,7 +13173,7 @@ function sqSec(v) { if (v === null || v === undefined) return "–"; if (v >= 36
 function sqBuild(inputs, slow, roleOverride) {
   /* inputs: [{ name, bytes } | { name, text }] → one data set */
   var tables = [], errs = [];
-  inputs.forEach(function(inp) { try { tables = tables.concat(sqTables(inp.name, inp.bytes, inp.text)); } catch (e) { errs.push((inp.name || "pasted") + ": " + e.message); } });
+  inputs.forEach(function(inp) { try { var tb = sqTables(inp.name, inp.bytes, inp.text); if (inp.only) tb = tb.filter(function(t) { return t.name.split(" · ").pop() === inp.only; }); tables = tables.concat(tb); } catch (e) { errs.push((inp.name || "pasted") + ": " + e.message); } });
   var used = [], rows = [];
   tables.forEach(function(T) {
     var D = sqDetect(T);
@@ -13231,60 +13264,6 @@ function sqCompare(cur, base) {
   out.newQ.sort(function(x, y) { return y.g.total - x.g.total; });
   return out;
 }
-function sqInit() {
-  var v = fxEl("sqPanel");
-  if (!v || v.getAttribute("data-ready")) return;
-  v.setAttribute("data-ready", "1");
-  v.innerHTML =
-    '<section class="la-card fs-q" aria-label="Slow query report">' +
-      '<div class="tr-intro"><b>Find the queries that cost the most time.</b> <span class="la-hint">Open or paste a long-running query list or report: v$sql, v$session, v$session_longops, dba_hist_sqlstat, an AWR report (HTML) or your own Excel / CSV. Columns are recognised by name and times converted to seconds.</span></div>' +
-      '<div class="pf-drop" id="sqDrop">' +
-        '<textarea class="tt-ta pf-paste" id="sqPaste" spellcheck="false" wrap="off" placeholder="Paste rows copied from SQL Developer or Excel (with the header row), or drop files on this box" aria-label="Query report text"></textarea>' +
-        '<div class="pf-side"><label class="la-btn tt-btn-main">Open report<input type="file" id="sqFile" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.tsv,.txt,.html,.htm,.lst,.ods,.numbers" multiple hidden></label>' +
-          '<button class="la-btn" id="sqClear">Clear</button>' +
-          '<label class="tt-field">Slow if a run takes <input id="sqSlow" type="number" min="0.1" step="0.5" class="ct-num" value="2"> s or more</label>' +
-          '<span class="la-hint" id="sqSrc"></span></div>' +
-      '</div>' +
-      '<details class="pf-base" id="sqBaseBox"><summary>Compare with an earlier report <span class="la-hint">(before a release, yesterday)</span></summary>' +
-        '<div class="pf-drop pf-drop-sm" id="sqBaseDrop"><textarea class="tt-ta pf-paste" id="sqBasePaste" spellcheck="false" wrap="off" placeholder="Paste or drop the earlier report here" aria-label="Earlier report"></textarea>' +
-        '<div class="pf-side"><label class="la-btn">Open earlier report<input type="file" id="sqBaseFile" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.tsv,.txt,.html,.htm,.lst,.ods,.numbers" multiple hidden></label><button class="la-btn" id="sqBaseClear">Clear</button><span class="la-hint" id="sqBaseSrc"></span></div></div>' +
-      '</details>' +
-    '</section>' +
-    '<div id="sqOut" class="pf-out" aria-live="polite"></div>';
-  sq.files = []; sq.baseFiles = []; sq.roles = {};
-  fxEl("sqFile").addEventListener("change", function(e) { sqAdd(e.target.files, false); e.target.value = ""; });
-  fxEl("sqBaseFile").addEventListener("change", function(e) { sqAdd(e.target.files, true); e.target.value = ""; });
-  perfDrop(fxEl("sqDrop"), function(f) { sqAdd(f, false); });
-  perfDrop(fxEl("sqBaseDrop"), function(f) { sqAdd(f, true); });
-  fxEl("sqPaste").addEventListener("input", debounce(sqRun, 300));
-  fxEl("sqBasePaste").addEventListener("input", debounce(sqRun, 300));
-  fxEl("sqSlow").addEventListener("input", debounce(function() { var v2 = parseFloat(fxEl("sqSlow").value); sq.slow = v2 > 0 ? v2 : 2; sqRun(); }, 300));
-  fxEl("sqClear").addEventListener("click", function() { sq.files = []; fxEl("sqPaste").value = ""; sq.roles = {}; sqRun(); });
-  fxEl("sqBaseClear").addEventListener("click", function() { sq.baseFiles = []; fxEl("sqBasePaste").value = ""; sqRun(); });
-  fxEl("sqOut").addEventListener("click", sqClick);
-  fxEl("sqOut").addEventListener("change", function(e) {
-    var s = e.target.closest("[data-sqrole]"); if (!s) return;
-    var t = s.getAttribute("data-sqt"); (sq.roles[t] || (sq.roles[t] = {}))[s.getAttribute("data-sqrole")] = s.value; sqRun();
-  });
-  fxEl("sqOut").addEventListener("input", debounce(function(e) { if (e.target.id === "sqFilter") { sq.q = e.target.value.trim().toLowerCase(); sqRenderList(); } }, 200));
-  sqRun();
-}
-function sqAdd(list, base) {
-  perfReadFiles(list).then(function(fs) { (base ? sq.baseFiles : sq.files).push.apply(base ? sq.baseFiles : sq.files, fs); sqRun(); showToast(fs.length + " file" + (fs.length > 1 ? "s" : "") + " added"); });
-}
-function sqRun() {
-  var inp = sq.files.map(function(f) { return { name: f.name, bytes: f.bytes }; }), p = fxEl("sqPaste").value;
-  if (p.trim()) inp.push({ name: "pasted", text: p });
-  var binp = sq.baseFiles.map(function(f) { return { name: f.name, bytes: f.bytes }; }), bp = fxEl("sqBasePaste").value;
-  if (bp.trim()) binp.push({ name: "earlier (pasted)", text: bp });
-  fxEl("sqSrc").textContent = sq.files.map(function(f) { return f.name; }).join(", ");
-  fxEl("sqBaseSrc").textContent = sq.baseFiles.map(function(f) { return f.name; }).join(", ");
-  if (!inp.length) { sq.cur = null; fxEl("sqOut").innerHTML = ""; return; }
-  sq.cur = sqBuild(inp, sq.slow, sq.roles);
-  sq.base = binp.length ? sqBuild(binp, sq.slow, {}) : null;
-  sq.cmp = sqCompare(sq.cur, sq.base);
-  sqRender();
-}
 function sqFindings(C) {
   var out = [], top = C.groups.slice().sort(function(a, b) { return b.total - a.total; });
   out.push({ lv: "OTHER", s: "**" + C.groups.length.toLocaleString() + "** different quer" + (C.groups.length === 1 ? "y" : "ies") + " from " + C.rows.length.toLocaleString() + " row" + (C.rows.length === 1 ? "" : "s") + ", **" + C.execs.toLocaleString() + "** runs, **" + sqSec(C.total) + "** in total." });
@@ -13305,7 +13284,7 @@ function sqFindings(C) {
 }
 function sqSorted() {
   var k = sq.sort, G = sq.cur.groups.slice();
-  G.sort(function(a, b) { var x = k === "avg" ? (b.avg || 0) - (a.avg || 0) : k === "execs" ? b.execs - a.execs : k === "max" ? (b.max || 0) - (a.max || 0) : b.total - a.total; return x || b.total - a.total; });
+  G.sort(function(a, b) { var x = k === "avg" ? (b.avg || 0) - (a.avg || 0) : k === "execs" ? b.execs - a.execs : k === "max" ? (b.max || 0) - (a.max || 0) : k === "cpu" ? (b.cpu || 0) - (a.cpu || 0) : k === "gets" ? (b.gets || 0) - (a.gets || 0) : k === "reads" ? (b.reads || 0) - (a.reads || 0) : b.total - a.total; return x || b.total - a.total; });
   return G;
 }
 function sqRender() {
@@ -13317,7 +13296,10 @@ function sqRender() {
   }
   var F = sqFindings(C);
   h += '<section class="la-card"><div class="la-h-row"><h3 class="la-h">Slow queries <small>' + C.used.map(function(u) { return escapeHtml(u.name) + ' (' + u.n + ' rows)'; }).join(", ") + '</small></h3>' +
-    '<div class="la-actions"><button class="la-btn la-btn-sm" data-sq="copy">' + LA_ICON.copy + 'Copy summary</button><button class="la-btn la-btn-sm tt-btn-main" data-sq="excel">' + LA_ICON.down + 'Excel report</button></div></div>' +
+    '<div class="la-actions"><label class="tt-field">Slow if a run takes <input id="sqSlow" type="number" min="0.1" step="0.5" class="ct-num" value="' + C.slow + '"> s</label>' +
+      '<label class="la-btn la-btn-sm">' + (sq.base ? 'Change earlier report' : 'Compare with an earlier report') + '<input type="file" id="sqBaseFile" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.tsv,.txt,.html,.htm,.lst,.ods,.numbers" multiple hidden></label>' +
+      (sq.base ? '<button class="la-btn la-btn-sm" data-sq="base-clear">Remove earlier report</button>' : '') +
+      '<button class="la-btn la-btn-sm" data-sq="copy">' + LA_ICON.copy + 'Copy summary</button></div></div>' +
     '<div class="pf-kpis"><div><span class="lbl">Queries</span><b>' + C.groups.length.toLocaleString() + '</b></div><div><span class="lbl">Runs</span><b>' + C.execs.toLocaleString() + '</b></div><div><span class="lbl">Total time</span><b>' + sqSec(C.total) + '</b></div><div><span class="lbl">Slow (≥ ' + C.slow + ' s a run)</span><b class="' + (C.groups.some(function(g) { return g.avg >= C.slow; }) ? 'la-bad' : '') + '">' + C.groups.filter(function(g) { return g.avg !== null && g.avg >= C.slow; }).length + '</b></div></div>' +
     '<ul class="la-insights">' + F.map(function(x) { return '<li class="lv-' + x.lv + '"><i class="la-dot" aria-hidden="true"></i><span>' + laMd(x.s) + '</span></li>'; }).join("") + '</ul>' +
     '<details class="pf-cols"><summary>How the columns were read</summary>' + C.used.map(function(u) {
@@ -13339,7 +13321,7 @@ function sqRender() {
       '</tbody></table></div></section>';
   }
   h += '<section class="la-card"><div class="la-h-row"><h3 class="la-h">Queries <small>the same query with different values counted together</small></h3>' +
-    '<div class="la-actions"><div class="tt-modes pf-sort" role="group" aria-label="Sort by">' + [["total", "Total time"], ["avg", "Per run"], ["max", "Worst run"], ["execs", "Runs"]].map(function(s) { return '<button class="tt-mode' + (sq.sort === s[0] ? ' active' : '') + '" data-sq="sort" data-k="' + s[0] + '">' + s[1] + '</button>'; }).join("") + '</div>' +
+    '<div class="la-actions"><div class="tt-modes pf-sort" role="group" aria-label="Sort by">' + [["total", "Total time"], ["avg", "Per run"], ["max", "Worst run"], ["execs", "Runs"]].concat(C.groups.some(function(g) { return g.cpu !== null; }) ? [["cpu", "CPU"]] : []).concat(C.groups.some(function(g) { return g.gets !== null; }) ? [["gets", "Buffer gets"]] : []).concat(C.groups.some(function(g) { return g.reads !== null; }) ? [["reads", "Disk reads"]] : []).map(function(s) { return '<button class="tt-mode' + (sq.sort === s[0] ? ' active' : '') + '" data-sq="sort" data-k="' + s[0] + '">' + s[1] + '</button>'; }).join("") + '</div>' +
     '<input type="search" id="sqFilter" class="ct-txt" placeholder="Filter: table, text, SQL_ID" value="' + laAttr(sq.q) + '" aria-label="Filter queries"></div></div><div id="sqList"></div></section>';
   var two = function(title, list, lbl) { return list.length ? '<section class="la-card"><h3 class="la-h">' + title + '</h3><div class="la-tblwrap"><table class="la-tbl"><thead><tr><th scope="col">' + lbl + '</th><th scope="col" class="r">Total time</th><th scope="col" class="r">Share</th><th scope="col" class="r">Runs</th><th scope="col" class="r">Queries</th></tr></thead><tbody>' +
     list.slice(0, 15).map(function(b) { return '<tr><td class="la-tk">' + laEsc(b.k) + '</td><td class="r">' + sqSec(b.total) + '</td><td class="r">' + (C.total ? Math.round(b.total / C.total * 100) + '%' : '') + '</td><td class="r">' + b.execs.toLocaleString() + '</td><td class="r">' + b.q + '</td></tr>'; }).join("") + '</tbody></table></div></section>' : ''; };
@@ -13350,9 +13332,10 @@ function sqRender() {
 function sqRenderList() {
   var box = fxEl("sqList"); if (!box || !sq.cur) return;
   var C = sq.cur, G = sqSorted().filter(function(g) { return !sq.q || (g.text + " " + g.ids.join(" ") + " " + g.tables.join(" ")).toLowerCase().indexOf(sq.q) > -1; });
-  var maxT = G.reduce(function(m, g) { return Math.max(m, sq.sort === "avg" ? g.avg || 0 : sq.sort === "max" ? g.max || 0 : sq.sort === "execs" ? g.execs : g.total); }, 0) || 1;
+  var metric = function(g) { return sq.sort === "avg" ? g.avg || 0 : sq.sort === "max" ? g.max || 0 : sq.sort === "execs" ? g.execs : sq.sort === "cpu" ? g.cpu || 0 : sq.sort === "gets" ? g.gets || 0 : sq.sort === "reads" ? g.reads || 0 : g.total; };
+  var maxT = G.reduce(function(m, g) { return Math.max(m, metric(g)); }, 0) || 1;
   box.innerHTML = G.length ? G.slice(0, 200).map(function(g, i) {
-    var gi = C.groups.indexOf(g), v = sq.sort === "avg" ? g.avg || 0 : sq.sort === "max" ? g.max || 0 : sq.sort === "execs" ? g.execs : g.total;
+    var gi = C.groups.indexOf(g), v = metric(g);
     var bad = g.avg !== null && g.avg >= C.slow, wf = sqWfFor(g);
     return '<details class="pf-q' + (bad ? ' bad' : '') + '"' + (sq.open[g.key] ? ' open' : '') + ' data-key="' + laAttr(g.key) + '"><summary>' +
       '<span class="pf-rank">' + (i + 1) + '</span>' +
@@ -13361,7 +13344,7 @@ function sqRenderList() {
       '<span class="pf-qnum"><span class="pf-meter"><i style="width:' + Math.max(2, v / maxT * 100).toFixed(1) + '%"></i></span>' +
         '<span><b>' + sqSec(g.total) + '</b> total' + (C.total ? ' · ' + Math.round(g.share * 100) + '%' : '') + '</span><span>' + g.execs.toLocaleString() + ' run' + (g.execs === 1 ? '' : 's') + ' · ' + sqSec(g.avg) + ' each' + (g.max !== null && g.avg !== null && g.max > g.avg * 1.2 ? ' · worst ' + sqSec(g.max) : '') + '</span></span></summary>' +
       '<div class="pf-qbody"><pre class="pf-sqlfull">' + (g.text ? g.text.split("\n").map(function(l) { return laMask(ttSqlHl(l)); }).join("\n") : '') + '</pre>' +
-        '<div class="la-kv">' + [["Rows", g.rows], ["Buffer gets", g.gets], ["Disk reads", g.reads]].filter(function(x) { return x[1] !== null; }).map(function(x) { return '<span>' + x[0] + ' <b>' + Math.round(x[1]).toLocaleString() + '</b></span>'; }).join("") +
+        '<div class="la-kv">' + [["Rows", g.rows], ["Buffer gets", g.gets], ["Disk reads", g.reads]].filter(function(x) { return x[1] !== null; }).map(function(x) { return '<span>' + x[0] + ' <b>' + Math.round(x[1]).toLocaleString() + '</b>' + (g.execs > 1 ? ' <span class="la-hint">(' + Math.round(x[1] / g.execs).toLocaleString() + ' per run)</span>' : '') + '</span>'; }).join("") +
           (g.cpu !== null ? '<span>CPU <b>' + sqSec(g.cpu) + '</b></span>' : '') + (Object.keys(g.users).length ? '<span>Users <b>' + laEsc(laTopKeys(g.users, 3).join(", ")) + '</b></span>' : '') + (Object.keys(g.modules).length ? '<span>Modules <b>' + laEsc(laTopKeys(g.modules, 3).join(", ")) + '</b></span>' : '') +
           (g.first ? '<span>Seen <b>' + laEsc(g.first) + (g.last && g.last !== g.first ? ' → ' + laEsc(g.last) : '') + '</b></span>' : '') + '<span>Rows in report <b>' + g.rowsN + '</b></span></div>' +
         (wf.length ? '<p class="la-hint">Same table in Queries by workflow: ' + wf.map(function(w) { return laEsc(w); }).join("; ") + '</p>' : '') +
@@ -13387,28 +13370,29 @@ function sqClick(e) {
     writeClipboard("Slow query summary\n" + sqFindings(C).map(function(x) { return "- " + laPlain(x.s); }).join("\n") + "\n\nTop by " + { total: "total time", avg: "time per run", max: "worst run", execs: "runs" }[sq.sort] + ":\n" +
       top.map(function(g, i) { return (i + 1) + ". " + sqSec(g.total) + " total, " + g.execs + " runs, " + sqSec(g.avg) + " each" + (g.ids[0] ? " [" + g.ids[0] + "]" : "") + "\n   " + laMask(laTrunc((g.text || "").replace(/\s+/g, " "), 300)); }).join("\n"), function() { showToast("Summary copied"); });
   }
-  else if (a === "excel") sqExcel();
+  else if (a === "base-clear") { sq.baseFiles = []; sqRun(); }
 }
-function sqExcel() {
+function sqSheets() {
   var C = sq.cur, K = sq.cmp, H = function(arr) { return arr.map(function(x) { return { v: x, s: "head" }; }); }, r2 = function(v) { return v === null || v === undefined ? "" : Math.round(v * 100) / 100; };
   var sum = [[{ v: "Slow query report", s: "title" }], ["Made with Operate Help Book · " + laDate(Date.now()) + " " + laClock(Date.now())], [{ v: "Source: " + C.used.map(function(u) { return u.name; }).join(", "), s: "bold" }], ["Slow means " + C.slow + " s or more per run"],
     [C.groups.length.toLocaleString() + " different queries · " + C.execs.toLocaleString() + " runs · " + sqSec(C.total) + " in total (" + r2(C.total) + " s)"], [], H(["Finding"])];
   sqFindings(C).forEach(function(x) { sum.push([{ v: laPlain(x.s), s: x.lv === "ERROR" ? "red" : x.lv === "WARN" ? "amber" : "wrap" }]); });
   sum.push([]); sum.push(H(["Top 10 by total time", "Total (s)", "Share %", "Runs", "Per run (s)"]));
   C.groups.slice().sort(function(a, b) { return b.total - a.total; }).slice(0, 10).forEach(function(g) { sum.push([{ v: laMask(laTrunc((g.text || g.ids[0] || "").replace(/\s+/g, " "), 400)), s: "mono" }, { v: r2(g.total), s: "num" }, { v: Math.round(g.share * 1000) / 10, s: "num" }, { v: g.execs, s: "int" }, { v: r2(g.avg), s: g.avg >= C.slow ? "numRed" : "num" }]); });
-  var top = [H(["#", "SQL text", "SQL_ID", "Tables", "Total time (s)", "Share %", "Runs", "Per run (s)", "Worst run (s)", "Rows", "Buffer gets", "Gets per row", "Disk reads", "CPU (s)", "Users", "Modules", "First seen", "Last seen", "Flags", "Rows in report"])];
+  var top = [H(["#", "SQL text", "SQL_ID", "Tables", "Total time (s)", "Share %", "Runs", "Per run (s)", "Worst run (s)", "Rows", "Buffer gets", "Gets per row", "Disk reads", "CPU (s)", "Users", "Modules", "First seen", "Last seen", "Flags", "Rows in report", "Rows per run", "Gets per run", "Reads per run", "CPU per run (s)"])];
   C.groups.slice().sort(function(a, b) { return b.total - a.total; }).forEach(function(g, i) {
     var slow = g.avg !== null && g.avg >= C.slow, warn = g.flags.length > 0;
     top.push([i + 1, { v: laMask(g.text), s: "mono" }, g.ids.join(", "), g.tables.join(", "), { v: r2(g.total), s: g.share >= 0.2 ? "numRed" : "num" }, { v: Math.round(g.share * 1000) / 10, s: "num" }, { v: g.execs, s: g.execs >= 1000 ? "intAmber" : "int" },
       { v: r2(g.avg), s: slow ? "numRed" : "num" }, { v: r2(g.max), s: g.max !== null && g.max >= C.slow ? "numAmber" : "num" }, g.rows !== null ? { v: Math.round(g.rows), s: "int" } : "", g.gets !== null ? { v: Math.round(g.gets), s: "int" } : "",
       g.gets !== null && g.rows !== null ? { v: Math.round(g.gets / Math.max(1, g.rows)), s: g.gets / Math.max(1, g.rows) > 10000 ? "intAmber" : "int" } : "", g.reads !== null ? { v: Math.round(g.reads), s: "int" } : "", g.cpu !== null ? { v: r2(g.cpu), s: "num" } : "",
-      laTopKeys(g.users, 5).join(", "), laTopKeys(g.modules, 5).join(", "), g.first || "", g.last || "", { v: g.flags.map(function(f) { return f.t; }).join("; "), s: slow ? "red" : warn ? "amber" : "" }, g.rowsN]);
+      laTopKeys(g.users, 5).join(", "), laTopKeys(g.modules, 5).join(", "), g.first || "", g.last || "", { v: g.flags.map(function(f) { return f.t; }).join("; "), s: slow ? "red" : warn ? "amber" : "" }, g.rowsN,
+      g.rows !== null && g.execs ? { v: r2(g.rows / g.execs), s: "num" } : "", g.gets !== null && g.execs ? { v: Math.round(g.gets / g.execs), s: "int" } : "", g.reads !== null && g.execs ? { v: Math.round(g.reads / g.execs), s: "int" } : "", g.cpu !== null && g.execs ? { v: r2(g.cpu / g.execs), s: "num" } : ""]);
   });
   var all = [H(["Source", "Row", "SQL_ID", "SQL text", "Runs", "Elapsed total (s)", "Per run (s)", "Worst (s)", "Rows", "Buffer gets", "Disk reads", "CPU (s)", "User", "Module", "Time", "Status", "Operation"])];
   C.rows.forEach(function(r) { all.push([r.src, r.row, r.id, { v: laMask(r.text), s: "mono" }, { v: r.execs, s: "int" }, { v: r2(r.total), s: "num" }, { v: r2(r.per), s: r.per !== null && r.per >= C.slow ? "numRed" : "num" }, { v: r2(r.max), s: "num" }, r.rows !== null ? r.rows : "", r.gets !== null ? r.gets : "", r.reads !== null ? r.reads : "", r.cpu !== null ? { v: r2(r.cpu), s: "num" } : "", r.user, r.module, r.when, r.status, r.op]); });
   var tb = [H(["Table", "Total time (s)", "Share %", "Runs", "Queries"])];
   C.byTable.forEach(function(b) { tb.push([b.k, { v: r2(b.total), s: "num" }, { v: C.total ? Math.round(b.total / C.total * 1000) / 10 : 0, s: "num" }, { v: b.execs, s: "int" }, b.q]); });
-  var sheets = [{ name: "Summary", rows: sum, cols: [90, 14, 10, 10, 12] }, { name: "Top queries", rows: top, cols: [5, 80, 16, 30, 13, 9, 10, 11, 12, 11, 13, 11, 11, 9, 20, 20, 18, 18, 40, 9], freeze: 1, filter: true },
+  var sheets = [{ name: "Summary", rows: sum, cols: [90, 14, 10, 10, 12] }, { name: "Top queries", rows: top, cols: [5, 80, 16, 30, 13, 9, 10, 11, 12, 11, 13, 11, 11, 9, 20, 20, 18, 18, 40, 9, 11, 12, 12, 13], freeze: 1, filter: true },
     { name: "All rows", rows: all, cols: [22, 6, 16, 70, 9, 13, 11, 10, 10, 12, 11, 9, 16, 18, 18, 12, 18], freeze: 1, filter: true }, { name: "By table", rows: tb, cols: [36, 14, 10, 10, 10], freeze: 1, filter: true }];
   if (C.byUser.length) { var bu = [H(["User / module", "Total time (s)", "Share %", "Runs", "Queries"])]; C.byUser.forEach(function(b) { bu.push([b.k, { v: r2(b.total), s: "num" }, { v: C.total ? Math.round(b.total / C.total * 1000) / 10 : 0, s: "num" }, { v: b.execs, s: "int" }, b.q]); }); sheets.push({ name: "By user", rows: bu, cols: [36, 14, 10, 10, 10], freeze: 1, filter: true }); }
   if (K) {
@@ -13419,8 +13403,505 @@ function sqExcel() {
     K.gone.forEach(function(x) { cm.push([{ v: "Gone", s: "green" }, { v: laMask(x.b.text), s: "mono" }, x.b.ids.join(", "), { v: r2(x.b.avg), s: "num" }, "", "", ""]); });
     sheets.push({ name: "Compare", rows: cm, cols: [10, 80, 16, 14, 14, 13, 10], freeze: 1, filter: true });
   }
-  xwBook(sheets).then(function(blob) { var name = "slow-query-report-" + xwStamp() + ".xlsx"; dsDownloadBlob(blob, name); showToast("Saved " + name + (logState.mask ? " (masked)" : "")); });
+  return sheets;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Log Analyser: one upload for everything, one report
+   Every file dropped is recognised by its content: a log, a Java thread dump
+   (HotSpot or IBM javacore, also inside a Console.log), or a slow-query report
+   (Excel, CSV, AWR HTML, SQL*Plus, pasted grid). Zip and .gz are opened.
+   The results are one report: overview with status and top findings (each with
+   a recommended action), then Logs / Thread dumps / Slow queries sections,
+   and one Excel incident report.
+   ═══════════════════════════════════════════════════════════════════════ */
+var RP_KEY = "ohb-rp";
+var rp = { files: [], raw: [], meta: { ticket: "", env: "PROD", app: "", by: "" }, maskReport: true };
+try { var rpSaved = JSON.parse(localStorage.getItem(RP_KEY) || "null"); if (rpSaved) { rp.meta = Object.assign(rp.meta, rpSaved.meta || {}); if (rpSaved.maskReport === false) rp.maskReport = false; } } catch (e) {}
+function rpSave() { try { localStorage.setItem(RP_KEY, JSON.stringify({ meta: rp.meta, maskReport: rp.maskReport })); } catch (e) {} }
+var RP_KIND = { log: "Log", dump: "Thread dump", sql: "Slow-query report", skip: "Not used" };
+
+/* open zip / gz, read every file as bytes */
+async function rpExpand(list) {
+  var out = [], files = Array.prototype.filter.call(list || [], function(f) { return f && !ohbMacJunk(f); });
+  for (var i = 0; i < files.length && out.length < 60; i++) {
+    var f = files[i], bytes;
+    try { bytes = new Uint8Array(await f.arrayBuffer()); } catch (e) { out.push({ name: f.name, size: f.size || 0, err: "could not be read (is it open in another program?)" }); continue; }
+    await rpExpandOne({ name: f.fsPath || f.webkitRelativePath || f.name, short: f.name, bytes: bytes, size: bytes.length, modified: f.lastModified }, out, 0);
+  }
+  return out;
+}
+async function rpExpandOne(f, out, depth) {
+  var b = f.bytes, ext = ((f.short.match(/\.([^.]+)$/) || [, ""])[1] || "").toLowerCase();
+  if (b[0] === 0x1F && b[1] === 0x8B) {
+    try { var d = await dsStream(b, new DecompressionStream("gzip")); return rpExpandOne({ name: f.name.replace(/\.gz$/i, ""), short: f.short.replace(/\.gz$/i, ""), bytes: d, size: d.length, modified: f.modified, from: f.short }, out, depth + 1); }
+    catch (e) { out.push({ name: f.short, size: f.size, err: "is a .gz file this browser can't open. Unzip it first, or use Chrome / Edge / Safari 16.4+." }); return; }
+  }
+  var office = /^(xlsx|xlsm|xlsb|xltx|ods|numbers|docx|pptx|jar|war|ear)$/.test(ext);
+  if (b[0] === 0x50 && b[1] === 0x4B && !office && depth < 2) {
+    var entries;
+    try { entries = await dsUnzip(b); } catch (e) { out.push({ name: f.short, size: f.size, err: "is a zip file that could not be opened: " + e.message }); return; }
+    var names = entries.map(function(x) { return x.name; });
+    if (names.some(function(n) { return /^xl\/workbook\.xml$|^content\.xml$|^Index\/Document\.iwa$/.test(n); })) { out.push(f); return; }
+    var n0 = out.length;
+    for (var k = 0; k < entries.length && out.length < 60; k++) {
+      var en = entries[k], base = en.name.split("/").pop();
+      if (/\/$/.test(en.name) || !en.bytes || !en.bytes.length || ohbMacJunk({ name: base, fsPath: en.name })) continue;
+      await rpExpandOne({ name: f.short + " › " + en.name, short: base, bytes: en.bytes, size: en.bytes.length, modified: f.modified, from: f.short }, out, depth + 1);
+    }
+    if (out.length === n0) out.push({ name: f.short, size: f.size, err: "is a zip file with nothing inside that can be read" });
+    return;
+  }
+  out.push(f);
+}
+function rpDecode(b) {
+  var t = laDecode(b.buffer.byteLength === b.length ? b.buffer : b.slice().buffer);
+  return t.slice(0, 8000).indexOf("\u0000") > -1 ? null : t;
+}
+var RP_DUMP_HEAD = /^\s*(?:.*\[stdout\]\s*(?:\([^)]*\)\s*)?)?"[^"\n]+"[^\n]*\b(?:tid|nid)=/gm;
+function rpIsDump(t) {
+  if (/^.*Full thread dump/m.test(t) || /^3XMTHREADINFO/m.test(t) || /^0SECTION\s+THREADS/m.test(t)) return true;
+  var m = t.slice(0, 2000000).match(RP_DUMP_HEAD);
+  return !!m && m.length >= 3;
+}
+/* is this a log too (a Console.log with a dump inside), or only a dump? */
+function rpDumpAlsoLog(t) {
+  var lines = t.split(/\r?\n/), inDump = 0, other = 0;
+  for (var i = 0; i < lines.length && i < 200000; i++) {
+    var l = lines[i];
+    if (/Full thread dump|^\s*"[^"]+".*\b(tid|nid)=|^\s+at |^\s+java\.lang\.Thread\.State|^\s+- (locked|waiting|parking)|^\s*$|^JNI global|^\s*Locked ownable|^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\s*$|^[0-9][A-Z]{2,}/.test(l)) inDump++;
+    else if (laTs(l, { fmt: 0, base: Date.now(), dayFirst: true })) other++;
+  }
+  return other >= 20;
+}
+function rpClassify(f) {
+  if (f.err) return { kind: "skip", note: f.err };
+  var b = f.bytes, ext = ((f.short.match(/\.([^.]+)$/) || [, ""])[1] || "").toLowerCase(), zip = b[0] === 0x50 && b[1] === 0x4B, ole = b[0] === 0xD0 && b[1] === 0xCF;
+  if (/^(hprof|phd|dmp|core)$/.test(ext)) return { kind: "skip", note: "is a heap / core dump. These are too big for a browser; open it with Eclipse MAT or IBM HeapAnalyzer. For a hang, take a thread dump instead (jstack or kill -3)." };
+  if (/^(png|jpe?g|gif|bmp|webp|heic|pdf)$/.test(ext)) return { kind: "skip", note: "is a picture / PDF, not text. Load the log or report file itself." };
+  if (/^(docx|pptx|doc|ppt)$/.test(ext)) return { kind: "skip", note: "is a Word / PowerPoint file. Load the log, dump or report itself." };
+  if (zip || ole || /^(xlsx|xlsm|xls|xlsb|ods|numbers)$/.test(ext)) {
+    var tabs;
+    try { tabs = sqTables(f.short, b); } catch (e) { return { kind: "skip", note: "is a spreadsheet that could not be read: " + e.message }; }
+    var names = tabs.map(function(t) { return t.name.split(" · ").pop(); });
+    if (names.indexOf("Findings") > -1 && names.indexOf("Cover") > -1) return { kind: "skip", note: "is a report made by this page (Operate Help Book). Open it in Excel; to analyse again, load the original logs, dumps or query reports." };
+    var only = names.indexOf("All rows") > -1 ? "All rows" : names.indexOf("SQL rows") > -1 ? "SQL rows" : "";
+    var ok = tabs.filter(function(t) { return (!only || t.name.split(" · ").pop() === only) && sqDetect(t); });
+    if (ok.length) return { kind: "sql", only: only, note: ok.length + " table" + (ok.length > 1 ? "s" : "") + " with queries" };
+    if (names.indexOf("Threads") > -1 && names.indexOf("Stacks") > -1) return { kind: "skip", note: "is a thread dump report made by this page. Open it in Excel; to analyse again, load the original dump files." };
+    return { kind: "skip", note: "is a spreadsheet without query columns. A slow-query report needs the SQL text or SQL_ID and a time column (elapsed, duration …)." };
+  }
+  var text = rpDecode(b);
+  if (text === null) return { kind: "skip", note: "is not a text file." };
+  if (!text.trim()) return { kind: "skip", note: "is empty." };
+  if (rpIsDump(text)) return { kind: "dump", text: text, alsoLog: rpDumpAlsoLog(text) };
+  if (/<table/i.test(text.slice(0, 400000)) && /<html|<body|<table/i.test(text.slice(0, 3000))) {
+    try { var ht = sqTables(f.short, null, text).filter(sqDetect); if (ht.length) return { kind: "sql", text: text, note: "AWR / HTML table" }; } catch (e) {}
+    return { kind: "skip", note: "is a web page without a query table. For AWR, save the HTML report and load that." };
+  }
+  if (/^(csv|tsv|lst|txt|out|sql)$/.test(ext) || /\t/.test(text.slice(0, 2000))) {
+    try { var tt = sqTables(f.short, null, text).filter(sqDetect); if (tt.length) return { kind: "sql", text: text }; } catch (e) {}
+  }
+  return { kind: "log", text: text };
+}
+/* entry point for files chosen, dropped or pasted */
+function handleLogFiles(list, onDone, append) {
+  var arr = Array.prototype.slice.call(list || []);
+  if (!arr.length) return;
+  logDropZone.classList.add("ds-loading");
+  var prog = document.getElementById("rpProg"); if (prog) prog.textContent = "Reading " + arr.length + " file" + (arr.length > 1 ? "s" : "") + "…";
+  rpExpand(arr).then(function(exp) {
+    if (append) exp = rp.raw.concat(exp.filter(function(x) { return !rp.raw.some(function(y) { return y.name === x.name && y.size === x.size; }); }));
+    if (exp.length > 40) { showToast("Up to 40 files at a time; the first 40 were used"); exp = exp.slice(0, 40); }
+    rp.raw = exp;
+    setTimeout(function() { rpAnalyse(exp, onDone); }, 20);
+  });
+}
+function rpAnalyse(exp, onDone) {
+  var logs = [], dumps = [], sqls = [], files = [];
+  exp.forEach(function(f) {
+    var c = rpClassify(f), rec = { name: f.name, size: f.size || 0, kind: c.kind, note: c.note || "" };
+    if (c.kind === "log") logs.push({ name: f.short, size: f.size, modified: f.modified, text: laPrep(c.text) });
+    else if (c.kind === "dump") { dumps.push({ name: f.short, text: c.text, modified: f.modified }); if (c.alsoLog) { rec.note = "also read as a log"; logs.push({ name: f.short, size: f.size, modified: f.modified, text: laPrep(c.text) }); } }
+    else if (c.kind === "sql") sqls.push(c.text !== undefined ? { name: f.short, text: c.text } : { name: f.short, bytes: f.bytes, only: c.only });
+    files.push(rec);
+  });
+  logDropZone.classList.remove("ds-loading");
+  var prog = document.getElementById("rpProg"); if (prog) prog.textContent = "";
+  rp.files = files;
+  if (!logs.length && !dumps.length && !sqls.length) {
+    var bad = files.filter(function(x) { return x.kind === "skip"; });
+    rpDropMsg(bad);
+    return;
+  }
+  rpDropMsg([]);
+  var mask = logState.mask;
+  logState = { query: searchInput.value.trim(), level: "all", service: "", group: "", range: null, tab: "", rawLimit: 500, mask: mask, caseId: "", kb: "", api: "" };
+  if (logs.length) {
+    try { logSrc = { files: logs, P: laParseFiles(logs) }; logA = laAnalyse(logSrc.P); laRemember(true); }
+    catch (e) { logA = null; logSrc = null; files.forEach(function(x) { if (x.kind === "log") { x.kind = "skip"; x.note = "could not be analysed: " + e.message; } }); }
+  } else { logA = null; logSrc = null; }
+  td.files = dumps; td.res = null;
+  if (dumps.length) tdCompute();
+  sq.files = sqls; sq.cur = null; sq.cmp = null;
+  if (sqls.length) sqCompute();
+  rpRender();
+  if (onDone) onDone();
+}
+function rpDropMsg(bad) {
+  var box = document.getElementById("rpDropMsg");
+  if (!box) return;
+  box.hidden = !bad.length;
+  box.innerHTML = bad.length ? '<b>Nothing could be analysed.</b><ul>' + bad.map(function(x) { return '<li><b>' + escapeHtml(x.name) + '</b> ' + escapeHtml(x.note) + '</li>'; }).join("") + '</ul>' : "";
+}
+function rpRender() {
+  logResults.innerHTML = '<div class="la-wrap rp-wrap"><div id="rpTop"></div></div><div id="rpLogs"></div><div id="rpTd" class="la-wrap"></div><div id="rpSq" class="la-wrap"></div>';
+  logResults.style.display = "block";
+  logDropZone.style.display = "none";
+  rpUnder(false);
+  document.getElementById("logHistBox").innerHTML = "";
+  if (logA) laRender();
+  if (td.res) { document.getElementById("rpTd").innerHTML = '<h2 class="rp-sec-h" id="rp-threads">Thread dumps</h2><div id="tdOut" class="pf-out"></div>'; tdRender(); }
+  if (sq.cur) { document.getElementById("rpSq").innerHTML = '<h2 class="rp-sec-h" id="rp-sql">Slow queries</h2><div id="sqOut" class="pf-out"></div>'; sqRender(); }
+  rpTopRefresh();
+}
+function rpUnder(show) {
+  var u = document.querySelector(".rp-under"); if (u) u.hidden = !show;
+  document.querySelector("main .content").classList.toggle("is-wide", !show && currentSection === "log");
+}
+function rpTopRefresh() { var t = document.getElementById("rpTop"); if (t) t.innerHTML = rpOverviewHtml(); }
+
+/* ── status, period, findings ── */
+var RP_SEV = ["Critical", "High", "Medium", "Low"];
+var RP_SEV_CLS = { Critical: "crit", High: "high", Medium: "med", Low: "low" };
+function rpSevOf(lv) { return lv === "FATAL" ? "Critical" : lv === "ERROR" ? "High" : lv === "WARN" ? "Medium" : "Low"; }
+function rpFindings() {
+  var F = [];
+  function add(sev, area, finding, evidence, impact, action, link) { F.push({ sev: sev, area: area, finding: finding, evidence: evidence || "", impact: impact || "", action: action || "", link: link || "" }); }
+  /* logs */
+  var A = logA;
+  if (A) {
+    A.kb.slice(0, 6).forEach(function(k) {
+      add(rpSevOf(k.s), "Logs", k.t + " (" + k.count + "×)", (k.first !== null ? laWhen(k.first) + (k.last > k.first ? " to " + laWhen(k.last) : "") : "") + (Object.keys(k.cs).length ? " · " + Object.keys(k.cs).length + " case(s)" : "") + (k.items.length ? " · " + laLineWord(A.entries[k.items[0]]) : ""), k.m, k.k, "rp-logs");
+    });
+    var kbKeys = {}; A.kb.forEach(function(k) { kbKeys[k.key] = 1; });
+    var seenErr = [];
+    A.groups.filter(function(g) { return LA_RANK[g.level] <= 1 && !Object.keys(g.kb).some(function(k) { return kbKeys[k]; }); }).filter(function(g) {
+      /* the same failure logged twice (same applications, within 2 s): keep one */
+      var cs = Object.keys(g.cs).sort().join(",");
+      var dup = seenErr.some(function(x) { return x.cs === cs && g.first !== null && x.first !== null && Math.abs(g.first - x.first) <= 2000 && x.count === g.count; });
+      seenErr.push({ cs: cs, first: g.first, count: g.count });
+      return !dup;
+    }).slice(0, 4).forEach(function(g) {
+      var e = A.entries[g.items[0]], root = laTopKeys(g.root, 1)[0];
+      add(g.level === "FATAL" ? "Critical" : "High", "Logs", laTrunc(g.sig, 160) + " (" + g.count + "×)", (g.first !== null ? laWhen(g.first) + (g.last > g.first ? " to " + laWhen(g.last) : "") : "") + " · " + laLineWord(e) + (root ? " · root cause: " + laTrunc(root, 120) : ""),
+        Object.keys(g.cs).length ? Object.keys(g.cs).length + " application(s) affected" : "", root ? "Fix the root cause shown in the stack trace (" + laTrunc(root, 80) + "); open the issue in the Logs section for the full trace." : "Open the issue in the Logs section, read the stack trace and the lines around it; check the service named in the message.", "rp-logs");
+    });
+    if (A.empties && A.empties.total) {
+      var eg = A.empties.groups[0];
+      add("Medium", "Logs / data", A.empties.total + " database quer" + (A.empties.total > 1 ? "ies" : "y") + " returned no rows", "Most often: " + laTrunc(eg.sql || eg.text, 140) + " (" + eg.count + "×)" + (eg.table ? ", table " + eg.table : ""), "Missing data makes the next step fail or a screen blank for those applications.", "Run the copied query for an affected application. If the row is missing, the data needs to be created or synced (check the upstream step / interface) before retrying.", "rp-logs");
+    }
+    var ce = A.cases.filter(function(c) { return c.err; });
+    if (ce.length) add("High", "Logs / applications", ce.length + " application" + (ce.length > 1 ? "s" : "") + " with errors", ce.slice(0, 5).map(function(c) { return c.id + " (" + c.err + ")"; }).join(", "), "These customers' applications could not move on.", "Open Application journey for each to see where it stopped; use Ticket note for the update.", "rp-logs");
+    A.insights.forEach(function(x) {
+      if (/No log lines for|Start\/stop activity/.test(x.s)) add("Medium", "Logs", laPlain(x.s), "", "", /No log lines/.test(x.s) ? "Check whether the service was down, hung or stopped logging in that window (monitoring, restarts, disk full)." : "Confirm the restart was planned; if not, check why the service stopped (memory, crash, deployment).", "rp-logs");
+    });
+  }
+  /* threads */
+  var R = td.res;
+  if (R) {
+    var last = R.dumps[R.dumps.length - 1];
+    tdDeadlocks(R).forEach(function(x) {
+      add("Critical", "Threads", "Deadlock: " + x.c.map(function(t) { return t.name; }).join(" ↔ "), x.c.map(function(t) { return t.name + " at " + (t.ownFrame || t.top); }).join("; ") + (R.dumps.length > 1 ? " · in dump " + x.dumps.join(", ") : ""), "These threads (and every request needing the same locks) are blocked until the JVM restarts.", "Restart the affected node to recover. Raise a defect with the stacks: the two code paths take the same locks in opposite order.", "rp-threads");
+    });
+    last.pools.filter(function(p) { return p.n >= 5; }).forEach(function(p) {
+      var busy = p.n - (p.doing.idle || 0) - (p.doing.jvm || 0), pc = busy / p.n;
+      if (pc >= 0.9) { var why = Object.keys(p.doing).filter(function(k) { return k !== "idle" && k !== "jvm"; }).sort(function(a, b) { return p.doing[b] - p.doing[a]; })[0]; add("High", "Threads", "Pool " + p.name + " is full: " + busy + " of " + p.n + " threads busy", "Most are: " + (TD_DOING[why] || "").toLowerCase() + " (" + (p.doing[why] || 0) + ")", "New requests queue or time out; users see slowness or errors.", "Fix what the threads are waiting for (below) before raising the pool size; a bigger pool only moves the queue to the database or the other system.", "rp-threads"); }
+    });
+    var dbN = last.threads.filter(function(t) { return t.doing === "db"; }).length;
+    if (dbN >= 3) { var dbOwn = {}; last.threads.forEach(function(t) { if (t.doing === "db" && t.ownFrame) dbOwn[t.ownFrame] = (dbOwn[t.ownFrame] || 0) + 1; }); var topDb = laTopKeys(dbOwn, 1)[0];
+      add(dbN >= 10 ? "High" : "Medium", "Threads / database", dbN + " threads waiting on the database", topDb ? "Most from " + topDb + " (" + dbOwn[topDb] + ")" : "", "Requests are slow because the database answers slowly or sessions are blocked.", "At the same time, check Slow queries / AWR top SQL and blocking sessions (v$session where blocking_session is not null). Tune the top query (execution plan, indexes).", "rp-threads"); }
+    var netN = last.threads.filter(function(t) { return t.doing === "net"; }).length;
+    if (netN >= 3) add(netN >= 10 ? "High" : "Medium", "Threads / integration", netN + " threads waiting on another system", "", "A slow or down downstream service is holding request threads.", "Check the downstream service health; make sure connect and read timeouts are set so threads are not held for ever.", "rp-threads");
+    if (last.chains.length && last.chains[0].waiters.length >= 2) { var c = last.chains[0]; add(c.waiters.length >= 5 ? "High" : "Medium", "Threads / locks", c.waiters.length + " threads waiting for one lock (" + c.cls + ")", c.holder ? "Held by " + c.holder.name + " at " + (c.holder.ownFrame || c.holder.top) : "Holder not in the dump", "Requests are serialised behind one thread.", "Reduce the work done while holding this lock (no I/O or DB calls inside synchronized code); check why the holder is slow.", "rp-threads"); }
+    if (R.stuck.length) { var s0 = R.stuck[0]; add("High", "Threads", R.stuck.length + " thread" + (R.stuck.length > 1 ? "s" : "") + " stuck on the same line in every dump", s0.t.name + " at " + (s0.t.ownFrame || s0.t.top) + (s0.ms ? " for " + laDur(s0.ms) + "+" : ""), "Those requests are not progressing.", "Check what the line waits for (database, other system, lock). If it is a loop, raise a defect with the stack.", "rp-threads"); }
+    if (R.hot && R.hot.length) { var h0 = R.hot[0]; add("Medium", "Threads / CPU", h0.t.name + " used " + (h0.cpu / 1000).toFixed(1) + " s of CPU between dumps", "at " + (h0.t.ownFrame || h0.t.top), "High CPU from one thread slows everything on the server.", "If the same line shows in every dump, look for a loop or very large data being processed there.", "rp-threads"); }
+  }
+  /* SQL */
+  var C = sq.cur;
+  if (C && C.groups.length) {
+    var byT = C.groups.slice().sort(function(a, b) { return b.total - a.total; });
+    var g0 = byT[0];
+    if (g0 && g0.total && g0.share >= 0.2) add(g0.share >= 0.4 ? "High" : "Medium", "Database", "One query takes " + Math.round(g0.share * 100) + "% of all database time", laTrunc(g0.text || g0.ids[0], 160) + " · " + sqSec(g0.total) + " in " + g0.execs.toLocaleString() + " runs" + (g0.ids[0] ? " · SQL_ID " + g0.ids[0] : ""), "Tuning this one query gives the biggest gain.", g0.execs >= 1000 && (g0.avg || 0) < 0.5 ? "It is fast but called very often: cache the result or call it once per request / batch instead of in a loop." : "Check its execution plan (dbms_xplan.display_cursor with the SQL_ID): look for full scans and missing indexes on the WHERE columns.", "rp-sql");
+    C.groups.filter(function(g) { return g.avg !== null && g.avg >= C.slow; }).sort(function(a, b) { return b.avg - a.avg; }).slice(0, 3).forEach(function(g) {
+      var scan = g.flags.filter(function(f) { return f.k === "scan" || f.k === "star" || f.k === "reads"; }).map(function(f) { return f.t; });
+      add(g.avg >= C.slow * 5 ? "High" : "Medium", "Database", "Slow query: " + sqSec(g.avg) + " per run", laTrunc(g.text || g.ids[0], 160) + (g.ids[0] ? " · SQL_ID " + g.ids[0] : "") + (scan.length ? " · " + scan.join("; ") : ""), "Every screen or batch step using it waits that long.", scan.length ? "Fix the access path: " + scan.join("; ") + ". Then check the plan with dbms_xplan." : "Check the execution plan and statistics (dbms_xplan, dba_tab_statistics); compare with a period when it was fast.", "rp-sql");
+    });
+    var K = sq.cmp;
+    if (K && (K.worse.length || K.newQ.length)) add("High", "Database", (K.worse.length ? K.worse.length + " quer" + (K.worse.length > 1 ? "ies" : "y") + " slower" : "") + (K.worse.length && K.newQ.length ? ", " : "") + (K.newQ.length ? K.newQ.length + " new slow" : "") + " than the earlier report", (K.worse[0] ? laTrunc(K.worse[0].g.text, 120) + ": " + sqSec(K.worse[0].b.avg) + " → " + sqSec(K.worse[0].g.avg) : laTrunc(K.newQ[0].g.text, 120)), "A change (release, data growth, statistics, plan) made these slower.", "Compare the execution plans before / after (plan hash value); check statistics gathering; a SQL plan baseline can pin the good plan.", "rp-sql");
+  }
+  var rank = { Critical: 0, High: 1, Medium: 2, Low: 3 };
+  F.sort(function(a, b) { return rank[a.sev] - rank[b.sev]; });
+  F.forEach(function(f, i) { f.id = "F-" + String(i + 1).padStart(2, "0"); });
+  return F;
+}
+function rpSevCounts(F) { var c = {}; F.forEach(function(f) { c[f.sev] = (c[f.sev] || 0) + 1; }); return RP_SEV.filter(function(s) { return c[s]; }).map(function(s) { return c[s] + " " + s.toLowerCase(); }).join(", "); }
+function rpStatus(F) {
+  if (F.some(function(f) { return f.sev === "Critical"; })) return { cls: "red", t: "Red", d: "Critical problems found" };
+  if (F.some(function(f) { return f.sev === "High"; })) return { cls: "red", t: "Red", d: "Serious problems found" };
+  if (F.some(function(f) { return f.sev === "Medium"; })) return { cls: "amber", t: "Amber", d: "Problems to look at" };
+  return { cls: "green", t: "Green", d: "No significant problems found" };
+}
+function rpPeriod() {
+  var lo = null, hi = null;
+  function take(ts) { if (ts === null || ts === undefined || isNaN(ts)) return; if (lo === null || ts < lo) lo = ts; if (hi === null || ts > hi) hi = ts; }
+  if (logA) { take(logA.tsMin); take(logA.tsMax); }
+  if (td.res) td.res.dumps.forEach(function(d) { take(d.ts); });
+  return lo === null ? null : { from: lo, to: hi };
+}
+function rpMetricGroups() {
+  var G = [];
+  if (logA) { var C = logA.counts; G.push({ k: "Logs", items: [[logA.entries.length, "entries"], [C.FATAL + C.ERROR, "errors", C.FATAL + C.ERROR ? "bad" : ""], [C.WARN, "warnings", C.WARN ? "warn" : ""]].concat(logA.cases.length ? [[logA.cases.length, "applications"]] : []).concat(logA.empties && logA.empties.total ? [[logA.empties.total, "queries with no rows", "warn"]] : []) }); }
+  if (td.res) { var l = td.res.dumps[td.res.dumps.length - 1], dl = tdDeadlocks(td.res).length; G.push({ k: "Threads", items: [[td.res.dumps.length, "dump" + (td.res.dumps.length > 1 ? "s" : "")], [l.threads.length, "threads"], [l.busy, "busy"], [dl, "deadlock" + (dl === 1 ? "" : "s"), dl ? "bad" : ""]].concat(td.res.stuck.length ? [[td.res.stuck.length, "stuck", "bad"]] : []) }); }
+  if (sq.cur) { var sl = sq.cur.groups.filter(function(g) { return g.avg !== null && g.avg >= sq.cur.slow; }).length; G.push({ k: "Database", items: [[sq.cur.groups.length, "queries"], [sq.cur.execs, "runs"], [sqSec(sq.cur.total), "in total"], [sl, "slow (≥ " + sq.cur.slow + " s a run)", sl ? "bad" : ""]] }); }
+  return G;
+}
+function rpMetrics() {
+  var M = [];
+  if (logA) { var C = logA.counts; M.push(["Log entries", logA.entries.length]); M.push(["Errors", C.FATAL + C.ERROR]); M.push(["Warnings", C.WARN]); if (logA.cases.length) M.push(["Applications in the logs", logA.cases.length]); if (logA.empties && logA.empties.total) M.push(["Queries with no rows", logA.empties.total]); }
+  if (td.res) { var l = td.res.dumps[td.res.dumps.length - 1]; M.push(["Thread dumps", td.res.dumps.length]); M.push(["Threads (last dump)", l.threads.length]); M.push(["Busy threads", l.busy]); M.push(["Deadlocks", tdDeadlocks(td.res).length]); }
+  if (sq.cur) { M.push(["Different queries", sq.cur.groups.length]); M.push(["Query runs", sq.cur.execs]); M.push(["Database time", sqSec(sq.cur.total)]); M.push(["Slow queries (≥ " + sq.cur.slow + " s a run)", sq.cur.groups.filter(function(g) { return g.avg !== null && g.avg >= sq.cur.slow; }).length]); }
+  return M;
+}
+function rpOverviewHtml() {
+  var F = rpFindings(), S = rpStatus(F), P = rpPeriod(), M = rpMetrics(), m = rp.meta;
+  var kinds = {}; rp.files.forEach(function(f) { kinds[f.kind] = (kinds[f.kind] || 0) + 1; });
+  var jumps = [];
+  if (logA) jumps.push(['rp-logs', 'Logs']);
+  if (td.res) jumps.push(['rp-threads', 'Thread dumps']);
+  if (sq.cur) jumps.push(['rp-sql', 'Slow queries']);
+  var h = '<section class="la-card rp-over" aria-label="Overview">' +
+    '<div class="rp-over-top"><div class="rp-status rp-' + S.cls + '" role="status"><span class="rp-dot" aria-hidden="true"></span><b>' + S.t + '</b><span>' + S.d + '</span></div>' +
+      '<div class="rp-over-main"><div class="la-eyebrow">' + (function() { var u = rp.files.filter(function(f) { return f.kind !== "skip"; }).length; return "Analysis of " + u + (u < rp.files.length ? " of " + rp.files.length : "") + " file" + (rp.files.length === 1 ? "" : "s"); })() + '</div>' +
+      '<div class="rp-period">' + (P ? laDate(P.from) + ', ' + laClock(P.from) + ' to ' + (laDate(P.to) !== laDate(P.from) ? laDate(P.to) + ', ' : '') + laClock(P.to) + ' <span class="la-hint">(' + laDur(P.to - P.from) + ')</span>' : 'Period not in the files') + '</div></div>' +
+      '<div class="rp-actions"><button class="la-btn tt-btn-main" data-act="rp-excel">' + LA_ICON.down + 'Download report (Excel)</button>' +
+        '<button class="la-btn" data-act="rp-copy">' + LA_ICON.copy + 'Copy summary</button>' +
+        '<button class="la-btn' + (logState.mask ? ' on' : '') + '" data-act="mask" aria-pressed="' + logState.mask + '" title="Hide card numbers, account numbers, PAN, Aadhaar, emails, phone numbers and secrets on screen and in copies">' + LA_ICON.shield + 'Mask on screen</button>' +
+        '<button class="la-btn" data-act="rp-add">' + LA_ICON.upload + 'Add files</button>' +
+        '<button class="la-btn" data-act="new-file">Start again</button></div></div>' +
+    '<div class="rp-files" aria-label="Files">' + rp.files.map(function(f) {
+      return '<span class="rp-file rp-k-' + f.kind + '" title="' + laAttr(f.name + (f.note ? " " + f.note : "")) + '"><b>' + escapeHtml(RP_KIND[f.kind]) + '</b> ' + escapeHtml(laTrunc(f.name, 46)) + (f.note && f.kind !== "skip" ? ' <span class="la-hint">· ' + escapeHtml(f.note) + '</span>' : '') + '</span>';
+    }).join("") + '</div>' +
+    (rp.files.some(function(f) { return f.kind === "skip"; }) ? '<ul class="rp-skipped">' + rp.files.filter(function(f) { return f.kind === "skip"; }).map(function(f) { return '<li><b>' + escapeHtml(f.name) + '</b> ' + escapeHtml(f.note) + '</li>'; }).join("") + '</ul>' : '') +
+    '<div class="rp-mgroups">' + rpMetricGroups().map(function(g) { return '<div class="rp-mg"><span class="lbl">' + g.k + '</span>' + g.items.map(function(x) { return '<span class="rp-mi' + (x[2] ? ' ' + x[2] : '') + '"><b>' + escapeHtml(typeof x[0] === "number" ? x[0].toLocaleString() : x[0]) + '</b> ' + escapeHtml(x[1]) + '</span>'; }).join("") + '</div>'; }).join("") + '</div>' +
+    '<h3 class="la-h rp-fh">Top findings <small>' + (F.length ? rpSevCounts(F) + ' · most serious first, each with what to do' : 'none') + '</small></h3>' +
+    (F.length ? '<ol class="rp-findings">' + F.map(function(f, fi) {
+      return (fi === 5 ? '</ol><details class="rp-more"><summary>Show all ' + F.length + ' findings</summary><ol class="rp-findings" start="6">' : '') + '<li class="rp-f rp-' + RP_SEV_CLS[f.sev] + '"><span class="rp-sev">' + f.sev + '</span><div class="rp-fbody"><div class="rp-ft"><span class="rp-area">' + escapeHtml(f.area) + '</span>' + laEsc(f.finding) + '</div>' +
+        (f.evidence ? '<div class="rp-ev">' + laEsc(f.evidence) + '</div>' : '') +
+        (f.action ? '<div class="rp-act"><b>What to do:</b> ' + laEsc(f.action) + '</div>' : '') + '</div>' +
+        (f.link ? '<a class="la-linkbtn rp-go" href="#' + f.link + '" data-act="rp-jump" data-k="' + f.link + '">Details</a>' : '') + '</li>';
+    }).join("") + '</ol>' + (F.length > 5 ? '</details>' : '') : '<p class="rp-none">No errors, deadlocks or slow queries that need action.</p>') +
+    '<details class="rp-meta"><summary>Report details <span class="la-hint">for the Excel report: ' + escapeHtml([m.ticket, m.env, m.app].filter(Boolean).join(" · ") || "ticket, environment, application, prepared by") + '</span></summary><div class="rp-meta-row">' +
+      '<label class="tt-field">Ticket / incident <input class="ct-txt" data-rp="ticket" value="' + laAttr(m.ticket) + '" placeholder="INC0045123"></label>' +
+      '<label class="tt-field">Environment <select data-rp="env">' + ["PROD", "DR", "UAT", "SIT", "DEV"].map(function(e) { return '<option' + (m.env === e ? ' selected' : '') + '>' + e + '</option>'; }).join("") + '</select></label>' +
+      '<label class="tt-field">Application <input class="ct-txt" data-rp="app" value="' + laAttr(m.app) + '" placeholder="LOS"></label>' +
+      '<label class="tt-field">Prepared by <input class="ct-txt" data-rp="by" value="' + laAttr(m.by) + '" placeholder="L2 Support"></label>' +
+      '<label class="tt-check" title="Recommended for anything shared outside the team"><input type="checkbox" data-rp="mask"' + (rp.maskReport ? ' checked' : '') + '> Mask customer data in the report</label></div></details>' +
+    (jumps.length > 1 ? '<nav class="rp-jumps" aria-label="Sections">Go to: ' + jumps.map(function(j) { return '<a href="#' + j[0] + '" data-act="rp-jump" data-k="' + j[0] + '">' + j[1] + '</a>'; }).join("") + '</nav>' : '') +
+  '</section>';
+  return h;
+}
+function rpSummaryText() {
+  var F = rpFindings(), S = rpStatus(F), P = rpPeriod(), m = rp.meta, t = [];
+  t.push("Analysis report" + (m.ticket ? " · " + m.ticket : "") + (m.app ? " · " + m.app : "") + (m.env ? " · " + m.env : ""));
+  t.push("Status: " + S.t + " (" + S.d + ")" + (P ? " · " + laDate(P.from) + " " + laClock(P.from) + " to " + laClock(P.to) : ""));
+  t.push("Files: " + rp.files.map(function(f) { return f.name + " (" + RP_KIND[f.kind].toLowerCase() + ")"; }).join(", "));
+  t.push("");
+  F.slice(0, 10).forEach(function(f) { t.push(f.id + " [" + f.sev + "] " + f.area + ": " + f.finding); if (f.evidence) t.push("   Evidence: " + f.evidence); if (f.action) t.push("   What to do: " + f.action); });
+  if (!F.length) t.push("No errors, deadlocks or slow queries that need action.");
+  return laMask(t.join("\n"));
+}
+
+/* ── thread dumps: compute (no page needed) ── */
+function tdCompute() {
+  var dumps = [];
+  (td.files || []).forEach(function(f) { dumps = dumps.concat(/^3XMTHREADINFO/m.test(f.text) ? tdParseJavacore(f.text, f.name) : tdParseText(f.text, f.name, f.modified)); });
+  if (dumps.length && dumps.every(function(d) { return d.ts !== null; })) dumps.sort(function(a, b) { return a.ts - b.ts; });
+  dumps.forEach(function(d, i) { d.n = i; });
+  td.res = dumps.length ? tdAnalyse(dumps, td.own) : null;
+  if (td.res) td.res.hot = tdHot(td.res);
+}
+function tdBuild() { tdCompute(); if (td.res && fxEl("tdOut")) tdRender(); rpTopRefresh(); }
+/* CPU used by a thread between the first and last dump (JDK 11+ prints cpu=…ms) */
+function tdHot(R) {
+  if (R.dumps.length < 2) return [];
+  var a = R.dumps[0], z = R.dumps[R.dumps.length - 1], first = {}, out = [];
+  a.threads.forEach(function(t) { if (t.cpu !== null) first[t.name + "|" + t.tid] = t.cpu; });
+  z.threads.forEach(function(t) {
+    var k = t.name + "|" + t.tid;
+    if (t.cpu === null || first[k] === undefined || t.doing === "idle") return;
+    var d = t.cpu - first[k];
+    if (d >= 1000) out.push({ t: t, cpu: d });
+  });
+  return out.sort(function(x, y) { return y.cpu - x.cpu; });
+}
+/* IBM J9 / OpenJ9 javacore (WebSphere): 3XMTHREADINFO thread lines, 4XESTACKTRACE frames, 3XMTHREADBLOCK locks */
+function tdParseJavacore(text, src) {
+  var lines = text.split(/\r?\n/), d = { src: src, line: 1, ts: null, threads: [], deadlockText: "", jvm: "IBM J9", n: 0 }, th = null, m;
+  var ST = { R: "RUNNABLE", CW: "WAITING", P: "WAITING", B: "BLOCKED", S: "WAITING", Z: "TERMINATED", N: "NEW" };
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i];
+    if ((m = /^1TIDATETIME\s+Date:\s*(\d{4})\/(\d\d)\/(\d\d) at (\d\d):(\d\d):(\d\d)/.exec(l))) d.ts = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime();
+    if (/^1LKDEADLOCK/.test(l)) d.deadlockText = "Deadlock detected";
+    if ((m = /^3XMTHREADINFO\s+"(.*)"\s+(.*)$/.exec(l))) {
+      var st = (/state:([A-Z]+)/.exec(m[2]) || [])[1] || "";
+      th = { name: m[1], line: i + 1, daemon: false, prio: +(/prio=(\d+)/.exec(m[2]) || [0, 0])[1], cpu: null, elapsed: null, tid: (/J9VMThread:(0x[0-9A-Fa-f]+)/.exec(m[2]) || [])[1] || "", nid: "", hstate: "", state: ST[st] || "WAITING", ibmState: st, frames: [], held: [], wait: null, park: null, owned: [] };
+      d.threads.push(th); continue;
+    }
+    if (!th) continue;
+    if ((m = /^3XMJAVALTHREAD\s+\(.*isDaemon:(true|false)/.exec(l))) { th.daemon = m[1] === "true"; continue; }
+    if ((m = /^3XMCPUTIME\s+CPU usage total:\s*([\d.]+) secs/.exec(l))) { th.cpu = +m[1] * 1000; continue; }
+    if ((m = /^4XESTACKTRACE\s+at\s+(\S+?)\((.*)\)\s*$/.exec(l))) { th.frames.push({ m: m[1].replace(/\//g, "."), src: m[2].replace(/\((?:Compiled|Bytecode) PC[^)]*\)|\(Compiled Code\)|\(Bytecode PC:\d+\)/g, "") }); continue; }
+    if ((m = /^5XESTACKTRACE\s+\(entered lock:\s*([^,@]+)@(0x[0-9A-Fa-f]+)/.exec(l))) { th.held.push({ id: m[2], cls: m[1].replace(/\//g, ".") }); continue; }
+    if ((m = /^3XMTHREADBLOCK\s+(Blocked on|Waiting on|Parked on):\s*([^@\s]+)@(0x[0-9A-Fa-f]+)(?:.*Owned by:\s*"([^"]*)")?/.exec(l))) {
+      var lk = { id: m[3], cls: m[2].replace(/\//g, "."), kind: "monitor", ownerName: m[4] || "" };
+      if (m[1] === "Blocked on") th.wait = lk; else if (m[1] === "Parked on") th.park = lk; else th.waitOn = lk;
+      continue;
+    }
+  }
+  /* the owner is named on the waiting thread: record the lock as held by it */
+  var byName = {}; d.threads.forEach(function(t) { byName[t.name] = t; });
+  d.threads.forEach(function(t) { var w = t.wait || t.park; if (w && w.ownerName && byName[w.ownerName] && !byName[w.ownerName].held.some(function(h) { return h.id === w.id; })) byName[w.ownerName].owned.push({ id: w.id, cls: w.cls }); });
+  return d.threads.length ? [d] : [];
+}
+
+/* ── slow queries: compute (no page needed) ── */
+function sqCompute() {
+  var inp = (sq.files || []).map(function(f) { return f.text !== undefined ? { name: f.name, text: f.text } : { name: f.name, bytes: f.bytes, only: f.only }; });
+  sq.cur = inp.length ? sqBuild(inp, sq.slow, sq.roles) : null;
+  var binp = (sq.baseFiles || []).map(function(f) { return f.text !== undefined ? { name: f.name, text: f.text } : { name: f.name, bytes: f.bytes, only: f.only }; });
+  sq.base = binp.length ? sqBuild(binp, sq.slow, {}) : null;
+  sq.cmp = sqCompare(sq.cur, sq.base);
+}
+function sqRun() { sqCompute(); if (sq.cur && fxEl("sqOut")) sqRender(); rpTopRefresh(); }
+
+/* ═══ The Excel incident report: cover, findings (CAPA), timeline, evidence ═══ */
+function rpExcel() {
+  var build = function() {
+    var F = rpFindings(), S = rpStatus(F), P = rpPeriod(), M = rpMetrics(), m = rp.meta, now = Date.now();
+    var H = function(arr) { return arr.map(function(x) { return { v: x, s: "head" }; }); };
+    var SEVS = { Critical: "redBold", High: "redBold", Medium: "amberBold", Low: "greenBold" };
+    var sheets = [];
+    var areaSheet = function(f) {
+      if (/^Threads/.test(f.area)) return f.finding.indexOf("Deadlock") === 0 || /lock/.test(f.finding) ? "Blocking" : /stuck/.test(f.finding) ? "Stuck threads" : "Thread pools";
+      if (f.area === "Database") return f.finding.indexOf("than the earlier") > -1 ? "SQL compare" : "Top SQL";
+      if (/data/.test(f.area)) return "No-row queries";
+      if (/applications/.test(f.area)) return "Applications";
+      return logA && logA.kb.some(function(k) { return f.finding.indexOf(k.t) === 0; }) ? "Known problems" : "Log issues";
+    };
+    /* Cover */
+    var title = "Incident analysis report" + (m.app ? " – " + m.app : "");
+    var cov = [[{ v: title, s: "title" }], [{ v: "Logs, thread dumps and slow queries analysed offline with Operate Help Book. Internal – confidential.", s: "note" }], [],
+      [{ v: "Ticket / incident", s: "label" }, m.ticket || "–"], [{ v: "Environment", s: "label" }, m.env || "–"], [{ v: "Application", s: "label" }, m.app || "–"],
+      [{ v: "Prepared by", s: "label" }, m.by || "–"], [{ v: "Prepared on", s: "label" }, laDate(now) + " " + laClock(now)],
+      [{ v: "Period analysed", s: "label" }, P ? laDate(P.from) + " " + laClock(P.from) + " to " + laDate(P.to) + " " + laClock(P.to) + " (" + laDur(P.to - P.from) + ")" : "Not in the files"],
+      [{ v: "Overall status", s: "label" }, { v: S.t.toUpperCase() + " – " + S.d, s: S.cls === "red" ? "redBold" : S.cls === "amber" ? "amberBold" : "greenBold" }],
+      [{ v: "Customer data", s: "label" }, rp.maskReport ? "Masked (card, account, PAN, Aadhaar, mobile, email, passwords / tokens)" : "NOT masked – keep within the support team"], []];
+    cov.push([{ v: "Executive summary", s: "sub" }]);
+    if (F.length) cov.push([{ v: "Findings", s: "label" }, F.length + " in total: " + rpSevCounts(F)]);
+    if (F.length) F.slice(0, 6).forEach(function(f) { cov.push([{ v: f.sev, s: SEVS[f.sev] }, { v: f.id + "  " + f.area + ": " + f.finding + (f.action ? "  →  " + f.action : ""), s: "wrap" }]); });
+    else cov.push(["", { v: "No errors, deadlocks or slow queries that need action were found.", s: "wrap" }]);
+    cov.push([]); cov.push([{ v: "Key figures", s: "sub" }]);
+    M.forEach(function(x) { cov.push([{ v: x[0], s: "label" }, typeof x[1] === "number" ? { v: x[1], s: "int" } : x[1]]); });
+    cov.push([]); cov.push([{ v: "Files analysed", s: "sub" }]); cov.push(H(["Read as", "File", "Size (KB)", "Note"]));
+    rp.files.forEach(function(f) { cov.push([RP_KIND[f.kind], { v: f.name, s: "wrap" }, { v: Math.round(f.size / 102.4) / 10, s: "num" }, { v: f.note, s: f.kind === "skip" ? "amber" : "wrap" }]); });
+    cov.push([]); var noteRow = cov.length + 1; cov.push([{ v: "How to read this report: Findings lists each problem with its evidence and the recommended action; Owner, Due date and Status are for the corrective and preventive actions (CAPA). The other sheets hold the evidence.", s: "note" }]);
+    var hts = { 0: 30 }; hts[noteRow - 1] = 30;
+    sheets.push({ name: "Cover", rows: cov, cols: [22, 110, 12, 40], merges: ["A1:D1", "A2:D2", "A" + noteRow + ":D" + noteRow], noGrid: true, portrait: true, tab: "FF1C2D6E", heights: hts });
+    /* Findings */
+    var fr = [H(["ID", "Severity", "Area", "Finding", "Evidence", "Impact", "Recommended action", "Owner", "Due date", "Status", "Evidence sheet"])], links = [];
+    F.forEach(function(f, i) {
+      var sh = areaSheet(f);
+      fr.push([{ v: f.id, s: "bold" }, { v: f.sev, s: SEVS[f.sev] }, { v: f.area, s: "wrap" }, { v: f.finding, s: "wrap" }, { v: f.evidence, s: "wrap" }, { v: f.impact, s: "wrap" }, { v: f.action, s: "wrap" }, { v: "", s: "wrap" }, { v: "", s: "wrap" }, { v: "Open", s: "wrap" }, { v: sh, s: "link" }]);
+      f.sheet = sh;
+      links.push({ ref: "K" + (i + 2), loc: xwQ(sh) + "!A1", display: sh });
+    });
+    if (!F.length) fr.push(["–", { v: "Low", s: "greenBold" }, "", "No errors, deadlocks or slow queries that need action.", "", "", "", "", "", "", ""]);
+    sheets.push({ name: "Findings", rows: fr, cols: [7, 10, 16, 46, 46, 34, 52, 14, 11, 10, 16], freeze: 1, filter: true, links: links, tab: "FFBE1C1C" });
+    /* Timeline */
+    var A = logA;
+    if (A && A.tl) {
+      var tl = [H(["From", "To", "Errors", "Warnings", "Other entries", "Thread dump taken"])];
+      var shown = 0, skipped = 0;
+      A.tl.b.forEach(function(b, i) {
+        if (!b.e && !b.w && !b.o) { skipped++; return; }
+        if (++shown > 600) return;
+        var t0 = A.tl.start + i * A.tl.step, dumpAt = td.res ? td.res.dumps.filter(function(d) { return d.ts !== null && d.ts >= t0 && d.ts < t0 + A.tl.step; }).map(function(d) { return laClock(d.ts); }).join(", ") : "";
+        tl.push([laDate(t0) + " " + laClock(t0), laClock(t0 + A.tl.step), { v: b.e, s: b.e ? "intRed" : "int" }, { v: b.w, s: b.w ? "intAmber" : "int" }, { v: b.o, s: "int" }, dumpAt]);
+      });
+      if (skipped) tl.push([{ v: skipped + " " + laStep(A.tl.step) + " intervals with no log lines are left out.", s: "note" }]);
+      sheets.push({ name: "Timeline", rows: tl, cols: [20, 10, 9, 10, 13, 18], freeze: 1, filter: true });
+    }
+    /* Logs evidence */
+    if (A) {
+      var toRows = function(rows, styleCols) { return [H(rows[0])].concat(rows.slice(1).map(function(r) { return r.map(function(c, ci) { return typeof c === "number" ? { v: c, s: "int" } : { v: c === undefined || c === null ? "" : c, s: styleCols && styleCols[ci] || "wrap" }; }); })); };
+      var iss = laExportRows("issues");
+      sheets.push({ name: "Log issues", rows: toRows(iss, { 0: "bold", 11: "", 12: "mono" }).map(function(r, i) { if (i && /FATAL|ERROR/.test(r[0].v)) r[0] = { v: r[0].v, s: "redBold" }; else if (i && r[0].v === "WARN") r[0] = { v: "WARN", s: "amberBold" }; return r; }), cols: [9, 60, 8, 18, 18, 22, 7, 30, 40, 26, 8, 10, 70], freeze: 1, filter: true });
+      if (A.kb.length) sheets.push({ name: "Known problems", rows: toRows(laExportRows("kb")), cols: [9, 16, 34, 8, 18, 18, 7, 50, 50, 26], freeze: 1, filter: true });
+      if (A.cases.length) sheets.push({ name: "Applications", rows: toRows(laExportRows("cases")), cols: [26, 9, 8, 9, 18, 18, 70], freeze: 1, filter: true });
+      if (A.empties && A.empties.total) sheets.push({ name: "No-row queries", rows: toRows(laExportRows("empty"), { 0: "mono" }), cols: [70, 24, 7, 30, 18, 18, 10, 30], freeze: 1, filter: true });
+    }
+    /* Threads evidence */
+    if (td.res) {
+      var ts = tdSheets(), ren = { Pools: "Thread pools", Threads: "Threads", Stacks: "Thread stacks", Blocking: "Blocking", Stuck: "Stuck threads" };
+      ts.slice(1).forEach(function(s) { s.name = ren[s.name] || s.name; sheets.push(s); });
+      if (td.res.hot && td.res.hot.length) sheets.push({ name: "CPU by thread", rows: [H(["Thread", "CPU between dumps (s)", "Doing", "Your code", "Top frame"])].concat(td.res.hot.map(function(h) { return [h.t.name, { v: Math.round(h.cpu) / 1000, s: h.cpu >= 10000 ? "numRed" : "num" }, TD_DOING[h.t.doing], { v: h.t.ownFrame, s: "mono" }, { v: h.t.top, s: "mono" }]; })), cols: [34, 14, 26, 50, 50], freeze: 1, filter: true });
+    }
+    /* SQL evidence */
+    if (sq.cur) {
+      var qs = sqSheets(), ren2 = { "Top queries": "Top SQL", "All rows": "SQL rows", "By table": "SQL by table", "By user": "SQL by user", "Compare": "SQL compare" };
+      qs.slice(1).forEach(function(s) { s.name = ren2[s.name] || s.name; sheets.push(s); });
+    }
+    /* findings that point to a sheet that does not exist: point to the first evidence sheet */
+    var have = {}; sheets.forEach(function(s) { have[s.name] = 1; });
+    sheets[1].links.forEach(function(l, i) { if (!have[l.display]) { var alt = sheets[2] ? sheets[2].name : "Cover"; l.display = alt; l.loc = xwQ(alt) + "!A1"; sheets[1].rows[i + 1][10] = { v: alt, s: "link" }; } });
+    /* masking for anything shared */
+    if (rp.maskReport) sheets.forEach(function(s) { s.rows.forEach(function(r) { r.forEach(function(c, ci) { if (typeof c === "string") r[ci] = laMask(c); else if (c && typeof c === "object" && typeof c.v === "string") c.v = laMask(c.v); }); }); });
+    return { sheets: sheets, S: S };
+  };
+  var out = rp.maskReport ? laMasked(build) : build();
+  var m = rp.meta, d = new Date();
+  var name = "incident-report" + (m.ticket ? "-" + m.ticket.replace(/[^\w.-]+/g, "_") : "") + (m.app ? "-" + m.app.replace(/[^\w.-]+/g, "_") : "") + "-" + xwStamp() + ".xlsx";
+  xwBook(out.sheets, { title: "Incident analysis report" + (m.ticket ? " " + m.ticket : ""), subject: (m.app || "") + " " + (m.env || ""), keywords: "incident, logs, thread dump, slow SQL", description: "Status " + out.S.t + ". " + (rp.maskReport ? "Customer data masked." : "Customer data not masked.") }).then(function(blob) {
+    dsDownloadBlob(blob, name);
+    showToast("Saved " + name + (rp.maskReport ? " (customer data masked)" : ""));
+  });
+}
+
+/* report controls: one set of listeners for the whole results page */
+document.getElementById("rpPasteGo").addEventListener("click", function() {
+  var t = document.getElementById("rpPasteTa").value;
+  if (!t.trim()) { showToast("Paste some text first"); return; }
+  handleLogFiles([new File([t], "pasted text.txt", { type: "text/plain", lastModified: Date.now() })]);
+});
+logResults.addEventListener("click", function(ev) {
+  if (ev.target.closest("#tdOut")) tdClick(ev);
+  else if (ev.target.closest("#sqOut")) sqClick(ev);
+});
+logResults.addEventListener("input", debounce(function(ev) {
+  var t = ev.target;
+  if (t.id === "tdOwn") { td.own = t.value.trim(); tdBuild(); var o = fxEl("tdOwn"); if (o) { o.focus(); o.setSelectionRange(o.value.length, o.value.length); } }
+  else if (t.id === "sqSlow") { var v = parseFloat(t.value); sq.slow = v > 0 ? v : 2; sqRun(); var o2 = fxEl("sqSlow"); if (o2) o2.focus(); }
+  else if (t.id === "sqFilter") { sq.q = t.value.trim().toLowerCase(); sqRenderList(); }
+  else if (t.hasAttribute && t.hasAttribute("data-rp") && t.type !== "checkbox" && t.tagName !== "SELECT") { rp.meta[t.getAttribute("data-rp")] = t.value.trim(); rpSave(); }
+}, 250));
+logResults.addEventListener("change", function(ev) {
+  var t = ev.target;
+  if (t.hasAttribute && t.hasAttribute("data-rp")) { if (t.type === "checkbox") rp.maskReport = t.checked; else rp.meta[t.getAttribute("data-rp")] = t.value.trim(); rpSave(); return; }
+  if (t.id === "sqBaseFile") { perfReadFiles(t.files).then(function(fs) { sq.baseFiles = fs; sqRun(); showToast("Compared with " + fs.map(function(f) { return f.name; }).join(", ")); }); return; }
+  var r = t.closest && t.closest("[data-sqrole]");
+  if (r) { var tn = r.getAttribute("data-sqt"); (sq.roles[tn] || (sq.roles[tn] = {}))[r.getAttribute("data-sqrole")] = r.value; sqRun(); }
+});
 
 macKeysPage();
 
