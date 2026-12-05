@@ -2333,6 +2333,79 @@
     .la-note-opts .tt-check.is-off { opacity: .45; cursor: default; }
     .la-note .tt-ta.la-note-ta { min-height: 15rem; white-space: pre-wrap; font-family: var(--font); font-size: .8rem; line-height: 1.55; background: var(--surface); }
     .la-note-act { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    /* ── Thread dumps / Slow queries ── */
+    .fs-top .tt-modes { flex-wrap: wrap; justify-content: center; }
+    .pf-drop { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: .6rem; margin-top: .6rem; }
+    @media (max-width: 760px) { .pf-drop { grid-template-columns: minmax(0, 1fr); } }
+    .pf-drop.drag-over .pf-paste { background: var(--accent-light); border-color: var(--accent); }
+    .fs .tt-ta.pf-paste { position: static; width: 100%; box-sizing: border-box; height: 9rem; resize: vertical; border: 1.5px dashed var(--border); border-radius: 10px; background: var(--bg); padding: .5rem .65rem; font-family: var(--mono); font-size: .74rem; line-height: 18px; color: var(--navy); white-space: pre; overflow: auto; }
+    .fs .tt-ta.pf-paste:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .pf-drop-sm .tt-ta.pf-paste { height: 6rem; }
+    .pf-side { display: flex; flex-direction: column; gap: .45rem; align-items: flex-start; }
+    .pf-side .la-btn { cursor: pointer; }
+    .pf-side .tt-field { flex-wrap: wrap; }
+    .pf-base { margin-top: .6rem; font-size: .78rem; }
+    .pf-base summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+    .pf-out { display: flex; flex-direction: column; gap: .75rem; margin-top: .75rem; }
+    .pf-bars { display: flex; flex-direction: column; gap: .6rem; }
+    .pf-barrow { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .3rem .8rem; align-items: center; font-size: .74rem; }
+    .pf-barlbl { font-weight: 700; color: var(--navy); }
+    .pf-bar { display: flex; height: 16px; border-radius: 6px; overflow: hidden; background: var(--navy-06); }
+    .pf-bar i { display: block; height: 100%; }
+    .pf-barn { grid-column: 2; display: flex; flex-wrap: wrap; gap: .2rem .9rem; color: var(--navy-60); font-size: .7rem; }
+    .pf-barn i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: .25rem; }
+    .st-run { background: var(--green); } .st-blk { background: var(--red); } .st-wt { background: var(--accent); } .st-tw { background: var(--navy-30); }
+    .pf-doing { display: inline-block; font-size: .68rem; font-weight: 700; border-radius: 6px; padding: .08rem .4rem; margin: .1rem 0; white-space: nowrap; background: var(--navy-06); color: var(--navy-60); }
+    .pf-doing.d-db, .pf-doing.d-net { background: var(--amber-light); color: var(--amber); }
+    .pf-doing.d-lock { background: var(--red-light); color: var(--red); }
+    .pf-doing.d-run { background: var(--green-light); color: var(--green); }
+    .pf-dead { border-color: var(--red); }
+    .pf-chain { display: flex; flex-direction: column; gap: .4rem; font-size: .78rem; border-left: 3px solid var(--red); padding-left: .7rem; margin-top: .4rem; }
+    .pf-groups { display: flex; flex-direction: column; gap: .35rem; }
+    .pf-g { border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .pf-g.d-lock { border-left: 4px solid var(--red); } .pf-g.d-db, .pf-g.d-net { border-left: 4px solid var(--amber); } .pf-g.d-idle { opacity: .75; }
+    .pf-g summary { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; padding: .45rem .7rem; cursor: pointer; font-size: .76rem; }
+    .pf-gn { font-size: .9rem; min-width: 2.6rem; }
+    .pf-gst { font-size: .68rem; color: var(--navy-60); }
+    .pf-gtop { font-family: var(--mono); font-size: .72rem; color: var(--navy); word-break: break-all; flex: 1 1 18rem; min-width: 0; }
+    .pf-gnames { flex: 1 1 100%; }
+    .pf-stack { margin: 0 .7rem; padding: .5rem .7rem; font-family: var(--mono); font-size: .7rem; line-height: 1.6; background: var(--bg); border-radius: 8px; overflow-x: auto; white-space: nowrap; color: var(--navy-60); }
+    .pf-mine { color: var(--red); font-weight: 700; }
+    .pf-fold { font-family: var(--font); font-size: .68rem; color: var(--navy-30); font-style: italic; }
+    .pf-gact { display: flex; gap: .3rem; padding: .5rem .7rem; }
+    .pf-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; margin: .4rem 0 .6rem; }
+    .pf-kpis > div { border: 1.5px solid var(--border); border-radius: 10px; padding: .45rem .7rem; display: flex; flex-direction: column; }
+    .pf-kpis .lbl { font-size: .64rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--navy-60); }
+    .pf-kpis b { font-size: 1.15rem; color: var(--navy); }
+    .pf-cols { margin-top: .5rem; font-size: .76rem; }
+    .pf-cols summary { cursor: pointer; font-weight: 700; color: var(--navy-60); }
+    .pf-colmap { margin-top: .5rem; }
+    .pf-colgrid { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .35rem; }
+    .pf-colgrid select { font-size: .72rem; max-width: 11rem; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--navy); padding: .15rem .3rem; }
+    .pf-sort .tt-mode { padding: .28rem .7rem; font-size: .72rem; }
+    #sqFilter { width: 13rem; }
+    #sqList { display: flex; flex-direction: column; gap: .35rem; }
+    .pf-q { border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .pf-q.bad { border-left: 4px solid var(--red); }
+    .pf-q summary { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 15rem; gap: .6rem; align-items: start; padding: .5rem .7rem; cursor: pointer; list-style: none; }
+    .pf-q summary::-webkit-details-marker { display: none; }
+    @media (max-width: 760px) { .pf-q summary { grid-template-columns: 1.6rem minmax(0, 1fr); } .pf-qnum { grid-column: 2; } }
+    .pf-rank { font-weight: 800; color: var(--navy-60); font-size: .8rem; }
+    .pf-qmain { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+    .pf-qmain .la-sql { word-break: break-word; }
+    .pf-qmeta { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; font-size: .68rem; color: var(--navy-60); }
+    .pf-qmeta .mono { font-family: var(--mono); }
+    .pf-tbl { font-family: var(--mono); background: var(--accent-light); color: var(--accent); border-radius: 5px; padding: 0 .35rem; }
+    .pf-qnum { display: flex; flex-direction: column; gap: .15rem; font-size: .72rem; color: var(--navy-60); font-variant-numeric: tabular-nums; }
+    .pf-qnum b { color: var(--navy); }
+    .pf-meter { height: 6px; background: var(--navy-06); border-radius: 3px; overflow: hidden; margin-bottom: .15rem; }
+    .pf-meter i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+    .pf-q.bad .pf-meter i { background: var(--red); }
+    .pf-qbody { padding: 0 .7rem .6rem 3.3rem; display: flex; flex-direction: column; gap: .45rem; }
+    @media (max-width: 760px) { .pf-qbody { padding-left: .7rem; } }
+    .pf-sqlfull { margin: 0; padding: .5rem .7rem; background: var(--bg); border-radius: 8px; font-family: var(--mono); font-size: .72rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--navy); max-height: 22rem; overflow: auto; }
+    .pf-cmp-h { font-weight: 800; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; background: var(--navy-06); }
+    .pf-cmp-h.bad { color: var(--red); } .pf-cmp-h.ok { color: var(--green); }
     .fv-foot { padding: .4rem .9rem; border-top: 1.5px solid var(--border); font-size: .7rem; color: var(--navy-60); display: flex; gap: 1rem; flex-wrap: wrap; }
     .la-linkbtn {
       border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline;
@@ -2865,6 +2938,8 @@
             <button class="tt-mode active" id="fsModeAn" role="tab" aria-selected="true">Analyse logs</button>
             <button class="tt-mode" id="fsModeFs" role="tab" aria-selected="false">Search in files</button>
             <button class="tt-mode" id="fsModeTr" role="tab" aria-selected="false">Trace an ID</button>
+            <button class="tt-mode" id="fsModeTd" role="tab" aria-selected="false">Thread dumps</button>
+            <button class="tt-mode" id="fsModeSq" role="tab" aria-selected="false">Slow queries</button>
           </div>
         </div>
         <div id="trPanel" class="fs" hidden>
@@ -2885,6 +2960,8 @@
           </section>
           <div id="trOut" class="tr-out" aria-live="polite"></div>
         </div>
+        <div id="tdPanel" class="fs" hidden></div>
+        <div id="sqPanel" class="fs" hidden></div>
         <div id="fsPanel" class="fs" hidden>
           <section class="la-card fs-src" aria-label="Where to search">
             <div id="fsDrop" class="fs-drop">
@@ -7656,7 +7733,7 @@ document.getElementById("fsMask").addEventListener("change", function() { logSta
 /* switch between analysing logs and searching files */
 function laMode(m) {
   if (m === true) m = "fs"; else if (m === false || !m) m = "an";
-  [["an", "laPanel", "fsModeAn"], ["fs", "fsPanel", "fsModeFs"], ["tr", "trPanel", "fsModeTr"]].forEach(function(x) {
+  [["an", "laPanel", "fsModeAn"], ["fs", "fsPanel", "fsModeFs"], ["tr", "trPanel", "fsModeTr"], ["td", "tdPanel", "fsModeTd"], ["sq", "sqPanel", "fsModeSq"]].forEach(function(x) {
     var on = x[0] === m;
     document.getElementById(x[1]).hidden = !on;
     document.getElementById(x[2]).classList.toggle("active", on);
@@ -7666,10 +7743,14 @@ function laMode(m) {
   document.getElementById("trMask").checked = logState.mask;
   if (m === "fs") { fsRenderFiles(); setTimeout(function() { fsQ.focus(); }, 30); }
   if (m === "tr") { trRenderSources(); if (tr.res) trRender(); setTimeout(function() { trQ.focus(); }, 30); }
+  if (m === "td") { tdInit(); if (td.res) tdRender(); }
+  if (m === "sq") { sqInit(); if (sq.cur) sqRender(); }
 }
 document.getElementById("fsModeAn").addEventListener("click", function() { laMode("an"); });
 document.getElementById("fsModeFs").addEventListener("click", function() { laMode("fs"); });
 document.getElementById("fsModeTr").addEventListener("click", function() { laMode("tr"); });
+document.getElementById("fsModeTd").addEventListener("click", function() { laMode("td"); });
+document.getElementById("fsModeSq").addEventListener("click", function() { laMode("sq"); });
 
 /* ─── Trace an ID (application / case ID, UTR, RRN, transaction ID) ───
    Finds every entry that mentions the ID across the analysed logs and the "Search in files" list,
@@ -10909,7 +10990,7 @@ async function dsZip(entries) {
   var time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
   for (var i = 0; i < entries.length; i++) {
     var e = entries[i], name = enc.encode(e.name), raw = e.bytes, crc = dsCrc(raw), data = raw, method = 0;
-    if (raw.length > 128) { var c = await dsStream(raw, dsZipStream("CompressionStream")); if (c.length < raw.length) { data = c; method = 8; } }
+    if (raw.length > 128) { try { var c = await dsStream(raw, dsZipStream("CompressionStream")); if (c.length < raw.length) { data = c; method = 8; } } catch (e) { /* older browser: stored without compression */ } }
     var lh = new DataView(new ArrayBuffer(30));
     lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, method, true);
     lh.setUint16(10, time, true); lh.setUint16(12, date, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true);
@@ -12524,6 +12605,821 @@ function laJourneyRefresh() {
   var box = document.getElementById("laJBody"); if (!box) return;
   box.innerHTML = laJourneyBody();
   var sel = document.getElementById("laJCase"); if (sel) sel.value = logState.jCase;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Formatted Excel writer
+   The spreadsheet library can't write colours or frozen headers, so the report
+   workbooks are written directly: bold navy header row that stays in view,
+   filters, column widths, numbers as numbers, red / amber / green cells.
+   ═══════════════════════════════════════════════════════════════════════ */
+var XW_STYLE = { "": 0, head: 1, red: 2, amber: 3, green: 4, wrap: 5, num: 6, int: 7, bold: 8, title: 9, numRed: 10, numAmber: 11, mono: 12, note: 13, intRed: 14, intAmber: 15 };
+function xwEsc(s) {
+  return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function xwCol(i) { var s = ""; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+function xwSheetXml(sh) {
+  var rows = sh.rows, ncol = 0;
+  rows.forEach(function(r) { if (r.length > ncol) ncol = r.length; });
+  var x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">';
+  if (rows.length && ncol) x += '<dimension ref="A1:' + xwCol(ncol - 1) + rows.length + '"/>';
+  var fr = sh.freeze || 0;
+  x += '<sheetViews><sheetView workbookViewId="0"' + (sh.first ? ' tabSelected="1"' : '') + '>' + (fr ? '<pane ySplit="' + fr + '" topLeftCell="A' + (fr + 1) + '" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A' + (fr + 1) + '" sqref="A' + (fr + 1) + '"/>' : '') + '</sheetView></sheetViews>';
+  x += '<sheetFormatPr defaultRowHeight="15"/>';
+  if (sh.cols && sh.cols.length) x += '<cols>' + sh.cols.map(function(w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join("") + '</cols>';
+  x += '<sheetData>';
+  rows.forEach(function(r, ri) {
+    x += '<row r="' + (ri + 1) + '">';
+    r.forEach(function(c, ci) {
+      if (c === null || c === undefined || c === "") return;
+      var v = c, s = 0;
+      if (typeof c === "object" && !(c instanceof Date)) { v = c.v; s = XW_STYLE[c.s] || 0; if (v === null || v === undefined || v === "") { if (s) x += '<c r="' + xwCol(ci) + (ri + 1) + '" s="' + s + '"/>'; return; } }
+      var ref = xwCol(ci) + (ri + 1);
+      if (typeof v === "number" && isFinite(v)) x += '<c r="' + ref + '"' + (s ? ' s="' + s + '"' : '') + '><v>' + v + '</v></c>';
+      else { var t = String(v); if (t.length > 32000) t = t.slice(0, 32000) + " …"; x += '<c r="' + ref + '" t="inlineStr"' + (s ? ' s="' + s + '"' : '') + '><is><t xml:space="preserve">' + xwEsc(t) + '</t></is></c>'; }
+    });
+    x += '</row>';
+  });
+  x += '</sheetData>';
+  if (sh.filter && rows.length > (sh.filterRow || 0) + 1) x += '<autoFilter ref="A' + ((sh.filterRow || 0) + 1) + ':' + xwCol(ncol - 1) + rows.length + '"/>';
+  x += '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>';
+  return x;
+}
+var XW_STYLES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+  '<numFmts count="1"><numFmt numFmtId="164" formatCode="0.00"/></numFmts>' +
+  '<fonts count="6"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
+  '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="14"/><color rgb="FF1C2D6E"/><name val="Calibri"/><family val="2"/></font>' +
+  '<font><sz val="10"/><name val="Consolas"/><family val="3"/></font><font><i/><sz val="10"/><color rgb="FF555555"/><name val="Calibri"/><family val="2"/></font></fonts>' +
+  '<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+  '<fill><patternFill patternType="solid"><fgColor rgb="FF1C2D6E"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/><bgColor indexed="64"/></patternFill></fill>' +
+  '<fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+  '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+  '<cellXfs count="16">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="5" borderId="0" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="164" fontId="1" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="164" fontId="0" fillId="4" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+    '<xf numFmtId="3" fontId="1" fillId="3" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+    '<xf numFmtId="3" fontId="0" fillId="4" borderId="0" xfId="0" applyNumberFormat="1" applyFill="1" applyAlignment="1"><alignment vertical="top"/></xf>' +
+  '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function xwName(n, used) {
+  var s = String(n).replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31).trim() || "Sheet", b = s, k = 2;
+  while (used[s.toLowerCase()]) { s = b.slice(0, 28) + " " + k++; }
+  used[s.toLowerCase()] = 1; return s;
+}
+/* sheets: [{ name, rows: [[cell]], cols: [widths], freeze: n, filter: true, filterRow: n }]; cell = value or { v, s } */
+async function xwBook(sheets) {
+  var enc = new TextEncoder(), used = {}, names = sheets.map(function(s) { return xwName(s.name, used); });
+  if (sheets.length) sheets[0].first = true;
+  var files = [
+    { name: "[Content_Types].xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      sheets.map(function(s, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("") + '</Types>' },
+    { name: "_rels/.rels", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { name: "xl/workbook.xml", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>' +
+      names.map(function(n, i) { return '<sheet name="' + xwEsc(n) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join("") + '</sheets>' +
+      (function() { var d = sheets.map(function(s, i) { return s.filter && s.rows.length > (s.filterRow || 0) + 1 ? '<definedName name="_xlnm._FilterDatabase" localSheetId="' + i + '" hidden="1">\'' + xwEsc(names[i]).replace(/'/g, "''") + '\'!$A$' + ((s.filterRow || 0) + 1) + ':$' + xwCol(Math.max.apply(null, s.rows.map(function(r) { return r.length; })) - 1) + '$' + s.rows.length + '</definedName>' : ''; }).join(""); return d ? '<definedNames>' + d + '</definedNames>' : ''; })() +
+      '</workbook>' },
+    { name: "xl/_rels/workbook.xml.rels", text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      sheets.map(function(s, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join("") +
+      '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+    { name: "xl/styles.xml", text: XW_STYLES_XML }
+  ];
+  sheets.forEach(function(s, i) { files.push({ name: "xl/worksheets/sheet" + (i + 1) + ".xml", text: xwSheetXml(s) }); });
+  var blob = await dsZip(files.map(function(f) { return { name: f.name, bytes: enc.encode(f.text) }; }));
+  return new Blob([blob], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function xwStamp() { var d = new Date(); return d.getFullYear() + "-" + laPad(d.getMonth() + 1) + "-" + laPad(d.getDate()) + "_" + laPad(d.getHours()) + laPad(d.getMinutes()); }
+function perfReadFiles(list) {
+  var files = Array.prototype.filter.call(list || [], function(f) { return !ohbMacJunk(f); });
+  return Promise.all(files.map(function(f) { return f.arrayBuffer().then(function(b) { return { name: f.name, bytes: new Uint8Array(b), modified: f.lastModified }; }); }));
+}
+function perfDrop(el, cb) {
+  el.addEventListener("dragover", function(e) { e.preventDefault(); el.classList.add("drag-over"); });
+  el.addEventListener("dragleave", function() { el.classList.remove("drag-over"); });
+  el.addEventListener("drop", function(e) { e.preventDefault(); el.classList.remove("drag-over"); if (e.dataTransfer.files.length) cb(e.dataTransfer.files); });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Log Analyser → Thread dumps
+   Java thread dumps (jstack, kill -3 in Console.log). One dump: who is busy,
+   who blocks whom, deadlocks, identical stacks grouped. Several dumps taken
+   seconds apart: threads stuck on the same line in every dump.
+   ═══════════════════════════════════════════════════════════════════════ */
+var TD_HEAD_RE = /^"(.*)"\s+(.*\b(?:tid|nid)=.*)$/;
+var TD_FRAMEWORK = /^(java\.|javax\.|jakarta\.|jdk\.|sun\.|com\.sun\.|org\.jboss\.|org\.wildfly\.|io\.undertow\.|org\.xnio\.|org\.apache\.|oracle\.jdbc\.|oracle\.net\.|oracle\.ucp\.|com\.mysql\.|org\.postgresql\.|org\.springframework\.|org\.hibernate\.|com\.zaxxer\.|io\.netty\.|org\.eclipse\.|com\.ibm\.|weblogic\.|org\.glassfish\.|com\.fasterxml\.|org\.slf4j\.|ch\.qos\.|org\.quartz\.|kotlin\.|scala\.|groovy\.|org\.codehaus\.|net\.sf\.|com\.google\.|reactor\.|rx\.|org\.aspectj\.|\$Proxy|jdk\.internal\.)/;
+var TD_IDLE_RE = /ThreadPoolExecutor\.getTask|LinkedBlockingQueue\.take|LinkedBlockingQueue\.poll|SynchronousQueue|ArrayBlockingQueue\.take|DelayedWorkQueue\.take|EPoll(?:Array)?Wrapper|EPollSelectorImpl|KQueue|WindowsSelectorImpl|sun\.nio\.ch\.\w+\.(?:select|poll)|ServerSocket(?:Channel)?.*accept|PlainSocketImpl\.socketAccept|ReferenceQueue\.remove|Reference\$ReferenceHandler|Finalizer|Thread\.sleep|ForkJoinPool\.awaitWork|EnhancedQueueExecutor\$PoolThreadNode\.park|org\.xnio\.nio\.WorkerThread\.run|java\.util\.TimerThread\.mainLoop|CleanerImpl/;
+var TD_DB_RE = /oracle\.jdbc|oracle\.net|com\.mysql|org\.postgresql|com\.microsoft\.sqlserver|java\.sql\.(?:Statement|PreparedStatement|Connection)|\.executeQuery|\.executeUpdate|org\.hibernate\.(?:loader|engine\.jdbc)|com\.zaxxer\.hikari|org\.jboss\.jca\.adapters\.jdbc/;
+var TD_NET_RE = /SocketInputStream\.socketRead|NioSocketImpl\.(?:read|timedRead|park)|sun\.net\.www\.|org\.apache\.http\.|okhttp3\.|HttpURLConnection|HttpClientImpl|SSLSocketImpl.*read|javax\.xml\.ws|org\.apache\.cxf|org\.apache\.axis/;
+var td = { dumps: [], own: "", res: null, open: {} };
+function tdInit() {
+  var v = fxEl("tdPanel");
+  if (!v || v.getAttribute("data-ready")) return;
+  v.setAttribute("data-ready", "1");
+  v.innerHTML =
+    '<section class="la-card fs-q" aria-label="Thread dumps">' +
+      '<div class="tr-intro"><b>Read Java thread dumps.</b> <span class="la-hint">From jstack, <code>kill -3</code> (the dump is printed into Console.log / server.log), or several dumps taken a few seconds apart, which shows what is stuck. Files are read on this PC only.</span></div>' +
+      '<div class="pf-drop" id="tdDrop">' +
+        '<textarea class="tt-ta pf-paste" id="tdPaste" spellcheck="false" wrap="off" placeholder="Paste a thread dump here, or drop the files on this box" aria-label="Thread dump text"></textarea>' +
+        '<div class="pf-side"><label class="la-btn tt-btn-main">Open dump files<input type="file" id="tdFile" multiple hidden></label>' +
+          '<button class="la-btn" id="tdClear">Clear</button>' +
+          '<label class="tt-field">Your code starts with <input id="tdOwn" class="ct-txt fx-in" spellcheck="false" placeholder="found automatically"></label>' +
+          '<span class="la-hint" id="tdSrc"></span></div>' +
+      '</div>' +
+    '</section>' +
+    '<div id="tdOut" class="pf-out" aria-live="polite"></div>';
+  fxEl("tdFile").addEventListener("change", function(e) { tdAddFiles(e.target.files); e.target.value = ""; });
+  perfDrop(fxEl("tdDrop"), tdAddFiles);
+  fxEl("tdPaste").addEventListener("input", debounce(function() { tdBuild(); }, 300));
+  fxEl("tdOwn").addEventListener("input", debounce(function() { td.own = fxEl("tdOwn").value.trim(); tdBuild(); }, 300));
+  fxEl("tdClear").addEventListener("click", function() { td.files = []; fxEl("tdPaste").value = ""; td.res = null; tdBuild(); });
+  fxEl("tdOut").addEventListener("click", tdClick);
+  td.files = [];
+  tdBuild();
+}
+function tdAddFiles(list) {
+  perfReadFiles(list).then(function(fs) {
+    fs.forEach(function(f) { var d = dsDecode(f.bytes); if (d) td.files.push({ name: f.name, text: d.text, modified: f.modified }); });
+    tdBuild();
+    showToast(fs.length + " file" + (fs.length > 1 ? "s" : "") + " added");
+  });
+}
+/* split text into dumps and threads */
+function tdParseText(text, src, modified) {
+  var lines = text.split(/\r\n|\n|\r/), dumps = [], cur = null, th = null, lastTs = null, inDead = false, deadTxt = [];
+  function newDump(i, ts) { cur = { src: src, line: i + 1, ts: ts, threads: [], deadlockText: "", jvm: "" }; dumps.push(cur); }
+  for (var i = 0; i < lines.length; i++) {
+    var raw = lines[i], l = raw.replace(/^.*?\[stdout\] ?(?:\([^)]*\) ?)?/, "").replace(/^\s*(?:\d{4}-\d\d-\d\d[ T])?\d\d:\d\d:\d\d[,.]\d+\s+(?:INFO|ERROR|WARN)\s+\[[^\]]*\]\s*(?:\([^)]*\)\s*)?/, "");
+    var tsm = /^\s*(\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d)\s*$/.exec(l);
+    if (tsm) { lastTs = new Date(tsm[1].replace(" ", "T")).getTime(); continue; }
+    if (/^Full thread dump/.test(l)) { newDump(i, lastTs !== null ? lastTs : null); cur.jvm = l.replace(/^Full thread dump\s*/, "").replace(/:$/, ""); lastTs = null; th = null; inDead = false; continue; }
+    if (/^Found (?:one|\d+) Java-level deadlock/.test(l)) { inDead = true; deadTxt = [l]; th = null; continue; }
+    if (inDead) { if (/^Found \d+ deadlock|^JNI global refs|^Heap\b/.test(l)) { if (cur) cur.deadlockText = deadTxt.concat([l]).join("\n"); inDead = false; } else deadTxt.push(l); continue; }
+    var h = TD_HEAD_RE.exec(l);
+    if (h) {
+      if (!cur) newDump(i, lastTs);
+      var rest = h[2], st = /\b(runnable|waiting on condition|in Object\.wait\(\)|waiting for monitor entry|sleeping|parking)\b/.exec(rest);
+      th = { name: h[1], line: i + 1, daemon: /\bdaemon\b/.test(rest), prio: +(/\bprio=(\d+)/.exec(rest) || [0, 0])[1], cpu: (/\bcpu=([\d.]+)ms/.exec(rest) || [])[1], elapsed: (/\belapsed=([\d.]+)s/.exec(rest) || [])[1],
+        tid: (/\btid=(0x[0-9a-fA-F]+)/.exec(rest) || [])[1] || "", nid: (/\bnid=(0x[0-9a-fA-F]+|\d+)/.exec(rest) || [])[1] || "", hstate: st ? st[1] : "", state: "", frames: [], held: [], wait: null, park: null, owned: [] };
+      th.cpu = th.cpu !== undefined ? +th.cpu : null; th.elapsed = th.elapsed !== undefined ? +th.elapsed : null;
+      cur.threads.push(th);
+      continue;
+    }
+    if (!th) continue;
+    var m;
+    if ((m = /^\s+java\.lang\.Thread\.State:\s+([A-Z_]+)/.exec(l))) { th.state = m[1]; continue; }
+    if ((m = /^\s+at\s+(\S+?)(?:\((.*)\))?\s*$/.exec(l))) { th.frames.push({ m: m[1], src: m[2] || "" }); continue; }
+    if ((m = /^\s+-\s+locked\s+<(0x[0-9a-fA-F]+)>\s+\(a\s+([^)]+)\)/.exec(l))) { th.held.push({ id: m[1], cls: m[2] }); continue; }
+    if ((m = /^\s+-\s+waiting to lock\s+<(0x[0-9a-fA-F]+)>\s+\(a\s+([^)]+)\)/.exec(l))) { th.wait = { id: m[1], cls: m[2], kind: "monitor" }; continue; }
+    if ((m = /^\s+-\s+parking to wait for\s+<(0x[0-9a-fA-F]+)>\s+\(a\s+([^)]+)\)/.exec(l))) { th.park = { id: m[1], cls: m[2] }; continue; }
+    if ((m = /^\s+-\s+waiting on\s+<(0x[0-9a-fA-F]+)>\s+\(a\s+([^)]+)\)/.exec(l))) { th.waitOn = { id: m[1], cls: m[2] }; continue; }
+    if ((m = /^\s+-\s+<(0x[0-9a-fA-F]+)>\s+\(a\s+([^)]+)\)/.exec(l))) { th.owned.push({ id: m[1], cls: m[2] }); continue; }
+    if (/^\s*$/.test(l)) continue;
+  }
+  dumps.forEach(function(d, k) { if (d.ts === null && modified && dumps.length === 1) d.ts = null; d.n = k; });
+  return dumps.filter(function(d) { return d.threads.length; });
+}
+function tdPool(name) {
+  return name.replace(/\s*#\d+$/, "").replace(/(\D)\d+(?=\D|$)/g, "$1N").replace(/N(?:-N)+/g, "N").replace(/\s+/g, " ").trim() || name;
+}
+function tdOwnGuess(threads) {
+  var cnt = {};
+  threads.forEach(function(t) { t.frames.slice(0, 40).forEach(function(f) { if (TD_FRAMEWORK.test(f.m)) return; var p = f.m.split(".").slice(0, 2).join("."); if (/^[a-z]/.test(p) && p.indexOf(".") > 0) cnt[p] = (cnt[p] || 0) + 1; }); });
+  var best = Object.keys(cnt).sort(function(a, b) { return cnt[b] - cnt[a]; })[0];
+  return best || "";
+}
+function tdIsOwn(m, own) { return own ? m.indexOf(own) === 0 : !TD_FRAMEWORK.test(m); }
+function tdDoing(t) {
+  var top = t.frames.slice(0, 25).map(function(f) { return f.m; }).join(" ");
+  var st = t.state || (t.hstate === "runnable" ? "RUNNABLE" : t.hstate === "waiting for monitor entry" ? "BLOCKED" : t.hstate ? "WAITING" : "");
+  if (st === "BLOCKED" || t.wait) return "lock";
+  if (TD_DB_RE.test(top)) return "db";
+  if (TD_NET_RE.test(top)) return "net";
+  if (!t.frames.length) return st === "RUNNABLE" ? "jvm" : "idle";
+  if (TD_IDLE_RE.test(t.frames.slice(0, 8).map(function(f) { return f.m; }).join(" "))) return "idle";
+  if (t.park && !/ThreadPoolExecutor|LinkedBlockingQueue|SynchronousQueue|DelayedWorkQueue|ConditionObject\.await/.test(top)) return "lock";
+  if (st === "RUNNABLE") return "run";
+  return "wait";
+}
+var TD_DOING = { db: "Waiting on the database", net: "Waiting on another system (HTTP / socket)", lock: "Waiting for a lock", run: "Running code", wait: "Waiting (other)", idle: "Idle in pool", jvm: "JVM / internal" };
+function tdAnalyse(dumps, ownIn) {
+  var allThreads = []; dumps.forEach(function(d) { allThreads = allThreads.concat(d.threads); });
+  var own = ownIn || tdOwnGuess(allThreads);
+  dumps.forEach(function(d) {
+    var byId = {}, states = {}, pools = {}, groups = {}, hot = {}, ownHot = {};
+    d.threads.forEach(function(t) {
+      t.st = t.state || (t.hstate === "runnable" ? "RUNNABLE" : t.hstate === "waiting for monitor entry" ? "BLOCKED" : "WAITING");
+      t.pool = tdPool(t.name);
+      t.doing = tdDoing(t);
+      t.top = t.frames.length ? t.frames[0].m : "(no Java frames)";
+      var of = null; for (var i = 0; i < t.frames.length; i++) if (tdIsOwn(t.frames[i].m, own)) { of = t.frames[i]; break; }
+      t.ownFrame = of ? of.m + (of.src ? "(" + of.src + ")" : "") : "";
+      t.held.concat(t.owned).forEach(function(h) { byId[h.id] = t; });
+      states[t.st] = (states[t.st] || 0) + 1;
+      var P = pools[t.pool] || (pools[t.pool] = { name: t.pool, n: 0, st: {}, doing: {} });
+      P.n++; P.st[t.st] = (P.st[t.st] || 0) + 1; P.doing[t.doing] = (P.doing[t.doing] || 0) + 1;
+      var key = t.st + "|" + t.frames.slice(0, 14).map(function(f) { return f.m; }).join("|");
+      var g = groups[key] || (groups[key] = { key: key, st: t.st, doing: t.doing, n: 0, names: [], t: t });
+      g.n++; if (g.names.length < 6) g.names.push(t.name);
+      if (t.st === "RUNNABLE" && t.doing !== "idle" && t.doing !== "jvm") { hot[t.top] = (hot[t.top] || 0) + 1; if (t.ownFrame) ownHot[t.ownFrame] = (ownHot[t.ownFrame] || 0) + 1; }
+    });
+    /* who blocks whom */
+    var chains = {};
+    d.threads.forEach(function(t) {
+      var w = t.wait || (t.park && t.doing === "lock" ? t.park : null);
+      if (!w) return;
+      var holder = byId[w.id];
+      t.waitFor = { id: w.id, cls: w.cls, holder: holder || null };
+      var c = chains[w.id] || (chains[w.id] = { id: w.id, cls: w.cls, holder: holder || null, waiters: [] });
+      c.waiters.push(t);
+    });
+    /* deadlocks: cycles in "waits for the holder of" */
+    var dead = [], seenCycle = {};
+    d.threads.forEach(function(t) {
+      var path = [], cur = t, guard = 0;
+      while (cur && cur.waitFor && cur.waitFor.holder && guard++ < 50) {
+        var k = path.indexOf(cur);
+        if (k > -1) { var cyc = path.slice(k), sig = cyc.map(function(x) { return x.tid || x.name; }).sort().join(","); if (!seenCycle[sig]) { seenCycle[sig] = 1; dead.push(cyc); } break; }
+        path.push(cur); cur = cur.waitFor.holder;
+      }
+    });
+    d.states = states;
+    d.pools = Object.keys(pools).map(function(k) { return pools[k]; }).sort(function(a, b) { return b.n - a.n; });
+    d.groups = Object.keys(groups).map(function(k) { return groups[k]; }).sort(function(a, b) { return (a.doing === "idle") - (b.doing === "idle") || b.n - a.n; });
+    d.chains = Object.keys(chains).map(function(k) { return chains[k]; }).sort(function(a, b) { return b.waiters.length - a.waiters.length; });
+    d.dead = dead;
+    d.hot = Object.keys(hot).map(function(k) { return [k, hot[k]]; }).sort(function(a, b) { return b[1] - a[1]; });
+    d.ownHot = Object.keys(ownHot).map(function(k) { return [k, ownHot[k]]; }).sort(function(a, b) { return b[1] - a[1]; });
+    d.busy = d.threads.filter(function(t) { return t.doing !== "idle" && t.doing !== "jvm"; }).length;
+  });
+  /* stuck: the same thread on the same frame in every dump it appears in, not idle */
+  var stuck = [];
+  if (dumps.length > 1) {
+    var byName = {};
+    dumps.forEach(function(d, di) { d.threads.forEach(function(t) { var k = t.name + "|" + (t.tid || ""); (byName[k] || (byName[k] = [])).push({ di: di, t: t }); }); });
+    Object.keys(byName).forEach(function(k) {
+      var occ = byName[k];
+      if (occ.length < 2 || occ.length < Math.min(dumps.length, 3) && dumps.length >= 3) return;
+      var f0 = occ[0].t;
+      if (f0.doing === "idle" || f0.doing === "jvm") return;
+      var same = occ.every(function(o) { return o.t.top === f0.top && o.t.ownFrame === f0.ownFrame && o.t.st === f0.st; });
+      if (!same) return;
+      var t0 = dumps[occ[0].di].ts, t1 = dumps[occ[occ.length - 1].di].ts;
+      stuck.push({ t: f0, n: occ.length, ms: t0 !== null && t1 !== null ? t1 - t0 : null, last: occ[occ.length - 1].t });
+    });
+    stuck.sort(function(a, b) { return (b.ms || 0) - (a.ms || 0) || b.n - a.n; });
+  }
+  return { dumps: dumps, own: own, stuck: stuck };
+}
+function tdBuild() {
+  var dumps = [];
+  (td.files || []).forEach(function(f) { dumps = dumps.concat(tdParseText(f.text, f.name, f.modified)); });
+  var pasted = fxEl("tdPaste") ? fxEl("tdPaste").value : "";
+  if (pasted.trim()) dumps = dumps.concat(tdParseText(pasted, "pasted text"));
+  /* oldest first when the dumps carry times */
+  if (dumps.every(function(d) { return d.ts !== null; })) dumps.sort(function(a, b) { return a.ts - b.ts; });
+  var src = fxEl("tdSrc");
+  if (src) src.textContent = (td.files || []).length ? (td.files || []).map(function(f) { return f.name; }).join(", ") : "";
+  if (!dumps.length) {
+    td.res = null;
+    fxEl("tdOut").innerHTML = (pasted.trim() || (td.files || []).length) ? '<p class="fx-empty">No thread dump found. A dump starts with "Full thread dump" and has lines like <code>"default task-12" #120 prio=5 … tid=0x… nid=0x…</code>.</p>' : '';
+    return;
+  }
+  td.res = tdAnalyse(dumps, td.own);
+  if (fxEl("tdOwn") && !td.own) fxEl("tdOwn").placeholder = td.res.own ? td.res.own + " (found)" : "found automatically";
+  tdRender();
+}
+function tdFindings(R) {
+  var out = [], last = R.dumps[R.dumps.length - 1], n = last.threads.length;
+  if (R.dumps.length > 1) out.push({ lv: "OTHER", s: "**" + R.dumps.length + " dumps** read" + (R.dumps[0].ts !== null && last.ts !== null ? ", taken over **" + laDur(last.ts - R.dumps[0].ts) + "**" : "") + ". Figures below are for the last dump unless stated." });
+  var dl = tdDeadlocks(R);
+  dl.forEach(function(x) { out.push({ lv: "FATAL", s: "**Deadlock**: " + x.c.map(function(t) { return "`" + t.name + "`"; }).join(" ↔ ") + (R.dumps.length > 1 ? " (in " + (x.dumps.length === R.dumps.length ? "all " + x.dumps.length + " dumps" : "dump " + x.dumps.join(", ")) + ")" : "") + ". These threads wait for each other forever; only a restart frees them." }); });
+  R.dumps.forEach(function(d) { if (d.deadlockText && !d.dead.length) out.push({ lv: "FATAL", s: "The JVM reports a **deadlock**" + (R.dumps.length > 1 ? " in dump " + (d.n + 1) : "") + "." }); });
+  var busyPools = last.pools.filter(function(p) { return p.n >= 5; }).map(function(p) { var idle = (p.doing.idle || 0); return { p: p, busy: p.n - idle }; }).sort(function(a, b) { return b.busy - a.busy; });
+  if (busyPools.length && busyPools[0].busy) { var bp = busyPools[0]; out.push({ lv: bp.busy / bp.p.n >= 0.9 ? "ERROR" : "WARN", s: "**" + bp.busy + " of " + bp.p.n + "** `" + bp.p.name + "` threads are busy" + (bp.busy / bp.p.n >= 0.9 ? ", the pool is almost full: new requests will queue or time out." : ".") }); }
+  var dbN = last.threads.filter(function(t) { return t.doing === "db"; }).length, netN = last.threads.filter(function(t) { return t.doing === "net"; }).length, lockN = last.threads.filter(function(t) { return t.doing === "lock"; }).length;
+  if (dbN) { var dbOwn = {}; last.threads.forEach(function(t) { if (t.doing === "db" && t.ownFrame) dbOwn[t.ownFrame] = (dbOwn[t.ownFrame] || 0) + 1; }); var top = laTopKeys(dbOwn, 1)[0]; out.push({ lv: dbN >= 10 ? "ERROR" : "WARN", s: "**" + dbN + " threads waiting on the database**" + (top ? ", most from `" + top + "` (" + dbOwn[top] + ")" : "") + ". Check the slow queries (Slow queries tab) and DB sessions at this time." }); }
+  if (netN) out.push({ lv: netN >= 10 ? "ERROR" : "WARN", s: "**" + netN + " threads waiting on another system** (HTTP / socket read). A slow or down downstream service holds them." });
+  if (last.chains.length && last.chains[0].waiters.length >= 2) { var c = last.chains[0]; out.push({ lv: "ERROR", s: "**" + c.waiters.length + " threads waiting for one lock** (" + c.cls + ")" + (c.holder ? ", held by `" + c.holder.name + "` at `" + (c.holder.ownFrame || c.holder.top) + "`" : ", holder not in the dump") + "." }); }
+  else if (lockN) out.push({ lv: "WARN", s: "**" + lockN + "** thread" + (lockN > 1 ? "s" : "") + " waiting for a lock." });
+  if (R.stuck.length) { var s0 = R.stuck[0]; out.push({ lv: "ERROR", s: "**" + R.stuck.length + " thread" + (R.stuck.length > 1 ? "s" : "") + " stuck** on the same line in every dump" + (s0.ms ? " (" + laDur(s0.ms) + "+)" : "") + ". Longest: `" + s0.t.name + "` at `" + (s0.t.ownFrame || s0.t.top) + "` (" + TD_DOING[s0.t.doing].toLowerCase() + ")." }); }
+  if (last.ownHot.length) out.push({ lv: "OTHER", s: "Busiest place in your code: `" + last.ownHot[0][0] + "` in **" + last.ownHot[0][1] + "** running threads." });
+  if (!out.some(function(x) { return x.lv === "ERROR" || x.lv === "FATAL"; })) out.push({ lv: "OTHER", s: "No deadlock, no pile-up on a lock" + (R.dumps.length > 1 ? " and nothing stuck across the dumps" : "") + ". " + last.busy + " of " + n + " threads were doing work." });
+  return out;
+}
+/* the same deadlock in several dumps is reported once */
+function tdDeadlocks(R) {
+  var m = {}, out = [];
+  R.dumps.forEach(function(d) { d.dead.forEach(function(c) { var sig = c.map(function(t) { return t.name; }).sort().join("|"); if (!m[sig]) { m[sig] = { c: c, d: d, dumps: [] }; out.push(m[sig]); } m[sig].dumps.push(d.n + 1); }); });
+  return out;
+}
+function tdStackHtml(t, own) {
+  var h = "", fold = 0;
+  function flush() { if (fold) { h += '<div class="pf-fold">··· ' + fold + ' framework line' + (fold > 1 ? 's' : '') + '</div>'; fold = 0; } }
+  t.frames.slice(0, 120).forEach(function(f, i) {
+    var mine = tdIsOwn(f.m, own);
+    if (!mine && i > 2) { fold++; return; }
+    flush();
+    h += '<div class="' + (mine ? 'pf-mine' : '') + '">at ' + laEsc(f.m) + (f.src ? '(' + laEsc(f.src) + ')' : '') + '</div>';
+  });
+  flush();
+  if (t.frames.length > 120) h += '<div class="pf-fold">··· ' + (t.frames.length - 120) + ' more</div>';
+  return h || '<div class="pf-fold">(no Java frames)</div>';
+}
+function tdRender() {
+  var R = td.res, last = R.dumps[R.dumps.length - 1], F = tdFindings(R), h = "";
+  var STC = { RUNNABLE: "run", BLOCKED: "blk", WAITING: "wt", TIMED_WAITING: "tw" };
+  h += '<section class="la-card"><div class="la-h-row"><h3 class="la-h">Thread dump' + (R.dumps.length > 1 ? 's' : '') + ' <small>' + R.dumps.length + ' dump' + (R.dumps.length > 1 ? 's' : '') + ' · ' + last.threads.length.toLocaleString() + ' threads in the last' + (R.own ? ' · your code: ' + laEsc(R.own) : '') + '</small></h3>' +
+    '<div class="la-actions"><button class="la-btn la-btn-sm" data-td="copy">' + LA_ICON.copy + 'Copy summary</button><button class="la-btn la-btn-sm tt-btn-main" data-td="excel">' + LA_ICON.down + 'Excel report</button></div></div>' +
+    '<ul class="la-insights">' + F.map(function(x) { return '<li class="lv-' + x.lv + '"><i class="la-dot" aria-hidden="true"></i><span>' + laMd(x.s) + '</span></li>'; }).join("") + '</ul></section>';
+  /* states per dump */
+  h += '<section class="la-card"><h3 class="la-h">Thread states' + (R.dumps.length > 1 ? ' per dump' : '') + '</h3><div class="pf-bars">' + R.dumps.map(function(d) {
+    var n = d.threads.length;
+    return '<div class="pf-barrow"><span class="pf-barlbl">' + (R.dumps.length > 1 ? 'Dump ' + (d.n + 1) : 'Threads') + (d.ts !== null ? ' · ' + laClock(d.ts) : '') + '</span><span class="pf-bar">' +
+      ["RUNNABLE", "BLOCKED", "WAITING", "TIMED_WAITING"].map(function(s) { var c = d.states[s] || 0; return c ? '<i class="st-' + STC[s] + '" style="width:' + (c / n * 100).toFixed(2) + '%" title="' + s + ': ' + c + '"></i>' : ''; }).join("") + '</span>' +
+      '<span class="pf-barn">' + ["RUNNABLE", "BLOCKED", "WAITING", "TIMED_WAITING"].map(function(s) { return '<span><i class="st-' + STC[s] + '"></i>' + s.replace("_", " ").toLowerCase() + ' <b>' + (d.states[s] || 0) + '</b></span>'; }).join("") + '</span></div>';
+  }).join("") + '</div></section>';
+  /* pools */
+  h += '<section class="la-card"><h3 class="la-h">Thread pools <small>what each pool\'s threads are doing (last dump)</small></h3><div class="la-tblwrap"><table class="la-tbl"><thead><tr><th scope="col">Pool</th><th scope="col" class="r">Threads</th><th scope="col" class="r">Busy</th><th scope="col">Doing</th></tr></thead><tbody>' +
+    last.pools.slice(0, 40).map(function(p) {
+      var busy = p.n - (p.doing.idle || 0) - (p.doing.jvm || 0), pct = busy / p.n;
+      return '<tr class="' + (p.n >= 5 && pct >= 0.9 ? 'bad' : '') + '"><td class="la-tk">' + laEsc(p.name) + '</td><td class="r">' + p.n + '</td><td class="r">' + (busy ? '<b' + (p.n >= 5 && pct >= 0.9 ? ' class="la-bad"' : '') + '>' + busy + '</b>' : '0') + '</td><td>' +
+        Object.keys(p.doing).sort(function(a, b) { return p.doing[b] - p.doing[a]; }).map(function(k) { return '<span class="pf-doing d-' + k + '">' + TD_DOING[k].replace(" (HTTP / socket)", "") + ' ' + p.doing[k] + '</span>'; }).join(" ") + '</td></tr>';
+    }).join("") + '</tbody></table></div></section>';
+  /* deadlocks + blocking */
+  var dl = tdDeadlocks(R);
+  if (dl.length) h += '<section class="la-card pf-dead"><h3 class="la-h">Deadlock' + (dl.length > 1 ? 's' : '') + '</h3>' + dl.map(function(x) {
+    return '<div class="pf-chain">' + x.c.map(function(t) { return '<div><b>' + laEsc(t.name) + '</b> holds a lock and waits for <code>' + laEsc(t.waitFor.cls) + ' ' + t.waitFor.id + '</code> held by <b>' + laEsc(t.waitFor.holder.name) + '</b><div class="la-hint">at ' + laEsc(t.ownFrame || t.top) + '</div></div>'; }).join("") + '</div>';
+  }).join("") + '</section>';
+  if (last.chains.length) h += '<section class="la-card"><h3 class="la-h">Who blocks whom <small>threads waiting for a lock, and the thread holding it</small></h3><div class="la-tblwrap"><table class="la-tbl"><thead><tr><th scope="col">Lock</th><th scope="col">Held by</th><th scope="col" class="r">Waiting</th><th scope="col">Waiting threads</th></tr></thead><tbody>' +
+    last.chains.slice(0, 30).map(function(c) {
+      return '<tr class="' + (c.waiters.length >= 5 ? 'bad' : '') + '"><td><code class="la-sql">' + laEsc(c.cls) + '</code><div class="la-hint">' + c.id + '</div></td><td>' + (c.holder ? '<b>' + laEsc(c.holder.name) + '</b> (' + c.holder.st.toLowerCase() + ')<div class="la-hint">' + laEsc(c.holder.ownFrame || c.holder.top) + '</div>' : '<span class="la-hint">not in this dump</span>') + '</td><td class="r"><b>' + c.waiters.length + '</b></td><td>' + c.waiters.slice(0, 4).map(function(t) { return laEsc(t.name); }).join(", ") + (c.waiters.length > 4 ? ' <span class="la-hint">+' + (c.waiters.length - 4) + '</span>' : '') + '</td></tr>';
+    }).join("") + '</tbody></table></div></section>';
+  /* stuck */
+  if (R.stuck.length) h += '<section class="la-card"><h3 class="la-h">Stuck threads <small>on the same line in every dump</small></h3><div class="la-tblwrap"><table class="la-tbl"><thead><tr><th scope="col">Thread</th><th scope="col">Doing</th><th scope="col">Where (your code first)</th><th scope="col" class="r">Dumps</th><th scope="col" class="r">For at least</th></tr></thead><tbody>' +
+    R.stuck.slice(0, 50).map(function(s) { return '<tr class="bad"><td class="la-tk">' + laEsc(s.t.name) + '</td><td><span class="pf-doing d-' + s.t.doing + '">' + TD_DOING[s.t.doing] + '</span></td><td><code class="la-sql">' + laEsc(s.t.ownFrame || s.t.top) + '</code>' + (s.t.ownFrame ? '<div class="la-hint">top: ' + laEsc(s.t.top) + '</div>' : '') + '</td><td class="r">' + s.n + '</td><td class="r">' + (s.ms !== null ? laDur(s.ms) : '–') + '</td></tr>'; }).join("") + '</tbody></table></div></section>';
+  /* groups */
+  h += '<section class="la-card"><div class="la-h-row"><h3 class="la-h">Threads grouped by stack <small>identical stacks counted together (last dump); your code highlighted</small></h3></div><div class="pf-groups">' +
+    last.groups.slice(0, 80).map(function(g, gi) {
+      return '<details class="pf-g d-' + g.doing + '"' + (td.open[gi] ? ' open' : '') + ' data-gi="' + gi + '"><summary><b class="pf-gn">' + g.n + '×</b><span class="pf-doing d-' + g.doing + '">' + TD_DOING[g.doing] + '</span><span class="pf-gst">' + g.st.toLowerCase() + '</span>' +
+        '<code class="pf-gtop">' + laEsc(g.t.ownFrame || g.t.top) + '</code><span class="la-hint pf-gnames">' + laEsc(g.names.slice(0, 3).join(", ")) + (g.n > 3 ? ' …' : '') + '</span></summary>' +
+        '<div class="pf-stack">' + tdStackHtml(g.t, R.own) + '</div><div class="pf-gact"><button class="la-btn la-btn-sm" data-td="copy-stack" data-gi="' + gi + '">' + LA_ICON.copy + 'Copy stack</button></div></details>';
+    }).join("") + (last.groups.length > 80 ? '<p class="la-hint">Showing 80 of ' + last.groups.length + ' groups. The Excel report has all threads.</p>' : '') + '</div></section>';
+  fxEl("tdOut").innerHTML = h;
+}
+function tdClick(e) {
+  var b = e.target.closest("[data-td]"); if (!b) return;
+  var a = b.getAttribute("data-td"), R = td.res; if (!R) return;
+  var last = R.dumps[R.dumps.length - 1];
+  if (a === "copy") {
+    var t = tdFindings(R).map(function(x) { return "- " + laPlain(x.s); }).join("\n");
+    t += "\n\nPools (last dump):\n" + last.pools.slice(0, 15).map(function(p) { return "  " + p.name + ": " + p.n + " threads, " + Object.keys(p.doing).map(function(k) { return p.doing[k] + " " + TD_DOING[k].toLowerCase(); }).join(", "); }).join("\n");
+    writeClipboard("Thread dump summary\n" + t, function() { showToast("Summary copied"); });
+  } else if (a === "copy-stack") {
+    var g = last.groups[+b.getAttribute("data-gi")];
+    var s = g.n + " thread(s), " + g.st + ", e.g. \"" + g.names[0] + "\"\n" + g.t.frames.map(function(f) { return "\tat " + f.m + (f.src ? "(" + f.src + ")" : ""); }).join("\n");
+    writeClipboard(laMask(s), function() { showToast("Stack copied"); });
+  } else if (a === "excel") tdExcel();
+}
+function tdExcel() {
+  var R = td.res, last = R.dumps[R.dumps.length - 1], F = tdFindings(R), H = function(arr) { return arr.map(function(x) { return { v: x, s: "head" }; }); };
+  var sum = [[{ v: "Thread dump report", s: "title" }], ["Made with Operate Help Book · " + laDate(Date.now()) + " " + laClock(Date.now())], [{ v: R.dumps.length + " dump" + (R.dumps.length > 1 ? "s" : "") + " · " + last.threads.length + " threads in the last · your code: " + (R.own || "not found"), s: "bold" }], [], H(["Finding"])];
+  F.forEach(function(x) { sum.push([{ v: laPlain(x.s), s: x.lv === "FATAL" || x.lv === "ERROR" ? "red" : x.lv === "WARN" ? "amber" : "wrap" }]); });
+  sum.push([]); sum.push(H(["Dump", "Time", "Source", "Threads", "Runnable", "Blocked", "Waiting", "Timed waiting", "Busy", "Deadlocks"]));
+  R.dumps.forEach(function(d) { sum.push([d.n + 1, d.ts !== null ? laDate(d.ts) + " " + laClock(d.ts) : "", d.src, { v: d.threads.length, s: "int" }, d.states.RUNNABLE || 0, { v: d.states.BLOCKED || 0, s: d.states.BLOCKED ? "intAmber" : "int" }, d.states.WAITING || 0, d.states.TIMED_WAITING || 0, d.busy, { v: d.dead.length, s: d.dead.length ? "intRed" : "int" }]); });
+  var pools = [H(["Pool", "Threads", "Busy", "Busy %"].concat(Object.keys(TD_DOING).map(function(k) { return TD_DOING[k]; })))];
+  last.pools.forEach(function(p) { var busy = p.n - (p.doing.idle || 0) - (p.doing.jvm || 0), pc = busy / p.n; pools.push([p.name, { v: p.n, s: "int" }, { v: busy, s: p.n >= 5 && pc >= 0.9 ? "intRed" : "int" }, { v: Math.round(pc * 100), s: p.n >= 5 && pc >= 0.9 ? "intRed" : "int" }].concat(Object.keys(TD_DOING).map(function(k) { return p.doing[k] || 0; }))); });
+  var thr = [H(["Dump", "Thread", "Pool", "State", "Doing", "Your code (first frame)", "Top frame", "Waiting for lock", "Held by", "Locks held", "CPU ms", "Daemon"])];
+  R.dumps.forEach(function(d) { d.threads.forEach(function(t) {
+    var bad = t.doing === "lock" || t.st === "BLOCKED";
+    thr.push([d.n + 1, t.name, t.pool, { v: t.st, s: t.st === "BLOCKED" ? "amber" : "" }, { v: TD_DOING[t.doing], s: bad ? "amber" : t.doing === "db" || t.doing === "net" ? "amber" : "" }, { v: t.ownFrame, s: "mono" }, { v: t.top, s: "mono" }, t.waitFor ? t.waitFor.cls + " " + t.waitFor.id : "", t.waitFor && t.waitFor.holder ? t.waitFor.holder.name : "", t.held.concat(t.owned).map(function(x) { return x.cls + " " + x.id; }).join("; "), t.cpu !== null ? { v: t.cpu, s: "num" } : "", t.daemon ? "yes" : ""]);
+  }); });
+  var grp = [H(["Threads", "State", "Doing", "Your code", "Top frame", "Example threads", "Stack"])];
+  last.groups.forEach(function(g) { grp.push([{ v: g.n, s: g.n >= 10 && g.doing !== "idle" ? "intRed" : "int" }, g.st, TD_DOING[g.doing], { v: g.t.ownFrame, s: "mono" }, { v: g.t.top, s: "mono" }, { v: g.names.join(", "), s: "wrap" }, { v: laMask(g.t.frames.slice(0, 60).map(function(f) { return "at " + f.m + (f.src ? "(" + f.src + ")" : ""); }).join("\n")), s: "mono" }]); });
+  var sheets = [{ name: "Summary", rows: sum, cols: [60, 18, 26, 10, 10, 10, 10, 12, 8, 10] }, { name: "Pools", rows: pools, cols: [34, 9, 8, 8, 14, 14, 14, 12, 12, 12, 12], freeze: 1, filter: true },
+    { name: "Threads", rows: thr, cols: [7, 36, 24, 15, 24, 48, 48, 30, 26, 30, 9, 8], freeze: 1, filter: true }, { name: "Stacks", rows: grp, cols: [9, 15, 24, 46, 46, 34, 90], freeze: 1, filter: true }];
+  if (last.chains.length) { var bl = [H(["Lock", "Lock id", "Held by", "Holder state", "Holder at", "Threads waiting", "Waiting threads"])]; last.chains.forEach(function(c) { bl.push([c.cls, c.id, c.holder ? c.holder.name : "(not in dump)", c.holder ? c.holder.st : "", { v: c.holder ? c.holder.ownFrame || c.holder.top : "", s: "mono" }, { v: c.waiters.length, s: c.waiters.length >= 5 ? "intRed" : "int" }, { v: c.waiters.map(function(t) { return t.name; }).join(", "), s: "wrap" }]); }); sheets.push({ name: "Blocking", rows: bl, cols: [40, 18, 30, 14, 50, 10, 60], freeze: 1, filter: true }); }
+  if (R.stuck.length) { var sk = [H(["Thread", "Doing", "Your code", "Top frame", "Dumps", "For at least (s)"])]; R.stuck.forEach(function(s) { sk.push([s.t.name, TD_DOING[s.t.doing], { v: s.t.ownFrame, s: "mono" }, { v: s.t.top, s: "mono" }, s.n, s.ms !== null ? { v: Math.round(s.ms / 1000), s: "intRed" } : ""]); }); sheets.push({ name: "Stuck", rows: sk, cols: [36, 26, 50, 50, 8, 14], freeze: 1, filter: true }); }
+  xwBook(sheets).then(function(blob) { var name = "thread-dump-report-" + xwStamp() + ".xlsx"; dsDownloadBlob(blob, name); showToast("Saved " + name); });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Log Analyser → Slow queries
+   Long-running query lists and reports (v$sql, v$session, v$session_longops,
+   dba_hist_sqlstat, AWR "SQL ordered by Elapsed Time", your own Excel / CSV).
+   Columns are recognised by name, units converted to seconds, the same query
+   with different values grouped, ranked, flagged, compared with an earlier
+   report, and written to a formatted Excel workbook.
+   ═══════════════════════════════════════════════════════════════════════ */
+var SQ_ROLES = [
+  ["sqlid", "SQL ID", /^(sql_?id|sqlid|sql_id_?)$/],
+  ["text", "SQL text", /^(sql_?(full)?_?text|sql_?fulltext|query(_?text)?|statement|sql_?statement|sql|command|sqltext)$/],
+  ["total", "Elapsed / duration", /^(elapsed(_?time)?(_?total)?(_?(s|sec|secs|seconds|ms|us|micro(seconds)?|min|mins|minutes))?|total_?elapsed(_?\w+)?|elapsed_?time_?delta|elapsed_?time_?total|etime|duration(_?\w+)?|run_?time(_?\w+)?|runtime|time_?taken(_?\w+)?|exec(ution)?_?time(_?\w+)?|time_?(s|sec|secs|seconds|ms|min|mins)|last_?call_?et|seconds_?in_?wait|elapsed_?seconds|time_?elapsed|elapsedtime|elapsedtimes|totaltime|total_?time(_?\w+)?|time)$/],
+  ["per", "Elapsed per run", /^(elapsed_?(time)?_?per_?exec(ution)?(_?\w+)?|avg_?(elapsed|etime|time|duration)(_?\w+)?|average_?(time|duration|elapsed)(_?\w+)?|elap_?per_?exec(_?\w+)?|per_?exec(_?\w+)?|mean_?(time|elapsed)(_?\w+)?)$/],
+  ["max", "Worst run", /^(max_?(elapsed|time|duration|etime)(_?\w+)?|worst(_?\w+)?|longest(_?\w+)?)$/],
+  ["execs", "Executions / runs", /^(executions?(_?delta|_?total)?|execs?|exec_?count|runs|run_?count|no_?of_?runs|count|calls|times_?run|frequency)$/],
+  ["rows", "Rows", /^(rows_?processed(_?delta|_?total)?|rows|row_?count|records|rows_?returned)$/],
+  ["gets", "Buffer gets", /^(buffer_?gets(_?delta|_?total)?|gets|logical_?reads|lio)$/],
+  ["reads", "Disk reads", /^(disk_?reads(_?delta|_?total)?|physical_?reads|pio|reads)$/],
+  ["cpu", "CPU time", /^(cpu(_?time)?(_?delta|_?total)?(_?(s|sec|secs|seconds|ms|us))?)$/],
+  ["user", "User / schema", /^(user_?name|username|parsing_?schema(_?name)?|schema(_?name)?|db_?user|user|owner|login)$/],
+  ["module", "Module / program", /^((sql_?)?module|program|action|client_?info|machine|application|service(_?name)?)$/],
+  ["when", "Time", /^(last_?active_?time|sql_?exec_?start|start_?time|start|begin_?(interval_?)?time|end_?interval_?time|snap_?time|run_?date|date|timestamp|first_?load_?time|last_?load_?time|logon_?time|executed_?at|time_?stamp|start_?date|end_?time)$/],
+  ["sid", "SID", /^(sid|session_?id)$/],
+  ["status", "Status", /^(status|state|event|wait_?event)$/],
+  ["op", "Operation", /^(opname|target|operation)$/]
+];
+var sq = { cur: null, base: null, sort: "total", slow: 2, q: "", open: {}, roles: null };
+function sqNormHead(h) { return String(h === undefined || h === null ? "" : h).toLowerCase().replace(/\([^)]*\)/g, function(m) { return "_" + m.replace(/[()]/g, ""); }).replace(/%/g, "pct").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, ""); }
+function sqUnitOf(h) {
+  var s = String(h || "").toLowerCase();
+  if (/\b(us|µs|micro|microseconds?)\b|\(us\)|_us\b/.test(s)) return 1e-6;
+  if (/\(ms\)|\bms\b|_ms\b|millis/.test(s)) return 1e-3;
+  if (/\bmins?\b|\(min\)|minutes?|_min\b/.test(s)) return 60;
+  if (/\bhours?\b|\(h\)|\bhrs?\b/.test(s)) return 3600;
+  if (/\(s\)|\bsecs?\b|\bseconds?\b|_s\b|_sec\b|\bin_wait\b|last_call_et/.test(s)) return 1;
+  return null;
+}
+function sqNum(v) {
+  if (v === null || v === undefined || v === "") return null;
+  if (typeof v === "number") return isFinite(v) ? v : null;
+  var s = String(v).trim();
+  var hms = /^(?:(\d+)\s*d(?:ays?)?\s+)?(\d{1,3}):(\d{2})(?::(\d{2}(?:\.\d+)?))?$/.exec(s);
+  if (hms) return (+(hms[1] || 0)) * 86400 + (hms[4] !== undefined ? +hms[2] * 3600 + +hms[3] * 60 + +hms[4] : +hms[2] * 60 + +hms[3]);
+  var u = /^([\d.,]+)\s*(ms|s|sec|secs|m|min|mins|h|hr|hrs)$/i.exec(s);
+  if (u) { var n = +u[1].replace(/,/g, ""); var k = u[2].toLowerCase(); return k === "ms" ? n / 1000 : /^m/.test(k) ? n * 60 : /^h/.test(k) ? n * 3600 : n; }
+  s = s.replace(/,(?=\d{3}\b)/g, "");
+  return /^-?\d+(\.\d+)?(e[+-]?\d+)?$/i.test(s) ? +s : null;
+}
+/* rows from any input: Excel / CSV / tab text / HTML (AWR) */
+function sqTables(name, bytes, text) {
+  var out = [];
+  var isHtml = text !== undefined ? /<table/i.test(text) : false;
+  if (bytes && !isHtml) {
+    var head = String.fromCharCode.apply(null, bytes.subarray(0, Math.min(2000, bytes.length)));
+    if (/<table/i.test(head) || /<html/i.test(head)) { var d0 = dsDecode(bytes); text = d0 ? d0.text : ""; isHtml = true; }
+  }
+  if (isHtml) {
+    var doc = new DOMParser().parseFromString(text, "text/html");
+    Array.prototype.forEach.call(doc.querySelectorAll("table"), function(t, ti) {
+      var rows = Array.prototype.map.call(t.rows, function(r) { return Array.prototype.map.call(r.cells, function(c) { return c.textContent.replace(/\s+/g, " ").trim(); }); });
+      if (rows.length > 1) out.push({ name: (name || "page") + " · table " + (ti + 1), rows: rows, summary: t.getAttribute("summary") || "" });
+    });
+    return out;
+  }
+  /* plain text files (csv, tsv, SQL*Plus .lst / .txt) use the same reader as pasted text */
+  if (bytes && !(bytes[0] === 0x50 && bytes[1] === 0x4B) && !(bytes[0] === 0xD0 && bytes[1] === 0xCF) && !/\.(xlsb|xls)$/i.test(name || "")) {
+    var dt = dsDecode(bytes);
+    if (dt) { bytes = null; text = dt.text; }
+  }
+  if (bytes) {
+    var wb = ohbReadBook(bytes, name);
+    if (wb.err) throw new Error(wb.err);
+    wb.SheetNames.forEach(function(sn) { var rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: "" }); if (rows.length > 1) out.push({ name: name + (wb.SheetNames.length > 1 ? " · " + sn : ""), rows: rows }); });
+    return out;
+  }
+  /* pasted text: tab separated (SQL Developer / Excel), else CSV, else fixed width (SQL*Plus) */
+  var lines = text.replace(/\r/g, "").split("\n").filter(function(l) { return l.trim(); });
+  if (!lines.length) return out;
+  if (lines[0].indexOf("\t") > -1) out.push({ name: name || "pasted", rows: lines.map(function(l) { return l.split("\t"); }) });
+  else if (/^[-\s]+$/.test(lines[1] || "") && /-{3,}/.test(lines[1])) {
+    /* SQL*Plus: header, dashes line marks the column widths */
+    var bounds = [], re = /-+/g, m; while ((m = re.exec(lines[1]))) bounds.push([m.index, m.index + m[0].length]);
+    var cut = function(l) { return bounds.map(function(b, i) { return l.slice(b[0], i + 1 < bounds.length ? bounds[i + 1][0] : undefined).trim(); }); };
+    out.push({ name: name || "pasted", rows: [cut(lines[0])].concat(lines.slice(2).filter(function(l) { return !/^\d+ rows? selected/.test(l.trim()); }).map(cut)) });
+  } else {
+    var wb2 = XLSX.read(text, { type: "string", raw: true });
+    var rows2 = XLSX.utils.sheet_to_json(wb2.Sheets[wb2.SheetNames[0]], { header: 1, raw: true, defval: "" });
+    out.push({ name: name || "pasted", rows: rows2 });
+  }
+  return out;
+}
+function sqDetect(T) {
+  /* header row: the first of the top 15 rows naming two or more known columns */
+  var best = null;
+  for (var r = 0; r < Math.min(15, T.rows.length); r++) {
+    var map = {}, units = {}, hit = 0;
+    T.rows[r].forEach(function(h, ci) {
+      var n = sqNormHead(h); if (!n) return;
+      for (var k = 0; k < SQ_ROLES.length; k++) { var role = SQ_ROLES[k]; if (map[role[0]] === undefined && role[2].test(n)) { map[role[0]] = ci; units[role[0]] = sqUnitOf(h); hit++; break; } }
+      if (/elapsed.*per.*exec|per.*exec/.test(n) && map.per === undefined) { map.per = ci; units.per = sqUnitOf(h); hit++; if (map.total === ci) delete map.total; }
+    });
+    if ((map.text !== undefined || map.sqlid !== undefined) && (map.total !== undefined || map.per !== undefined || map.max !== undefined) && hit >= 2) { best = { headRow: r, map: map, units: units, heads: T.rows[r] }; break; }
+  }
+  return best;
+}
+function sqTablesIn(sql) { var o = [], re = /\b(?:from|join|update|into)\s+((?:"?[\w$#]+"?\.)?"?[A-Za-z_][\w$#]*"?)/gi, m; while ((m = re.exec(sql))) { var t = m[1].replace(/"/g, "").toLowerCase(); if (!/^(dual|select|table|the|a)$/.test(t.split(".").pop()) && o.indexOf(t) < 0) o.push(t); } return o; }
+function sqNormSql(s) {
+  return String(s || "").replace(/\/\*[\s\S]*?\*\//g, " ").replace(/--[^\n]*/g, " ").toLowerCase()
+    .replace(/'(?:[^']|'')*'/g, "?").replace(/:\w+/g, "?").replace(/\b\d+(\.\d+)?\b/g, "?")
+    .replace(/\(\s*\?(?:\s*,\s*\?)+\s*\)/g, "(?…)").replace(/\s+/g, " ").trim();
+}
+function sqFlags(sql, g, slow) {
+  var f = [], s = String(sql || "");
+  if (g.avg !== null && g.avg >= slow) f.push({ k: "slow", t: "Slow every time (avg " + sqSec(g.avg) + ")" });
+  if (g.execs >= 1000 && (g.avg === null || g.avg < 0.5)) f.push({ k: "loop", t: "Runs " + g.execs.toLocaleString() + " times: called in a loop?" });
+  if (g.gets !== null && g.rows !== null && g.execs && g.gets / Math.max(1, g.rows) > 10000) f.push({ k: "reads", t: "Reads " + Math.round(g.gets / Math.max(1, g.rows)).toLocaleString() + " blocks per row returned" });
+  if (/^\s*select\s+\*\s+from/i.test(s)) f.push({ k: "star", t: "SELECT *" });
+  if (/\blike\s+'%/i.test(s)) f.push({ k: "scan", t: "LIKE '%…' can't use an index" });
+  if (/\bwhere\b[\s\S]*\b(upper|lower|trunc|to_char|to_date|nvl|substr|trim)\s*\(\s*[a-z_][\w.]*\s*[,)]/i.test(s)) f.push({ k: "scan", t: "Function on a column in WHERE: index not used" });
+  if (/^\s*select\b/i.test(s) && !/\bwhere\b/i.test(s) && !/\bfetch\s+first\b|\brownum\b/i.test(s)) f.push({ k: "scan", t: "No WHERE: reads the whole table" });
+  if (/\bnot\s+in\s*\(\s*select\b/i.test(s)) f.push({ k: "scan", t: "NOT IN (sub-query)" });
+  return f;
+}
+function sqSec(v) { if (v === null || v === undefined) return "–"; if (v >= 3600) return laDur(v * 1000); if (v >= 60) return Math.floor(v / 60) + "m " + Math.round(v % 60) + "s"; return v >= 10 ? Math.round(v) + " s" : v >= 0.1 ? v.toFixed(2) + " s" : Math.round(v * 1000) + " ms"; }
+function sqBuild(inputs, slow, roleOverride) {
+  /* inputs: [{ name, bytes } | { name, text }] → one data set */
+  var tables = [], errs = [];
+  inputs.forEach(function(inp) { try { tables = tables.concat(sqTables(inp.name, inp.bytes, inp.text)); } catch (e) { errs.push((inp.name || "pasted") + ": " + e.message); } });
+  var used = [], rows = [];
+  tables.forEach(function(T) {
+    var D = sqDetect(T);
+    if (!D) return;
+    if (roleOverride && roleOverride[T.name]) Object.keys(roleOverride[T.name]).forEach(function(k) { var v = roleOverride[T.name][k]; if (v === "" || v === null) delete D.map[k]; else D.map[k] = +v; D.units[k] = sqUnitOf(D.heads[+v]); });
+    var data = T.rows.slice(D.headRow + 1).filter(function(r) { return r.some(function(c) { return String(c).trim(); }); });
+    /* AWR tables repeat a header or have a total row; skip rows without SQL id / text */
+    var M = D.map, U = D.units;
+    var col = function(r, k) { return M[k] === undefined ? undefined : r[M[k]]; };
+    ["total", "per", "max", "cpu"].forEach(function(k) {
+      if (M[k] === undefined || U[k] !== null) return;
+      /* no unit in the header: v$sql ELAPSED_TIME / CPU_TIME are microseconds */
+      var vals = data.map(function(r) { return sqNum(col(r, k)); }).filter(function(x) { return x !== null; }).sort(function(a, b) { return a - b; });
+      var med = vals.length ? vals[Math.floor(vals.length / 2)] : 0, hn = sqNormHead(D.heads[M[k]]);
+      U[k] = /^(elapsed_?time(_?delta|_?total)?|cpu_?time(_?delta|_?total)?)$/.test(hn) && med > 10000 ? 1e-6 : med > 1e6 ? 1e-6 : 1;
+    });
+    used.push({ name: T.name, D: D, n: data.length });
+    data.forEach(function(r, ri) {
+      var text = col(r, "text"), id = col(r, "sqlid");
+      text = text === undefined ? "" : String(text).trim(); id = id === undefined ? "" : String(id).trim();
+      if (!text && !id) return;
+      if (/^(sql id|sql_id)$/i.test(id) || /^total/i.test(id)) return;
+      var ex = sqNum(col(r, "execs")), tot = sqNum(col(r, "total")), per = sqNum(col(r, "per")), mx = sqNum(col(r, "max"));
+      if (tot !== null) tot *= U.total; if (per !== null) per *= U.per || 1; if (mx !== null) mx *= U.max || 1;
+      if (ex === null) ex = (tot !== null && per !== null && per > 0) ? Math.max(1, Math.round(tot / per)) : 1;
+      if (tot === null && per !== null) tot = per * ex;
+      if (per === null && tot !== null) per = ex ? tot / ex : tot;
+      if (tot === null && mx !== null) { tot = mx; per = mx; }
+      var cpu = sqNum(col(r, "cpu")); if (cpu !== null) cpu *= U.cpu || 1;
+      var when = col(r, "when"), whenTxt = when instanceof Date ? laDate(when.getTime()) + " " + laClock(when.getTime()) : typeof when === "number" && when > 20000 && when < 80000 ? (function() { var d = XLSX.SSF.parse_date_code(when); return d ? d.y + "-" + laPad(d.m) + "-" + laPad(d.d) + " " + laPad(d.H) + ":" + laPad(d.M) : String(when); })() : when === undefined ? "" : String(when);
+      rows.push({ src: T.name, row: D.headRow + ri + 2, id: id, text: text, execs: ex, total: tot, per: per, max: mx !== null ? mx : per, rows: sqNum(col(r, "rows")), gets: sqNum(col(r, "gets")), reads: sqNum(col(r, "reads")), cpu: cpu,
+        user: col(r, "user") === undefined ? "" : String(col(r, "user")).trim(), module: col(r, "module") === undefined ? "" : String(col(r, "module")).trim(), when: whenTxt, status: col(r, "status") === undefined ? "" : String(col(r, "status")), op: col(r, "op") === undefined ? "" : String(col(r, "op")) });
+    });
+  });
+  /* AWR: SQL text is in a separate table (SQL Id → full text) */
+  var idText = {};
+  tables.forEach(function(T) { var h = (T.rows[0] || []).map(sqNormHead); var ii = h.indexOf("sql_id"), ti = h.indexOf("sql_text"); if (ii > -1 && ti > -1 && h.length <= 3) T.rows.slice(1).forEach(function(r) { if (r[ii] && r[ti] && String(r[ti]).length > 20) idText[String(r[ii]).trim()] = String(r[ti]); }); });
+  rows.forEach(function(r) { if (r.id && idText[r.id] && idText[r.id].length > r.text.length) r.text = idText[r.id]; });
+  /* group */
+  var gmap = {}, groups = [];
+  rows.forEach(function(r) {
+    var key = r.text ? sqNormSql(r.text) : "id:" + r.id;
+    var g = gmap[key];
+    if (!g) { g = gmap[key] = { key: key, text: r.text, ids: [], users: {}, modules: {}, rowsN: 0, execs: 0, total: 0, hasTotal: false, max: null, rows: null, gets: null, reads: null, cpu: null, first: r.when, last: r.when, srcRows: [] }; groups.push(g); }
+    if (r.text.length > g.text.length) g.text = r.text;
+    if (r.id && g.ids.indexOf(r.id) < 0) g.ids.push(r.id);
+    if (r.user) g.users[r.user] = (g.users[r.user] || 0) + 1;
+    if (r.module) g.modules[r.module] = (g.modules[r.module] || 0) + 1;
+    g.rowsN++; g.execs += r.execs || 0;
+    if (r.total !== null) { g.total += r.total; g.hasTotal = true; }
+    if (r.max !== null && (g.max === null || r.max > g.max)) g.max = r.max;
+    ["rows", "gets", "reads", "cpu"].forEach(function(k) { if (r[k] !== null) g[k] = (g[k] || 0) + r[k]; });
+    if (r.when && (!g.first || r.when < g.first)) g.first = r.when;
+    if (r.when && (!g.last || r.when > g.last)) g.last = r.when;
+    if (g.srcRows.length < 50) g.srcRows.push(r);
+  });
+  var total = 0;
+  groups.forEach(function(g) {
+    g.avg = g.hasTotal && g.execs ? g.total / g.execs : null;
+    g.tables = sqTablesIn(g.text);
+    g.flags = sqFlags(g.text, g, slow);
+    total += g.total;
+  });
+  groups.forEach(function(g) { g.share = total ? g.total / total : 0; });
+  var byTable = {}, byUser = {};
+  groups.forEach(function(g) {
+    g.tables.forEach(function(t) { var b = byTable[t] || (byTable[t] = { k: t, total: 0, execs: 0, q: 0 }); b.total += g.total; b.execs += g.execs; b.q++; });
+    var who = laTopKeys(g.modules, 1)[0] || laTopKeys(g.users, 1)[0];
+    Object.keys(g.users).concat(Object.keys(g.modules)).filter(function(x, i, a) { return a.indexOf(x) === i; }).forEach(function(u) { var b = byUser[u] || (byUser[u] = { k: u, total: 0, execs: 0, q: 0 }); b.total += g.total * ((g.users[u] || g.modules[u] || 0) / g.rowsN); b.execs += g.execs; b.q++; });
+  });
+  var vals = function(o) { return Object.keys(o).map(function(k) { return o[k]; }).sort(function(a, b) { return b.total - a.total; }); };
+  return { groups: groups, rows: rows, used: used, tables: tables, errs: errs, total: total, execs: rows.reduce(function(s, r) { return s + (r.execs || 0); }, 0), byTable: vals(byTable), byUser: vals(byUser), slow: slow };
+}
+function sqCompare(cur, base) {
+  if (!cur || !base) return null;
+  var bm = {}; base.groups.forEach(function(g) { bm[g.key] = g; });
+  var seen = {}, out = { newQ: [], worse: [], better: [], gone: [] };
+  cur.groups.forEach(function(g) {
+    var b = bm[g.key]; seen[g.key] = 1;
+    if (!b) { if ((g.avg || 0) >= cur.slow || g.share >= 0.05) out.newQ.push({ g: g }); return; }
+    if (g.avg !== null && b.avg !== null) {
+      if (g.avg >= b.avg * 1.5 && g.avg - b.avg >= 0.5) out.worse.push({ g: g, b: b });
+      else if (b.avg >= g.avg * 1.5 && b.avg - g.avg >= 0.5) out.better.push({ g: g, b: b });
+    }
+  });
+  base.groups.forEach(function(b) { if (!seen[b.key] && ((b.avg || 0) >= base.slow || b.share >= 0.05)) out.gone.push({ b: b }); });
+  out.worse.sort(function(x, y) { return (y.g.avg - y.b.avg) - (x.g.avg - x.b.avg); });
+  out.newQ.sort(function(x, y) { return y.g.total - x.g.total; });
+  return out;
+}
+function sqInit() {
+  var v = fxEl("sqPanel");
+  if (!v || v.getAttribute("data-ready")) return;
+  v.setAttribute("data-ready", "1");
+  v.innerHTML =
+    '<section class="la-card fs-q" aria-label="Slow query report">' +
+      '<div class="tr-intro"><b>Find the queries that cost the most time.</b> <span class="la-hint">Open or paste a long-running query list or report: v$sql, v$session, v$session_longops, dba_hist_sqlstat, an AWR report (HTML) or your own Excel / CSV. Columns are recognised by name and times converted to seconds.</span></div>' +
+      '<div class="pf-drop" id="sqDrop">' +
+        '<textarea class="tt-ta pf-paste" id="sqPaste" spellcheck="false" wrap="off" placeholder="Paste rows copied from SQL Developer or Excel (with the header row), or drop files on this box" aria-label="Query report text"></textarea>' +
+        '<div class="pf-side"><label class="la-btn tt-btn-main">Open report<input type="file" id="sqFile" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.tsv,.txt,.html,.htm,.lst,.ods,.numbers" multiple hidden></label>' +
+          '<button class="la-btn" id="sqClear">Clear</button>' +
+          '<label class="tt-field">Slow if a run takes <input id="sqSlow" type="number" min="0.1" step="0.5" class="ct-num" value="2"> s or more</label>' +
+          '<span class="la-hint" id="sqSrc"></span></div>' +
+      '</div>' +
+      '<details class="pf-base" id="sqBaseBox"><summary>Compare with an earlier report <span class="la-hint">(before a release, yesterday)</span></summary>' +
+        '<div class="pf-drop pf-drop-sm" id="sqBaseDrop"><textarea class="tt-ta pf-paste" id="sqBasePaste" spellcheck="false" wrap="off" placeholder="Paste or drop the earlier report here" aria-label="Earlier report"></textarea>' +
+        '<div class="pf-side"><label class="la-btn">Open earlier report<input type="file" id="sqBaseFile" accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.tsv,.txt,.html,.htm,.lst,.ods,.numbers" multiple hidden></label><button class="la-btn" id="sqBaseClear">Clear</button><span class="la-hint" id="sqBaseSrc"></span></div></div>' +
+      '</details>' +
+    '</section>' +
+    '<div id="sqOut" class="pf-out" aria-live="polite"></div>';
+  sq.files = []; sq.baseFiles = []; sq.roles = {};
+  fxEl("sqFile").addEventListener("change", function(e) { sqAdd(e.target.files, false); e.target.value = ""; });
+  fxEl("sqBaseFile").addEventListener("change", function(e) { sqAdd(e.target.files, true); e.target.value = ""; });
+  perfDrop(fxEl("sqDrop"), function(f) { sqAdd(f, false); });
+  perfDrop(fxEl("sqBaseDrop"), function(f) { sqAdd(f, true); });
+  fxEl("sqPaste").addEventListener("input", debounce(sqRun, 300));
+  fxEl("sqBasePaste").addEventListener("input", debounce(sqRun, 300));
+  fxEl("sqSlow").addEventListener("input", debounce(function() { var v2 = parseFloat(fxEl("sqSlow").value); sq.slow = v2 > 0 ? v2 : 2; sqRun(); }, 300));
+  fxEl("sqClear").addEventListener("click", function() { sq.files = []; fxEl("sqPaste").value = ""; sq.roles = {}; sqRun(); });
+  fxEl("sqBaseClear").addEventListener("click", function() { sq.baseFiles = []; fxEl("sqBasePaste").value = ""; sqRun(); });
+  fxEl("sqOut").addEventListener("click", sqClick);
+  fxEl("sqOut").addEventListener("change", function(e) {
+    var s = e.target.closest("[data-sqrole]"); if (!s) return;
+    var t = s.getAttribute("data-sqt"); (sq.roles[t] || (sq.roles[t] = {}))[s.getAttribute("data-sqrole")] = s.value; sqRun();
+  });
+  fxEl("sqOut").addEventListener("input", debounce(function(e) { if (e.target.id === "sqFilter") { sq.q = e.target.value.trim().toLowerCase(); sqRenderList(); } }, 200));
+  sqRun();
+}
+function sqAdd(list, base) {
+  perfReadFiles(list).then(function(fs) { (base ? sq.baseFiles : sq.files).push.apply(base ? sq.baseFiles : sq.files, fs); sqRun(); showToast(fs.length + " file" + (fs.length > 1 ? "s" : "") + " added"); });
+}
+function sqRun() {
+  var inp = sq.files.map(function(f) { return { name: f.name, bytes: f.bytes }; }), p = fxEl("sqPaste").value;
+  if (p.trim()) inp.push({ name: "pasted", text: p });
+  var binp = sq.baseFiles.map(function(f) { return { name: f.name, bytes: f.bytes }; }), bp = fxEl("sqBasePaste").value;
+  if (bp.trim()) binp.push({ name: "earlier (pasted)", text: bp });
+  fxEl("sqSrc").textContent = sq.files.map(function(f) { return f.name; }).join(", ");
+  fxEl("sqBaseSrc").textContent = sq.baseFiles.map(function(f) { return f.name; }).join(", ");
+  if (!inp.length) { sq.cur = null; fxEl("sqOut").innerHTML = ""; return; }
+  sq.cur = sqBuild(inp, sq.slow, sq.roles);
+  sq.base = binp.length ? sqBuild(binp, sq.slow, {}) : null;
+  sq.cmp = sqCompare(sq.cur, sq.base);
+  sqRender();
+}
+function sqFindings(C) {
+  var out = [], top = C.groups.slice().sort(function(a, b) { return b.total - a.total; });
+  out.push({ lv: "OTHER", s: "**" + C.groups.length.toLocaleString() + "** different quer" + (C.groups.length === 1 ? "y" : "ies") + " from " + C.rows.length.toLocaleString() + " row" + (C.rows.length === 1 ? "" : "s") + ", **" + C.execs.toLocaleString() + "** runs, **" + sqSec(C.total) + "** in total." });
+  if (top.length && top[0].total) {
+    var t3 = top.slice(0, 3), sh = t3.reduce(function(s, g) { return s + g.share; }, 0);
+    out.push({ lv: top[0].share >= 0.4 ? "ERROR" : "WARN", s: "The top " + t3.length + " quer" + (t3.length > 1 ? "ies take" : "y takes") + " **" + Math.round(sh * 100) + "%** of all the time. Biggest: `" + laTrunc(top[0].text || top[0].ids[0] || "", 110) + "`, " + sqSec(top[0].total) + " in " + top[0].execs.toLocaleString() + " run" + (top[0].execs === 1 ? "" : "s") + (top[0].tables[0] ? ", table **" + top[0].tables[0] + "**" : "") + "." });
+  }
+  var slowQ = C.groups.filter(function(g) { return g.avg !== null && g.avg >= C.slow; });
+  if (slowQ.length) { var w = slowQ.slice().sort(function(a, b) { return b.avg - a.avg; })[0]; out.push({ lv: "ERROR", s: "**" + slowQ.length + "** quer" + (slowQ.length > 1 ? "ies take" : "y takes") + " " + C.slow + " s or more per run. Slowest: `" + laTrunc(w.text || w.ids[0], 100) + "` (" + sqSec(w.avg) + " each" + (w.max !== null && w.max > w.avg * 1.2 ? ", worst " + sqSec(w.max) : "") + ")." }); }
+  var loop = C.groups.filter(function(g) { return g.flags.some(function(f) { return f.k === "loop"; }); });
+  if (loop.length) out.push({ lv: "WARN", s: "**" + loop.length + "** quer" + (loop.length > 1 ? "ies run" : "y runs") + " over 1,000 times. Fast each time but costly together: `" + laTrunc(loop[0].text, 90) + "` (" + loop[0].execs.toLocaleString() + "×)." });
+  var scan = C.groups.filter(function(g) { return g.flags.some(function(f) { return f.k === "scan" || f.k === "reads"; }); });
+  if (scan.length) out.push({ lv: "WARN", s: "**" + scan.length + "** quer" + (scan.length > 1 ? "ies look" : "y looks") + " like full table scans (no WHERE, LIKE '%…', function on a column, many reads per row). These are the first to check with the DBA." });
+  if (C.byTable.length) out.push({ lv: "OTHER", s: "Busiest table: **" + C.byTable[0].k + "**, " + sqSec(C.byTable[0].total) + " across " + C.byTable[0].q + " quer" + (C.byTable[0].q > 1 ? "ies" : "y") + "." });
+  var K = sq.cmp;
+  if (K) out.push({ lv: K.worse.length || K.newQ.length ? "ERROR" : "OTHER", s: "Compared with the earlier report: **" + K.newQ.length + "** new slow, **" + K.worse.length + "** slower, **" + K.better.length + "** faster, **" + K.gone.length + "** no longer slow." });
+  return out;
+}
+function sqSorted() {
+  var k = sq.sort, G = sq.cur.groups.slice();
+  G.sort(function(a, b) { var x = k === "avg" ? (b.avg || 0) - (a.avg || 0) : k === "execs" ? b.execs - a.execs : k === "max" ? (b.max || 0) - (a.max || 0) : b.total - a.total; return x || b.total - a.total; });
+  return G;
+}
+function sqRender() {
+  var C = sq.cur, h = "";
+  if (C.errs.length) h += '<p class="fs-warn">' + C.errs.map(escapeHtml).join("<br>") + '</p>';
+  if (!C.used.length) {
+    fxEl("sqOut").innerHTML = h + '<p class="fx-empty">No query columns found. The report needs a column with the SQL text or SQL_ID, and one with the time (elapsed, duration, ELAPSED_TIME…). ' + (C.tables.length ? 'Found ' + C.tables.length + ' table' + (C.tables.length > 1 ? 's' : '') + ' with headers like: <code>' + escapeHtml(C.tables[0].rows[0].slice(0, 8).join(", ")) + '</code>' : '') + '</p>';
+    return;
+  }
+  var F = sqFindings(C);
+  h += '<section class="la-card"><div class="la-h-row"><h3 class="la-h">Slow queries <small>' + C.used.map(function(u) { return escapeHtml(u.name) + ' (' + u.n + ' rows)'; }).join(", ") + '</small></h3>' +
+    '<div class="la-actions"><button class="la-btn la-btn-sm" data-sq="copy">' + LA_ICON.copy + 'Copy summary</button><button class="la-btn la-btn-sm tt-btn-main" data-sq="excel">' + LA_ICON.down + 'Excel report</button></div></div>' +
+    '<div class="pf-kpis"><div><span class="lbl">Queries</span><b>' + C.groups.length.toLocaleString() + '</b></div><div><span class="lbl">Runs</span><b>' + C.execs.toLocaleString() + '</b></div><div><span class="lbl">Total time</span><b>' + sqSec(C.total) + '</b></div><div><span class="lbl">Slow (≥ ' + C.slow + ' s a run)</span><b class="' + (C.groups.some(function(g) { return g.avg >= C.slow; }) ? 'la-bad' : '') + '">' + C.groups.filter(function(g) { return g.avg !== null && g.avg >= C.slow; }).length + '</b></div></div>' +
+    '<ul class="la-insights">' + F.map(function(x) { return '<li class="lv-' + x.lv + '"><i class="la-dot" aria-hidden="true"></i><span>' + laMd(x.s) + '</span></li>'; }).join("") + '</ul>' +
+    '<details class="pf-cols"><summary>How the columns were read</summary>' + C.used.map(function(u) {
+      return '<div class="pf-colmap"><b>' + escapeHtml(u.name) + '</b> <span class="la-hint">header on row ' + (u.D.headRow + 1) + '</span><div class="pf-colgrid">' + SQ_ROLES.map(function(r) {
+        var ci = u.D.map[r[0]], unit = u.D.units[r[0]];
+        return '<label class="tt-field">' + r[1] + ' <select data-sqrole="' + r[0] + '" data-sqt="' + laAttr(u.name) + '"><option value="">–</option>' + u.D.heads.map(function(hd, i) { return '<option value="' + i + '"' + (ci === i ? ' selected' : '') + '>' + escapeHtml(String(hd || "(column " + (i + 1) + ")")) + '</option>'; }).join("") + '</select>' +
+          (ci !== undefined && unit && unit !== 1 && /total|per|max|cpu/.test(r[0]) ? '<span class="la-hint">' + (unit === 1e-6 ? 'microseconds → s' : unit === 1e-3 ? 'ms → s' : unit === 60 ? 'minutes → s' : 'hours → s') + '</span>' : '') + '</label>';
+      }).join("") + '</div></div>';
+    }).join("") + '</details></section>';
+  /* compare */
+  var K = sq.cmp;
+  if (K && (K.newQ.length || K.worse.length || K.better.length || K.gone.length)) {
+    var row = function(lbl, cls, list, fn) { return list.length ? '<tr><td colspan="4" class="pf-cmp-h ' + cls + '">' + lbl + ' (' + list.length + ')</td></tr>' + list.slice(0, 15).map(fn).join("") : ''; };
+    h += '<section class="la-card"><h3 class="la-h">Compared with the earlier report</h3><div class="la-tblwrap"><table class="la-tbl"><thead><tr><th scope="col">Query</th><th scope="col" class="r">Before (avg)</th><th scope="col" class="r">Now (avg)</th><th scope="col" class="r">Now total</th></tr></thead><tbody>' +
+      row("Slower now", "bad", K.worse, function(x) { return '<tr><td><code class="la-sql">' + laEsc(laTrunc(x.g.text || x.g.ids[0], 160)) + '</code></td><td class="r">' + sqSec(x.b.avg) + '</td><td class="r"><b class="la-bad">' + sqSec(x.g.avg) + '</b></td><td class="r">' + sqSec(x.g.total) + '</td></tr>'; }) +
+      row("New slow queries", "bad", K.newQ, function(x) { return '<tr><td><code class="la-sql">' + laEsc(laTrunc(x.g.text || x.g.ids[0], 160)) + '</code></td><td class="r">–</td><td class="r"><b>' + sqSec(x.g.avg) + '</b></td><td class="r">' + sqSec(x.g.total) + '</td></tr>'; }) +
+      row("Faster now", "ok", K.better, function(x) { return '<tr><td><code class="la-sql">' + laEsc(laTrunc(x.g.text || x.g.ids[0], 160)) + '</code></td><td class="r">' + sqSec(x.b.avg) + '</td><td class="r"><b class="la-ok">' + sqSec(x.g.avg) + '</b></td><td class="r">' + sqSec(x.g.total) + '</td></tr>'; }) +
+      row("No longer in the report", "ok", K.gone, function(x) { return '<tr><td><code class="la-sql">' + laEsc(laTrunc(x.b.text || x.b.ids[0], 160)) + '</code></td><td class="r">' + sqSec(x.b.avg) + '</td><td class="r">–</td><td class="r">–</td></tr>'; }) +
+      '</tbody></table></div></section>';
+  }
+  h += '<section class="la-card"><div class="la-h-row"><h3 class="la-h">Queries <small>the same query with different values counted together</small></h3>' +
+    '<div class="la-actions"><div class="tt-modes pf-sort" role="group" aria-label="Sort by">' + [["total", "Total time"], ["avg", "Per run"], ["max", "Worst run"], ["execs", "Runs"]].map(function(s) { return '<button class="tt-mode' + (sq.sort === s[0] ? ' active' : '') + '" data-sq="sort" data-k="' + s[0] + '">' + s[1] + '</button>'; }).join("") + '</div>' +
+    '<input type="search" id="sqFilter" class="ct-txt" placeholder="Filter: table, text, SQL_ID" value="' + laAttr(sq.q) + '" aria-label="Filter queries"></div></div><div id="sqList"></div></section>';
+  var two = function(title, list, lbl) { return list.length ? '<section class="la-card"><h3 class="la-h">' + title + '</h3><div class="la-tblwrap"><table class="la-tbl"><thead><tr><th scope="col">' + lbl + '</th><th scope="col" class="r">Total time</th><th scope="col" class="r">Share</th><th scope="col" class="r">Runs</th><th scope="col" class="r">Queries</th></tr></thead><tbody>' +
+    list.slice(0, 15).map(function(b) { return '<tr><td class="la-tk">' + laEsc(b.k) + '</td><td class="r">' + sqSec(b.total) + '</td><td class="r">' + (C.total ? Math.round(b.total / C.total * 100) + '%' : '') + '</td><td class="r">' + b.execs.toLocaleString() + '</td><td class="r">' + b.q + '</td></tr>'; }).join("") + '</tbody></table></div></section>' : ''; };
+  h += '<div class="la-grid2">' + two("By table", C.byTable, "Table") + two("By user / module", C.byUser, "User / module") + '</div>';
+  fxEl("sqOut").innerHTML = h;
+  sqRenderList();
+}
+function sqRenderList() {
+  var box = fxEl("sqList"); if (!box || !sq.cur) return;
+  var C = sq.cur, G = sqSorted().filter(function(g) { return !sq.q || (g.text + " " + g.ids.join(" ") + " " + g.tables.join(" ")).toLowerCase().indexOf(sq.q) > -1; });
+  var maxT = G.reduce(function(m, g) { return Math.max(m, sq.sort === "avg" ? g.avg || 0 : sq.sort === "max" ? g.max || 0 : sq.sort === "execs" ? g.execs : g.total); }, 0) || 1;
+  box.innerHTML = G.length ? G.slice(0, 200).map(function(g, i) {
+    var gi = C.groups.indexOf(g), v = sq.sort === "avg" ? g.avg || 0 : sq.sort === "max" ? g.max || 0 : sq.sort === "execs" ? g.execs : g.total;
+    var bad = g.avg !== null && g.avg >= C.slow, wf = sqWfFor(g);
+    return '<details class="pf-q' + (bad ? ' bad' : '') + '"' + (sq.open[g.key] ? ' open' : '') + ' data-key="' + laAttr(g.key) + '"><summary>' +
+      '<span class="pf-rank">' + (i + 1) + '</span>' +
+      '<span class="pf-qmain"><code class="la-sql">' + laEsc(laTrunc(g.text || "(SQL text not in the report)", 200)) + '</code>' +
+        '<span class="pf-qmeta">' + (g.ids.length ? '<span class="mono">' + laEsc(g.ids.slice(0, 2).join(", ")) + (g.ids.length > 2 ? " +" + (g.ids.length - 2) : "") + '</span>' : '') + g.tables.slice(0, 3).map(function(t) { return '<span class="pf-tbl">' + laEsc(t) + '</span>'; }).join("") + g.flags.map(function(f) { return '<span class="tag ' + (f.k === "slow" ? "t-err" : "t-warn") + '">' + laEsc(f.t) + '</span>'; }).join("") + '</span></span>' +
+      '<span class="pf-qnum"><span class="pf-meter"><i style="width:' + Math.max(2, v / maxT * 100).toFixed(1) + '%"></i></span>' +
+        '<span><b>' + sqSec(g.total) + '</b> total' + (C.total ? ' · ' + Math.round(g.share * 100) + '%' : '') + '</span><span>' + g.execs.toLocaleString() + ' run' + (g.execs === 1 ? '' : 's') + ' · ' + sqSec(g.avg) + ' each' + (g.max !== null && g.avg !== null && g.max > g.avg * 1.2 ? ' · worst ' + sqSec(g.max) : '') + '</span></span></summary>' +
+      '<div class="pf-qbody"><pre class="pf-sqlfull">' + (g.text ? g.text.split("\n").map(function(l) { return laMask(ttSqlHl(l)); }).join("\n") : '') + '</pre>' +
+        '<div class="la-kv">' + [["Rows", g.rows], ["Buffer gets", g.gets], ["Disk reads", g.reads]].filter(function(x) { return x[1] !== null; }).map(function(x) { return '<span>' + x[0] + ' <b>' + Math.round(x[1]).toLocaleString() + '</b></span>'; }).join("") +
+          (g.cpu !== null ? '<span>CPU <b>' + sqSec(g.cpu) + '</b></span>' : '') + (Object.keys(g.users).length ? '<span>Users <b>' + laEsc(laTopKeys(g.users, 3).join(", ")) + '</b></span>' : '') + (Object.keys(g.modules).length ? '<span>Modules <b>' + laEsc(laTopKeys(g.modules, 3).join(", ")) + '</b></span>' : '') +
+          (g.first ? '<span>Seen <b>' + laEsc(g.first) + (g.last && g.last !== g.first ? ' → ' + laEsc(g.last) : '') + '</b></span>' : '') + '<span>Rows in report <b>' + g.rowsN + '</b></span></div>' +
+        (wf.length ? '<p class="la-hint">Same table in Queries by workflow: ' + wf.map(function(w) { return laEsc(w); }).join("; ") + '</p>' : '') +
+        '<div class="pf-gact"><button class="la-btn la-btn-sm" data-sq="copy-sql" data-g="' + gi + '">' + LA_ICON.copy + 'Copy SQL</button>' + (g.ids[0] ? '<button class="la-btn la-btn-sm" data-sq="copy-plan" data-g="' + gi + '" title="SQL to show the execution plan of this SQL_ID">Copy plan query</button>' : '') + '</div></div></details>';
+  }).join("") + (G.length > 200 ? '<p class="la-hint">Showing 200 of ' + G.length + '. The Excel report has all of them.</p>' : '') : '<p class="fx-empty">Nothing matches the filter.</p>';
+}
+function sqWfFor(g) {
+  if (typeof WF_DATA === "undefined" || !g.tables.length) return [];
+  var names = g.tables.map(function(t) { return t.split(".").pop(); }), out = [];
+  WF_DATA.forEach(function(r) { if (out.length >= 3) return; var ts = wfTables(r.sql).map(function(t) { return t.replace(/\{schema\}\./i, "").split(".").pop().toLowerCase(); }); if (ts.some(function(t) { return names.indexOf(t) > -1; })) out.push([r.tab, r.section, r.name].filter(Boolean).filter(function(x, i, a) { return a.indexOf(x) === i; }).join(" › ")); });
+  return out;
+}
+function sqClick(e) {
+  var d = e.target.closest("details.pf-q");
+  var b = e.target.closest("[data-sq]");
+  if (!b) { if (d && e.target.closest("summary")) setTimeout(function() { sq.open[d.getAttribute("data-key")] = d.open; }, 0); return; }
+  var a = b.getAttribute("data-sq"), C = sq.cur;
+  if (a === "sort") { sq.sort = b.getAttribute("data-k"); b.parentNode.querySelectorAll(".tt-mode").forEach(function(x) { x.classList.toggle("active", x === b); }); sqRenderList(); }
+  else if (a === "copy-sql") { var g = C.groups[+b.getAttribute("data-g")]; writeClipboard(laMask(g.text), function() { showToast("SQL copied"); }); }
+  else if (a === "copy-plan") { var g2 = C.groups[+b.getAttribute("data-g")]; writeClipboard("select * from table(dbms_xplan.display_cursor('" + g2.ids[0] + "', null, 'ALLSTATS LAST'));\n-- from history: select * from table(dbms_xplan.display_awr('" + g2.ids[0] + "'));", function() { showToast("Plan query copied for " + g2.ids[0]); }); }
+  else if (a === "copy") {
+    var top = sqSorted().slice(0, 10);
+    writeClipboard("Slow query summary\n" + sqFindings(C).map(function(x) { return "- " + laPlain(x.s); }).join("\n") + "\n\nTop by " + { total: "total time", avg: "time per run", max: "worst run", execs: "runs" }[sq.sort] + ":\n" +
+      top.map(function(g, i) { return (i + 1) + ". " + sqSec(g.total) + " total, " + g.execs + " runs, " + sqSec(g.avg) + " each" + (g.ids[0] ? " [" + g.ids[0] + "]" : "") + "\n   " + laMask(laTrunc((g.text || "").replace(/\s+/g, " "), 300)); }).join("\n"), function() { showToast("Summary copied"); });
+  }
+  else if (a === "excel") sqExcel();
+}
+function sqExcel() {
+  var C = sq.cur, K = sq.cmp, H = function(arr) { return arr.map(function(x) { return { v: x, s: "head" }; }); }, r2 = function(v) { return v === null || v === undefined ? "" : Math.round(v * 100) / 100; };
+  var sum = [[{ v: "Slow query report", s: "title" }], ["Made with Operate Help Book · " + laDate(Date.now()) + " " + laClock(Date.now())], [{ v: "Source: " + C.used.map(function(u) { return u.name; }).join(", "), s: "bold" }], ["Slow means " + C.slow + " s or more per run"],
+    [C.groups.length.toLocaleString() + " different queries · " + C.execs.toLocaleString() + " runs · " + sqSec(C.total) + " in total (" + r2(C.total) + " s)"], [], H(["Finding"])];
+  sqFindings(C).forEach(function(x) { sum.push([{ v: laPlain(x.s), s: x.lv === "ERROR" ? "red" : x.lv === "WARN" ? "amber" : "wrap" }]); });
+  sum.push([]); sum.push(H(["Top 10 by total time", "Total (s)", "Share %", "Runs", "Per run (s)"]));
+  C.groups.slice().sort(function(a, b) { return b.total - a.total; }).slice(0, 10).forEach(function(g) { sum.push([{ v: laMask(laTrunc((g.text || g.ids[0] || "").replace(/\s+/g, " "), 400)), s: "mono" }, { v: r2(g.total), s: "num" }, { v: Math.round(g.share * 1000) / 10, s: "num" }, { v: g.execs, s: "int" }, { v: r2(g.avg), s: g.avg >= C.slow ? "numRed" : "num" }]); });
+  var top = [H(["#", "SQL text", "SQL_ID", "Tables", "Total time (s)", "Share %", "Runs", "Per run (s)", "Worst run (s)", "Rows", "Buffer gets", "Gets per row", "Disk reads", "CPU (s)", "Users", "Modules", "First seen", "Last seen", "Flags", "Rows in report"])];
+  C.groups.slice().sort(function(a, b) { return b.total - a.total; }).forEach(function(g, i) {
+    var slow = g.avg !== null && g.avg >= C.slow, warn = g.flags.length > 0;
+    top.push([i + 1, { v: laMask(g.text), s: "mono" }, g.ids.join(", "), g.tables.join(", "), { v: r2(g.total), s: g.share >= 0.2 ? "numRed" : "num" }, { v: Math.round(g.share * 1000) / 10, s: "num" }, { v: g.execs, s: g.execs >= 1000 ? "intAmber" : "int" },
+      { v: r2(g.avg), s: slow ? "numRed" : "num" }, { v: r2(g.max), s: g.max !== null && g.max >= C.slow ? "numAmber" : "num" }, g.rows !== null ? { v: Math.round(g.rows), s: "int" } : "", g.gets !== null ? { v: Math.round(g.gets), s: "int" } : "",
+      g.gets !== null && g.rows !== null ? { v: Math.round(g.gets / Math.max(1, g.rows)), s: g.gets / Math.max(1, g.rows) > 10000 ? "intAmber" : "int" } : "", g.reads !== null ? { v: Math.round(g.reads), s: "int" } : "", g.cpu !== null ? { v: r2(g.cpu), s: "num" } : "",
+      laTopKeys(g.users, 5).join(", "), laTopKeys(g.modules, 5).join(", "), g.first || "", g.last || "", { v: g.flags.map(function(f) { return f.t; }).join("; "), s: slow ? "red" : warn ? "amber" : "" }, g.rowsN]);
+  });
+  var all = [H(["Source", "Row", "SQL_ID", "SQL text", "Runs", "Elapsed total (s)", "Per run (s)", "Worst (s)", "Rows", "Buffer gets", "Disk reads", "CPU (s)", "User", "Module", "Time", "Status", "Operation"])];
+  C.rows.forEach(function(r) { all.push([r.src, r.row, r.id, { v: laMask(r.text), s: "mono" }, { v: r.execs, s: "int" }, { v: r2(r.total), s: "num" }, { v: r2(r.per), s: r.per !== null && r.per >= C.slow ? "numRed" : "num" }, { v: r2(r.max), s: "num" }, r.rows !== null ? r.rows : "", r.gets !== null ? r.gets : "", r.reads !== null ? r.reads : "", r.cpu !== null ? { v: r2(r.cpu), s: "num" } : "", r.user, r.module, r.when, r.status, r.op]); });
+  var tb = [H(["Table", "Total time (s)", "Share %", "Runs", "Queries"])];
+  C.byTable.forEach(function(b) { tb.push([b.k, { v: r2(b.total), s: "num" }, { v: C.total ? Math.round(b.total / C.total * 1000) / 10 : 0, s: "num" }, { v: b.execs, s: "int" }, b.q]); });
+  var sheets = [{ name: "Summary", rows: sum, cols: [90, 14, 10, 10, 12] }, { name: "Top queries", rows: top, cols: [5, 80, 16, 30, 13, 9, 10, 11, 12, 11, 13, 11, 11, 9, 20, 20, 18, 18, 40, 9], freeze: 1, filter: true },
+    { name: "All rows", rows: all, cols: [22, 6, 16, 70, 9, 13, 11, 10, 10, 12, 11, 9, 16, 18, 18, 12, 18], freeze: 1, filter: true }, { name: "By table", rows: tb, cols: [36, 14, 10, 10, 10], freeze: 1, filter: true }];
+  if (C.byUser.length) { var bu = [H(["User / module", "Total time (s)", "Share %", "Runs", "Queries"])]; C.byUser.forEach(function(b) { bu.push([b.k, { v: r2(b.total), s: "num" }, { v: C.total ? Math.round(b.total / C.total * 1000) / 10 : 0, s: "num" }, { v: b.execs, s: "int" }, b.q]); }); sheets.push({ name: "By user", rows: bu, cols: [36, 14, 10, 10, 10], freeze: 1, filter: true }); }
+  if (K) {
+    var cm = [H(["Change", "SQL text", "SQL_ID", "Before per run (s)", "Now per run (s)", "Now total (s)", "Now runs"])];
+    K.worse.forEach(function(x) { cm.push([{ v: "Slower", s: "red" }, { v: laMask(x.g.text), s: "mono" }, x.g.ids.join(", "), { v: r2(x.b.avg), s: "num" }, { v: r2(x.g.avg), s: "numRed" }, { v: r2(x.g.total), s: "num" }, x.g.execs]); });
+    K.newQ.forEach(function(x) { cm.push([{ v: "New", s: "red" }, { v: laMask(x.g.text), s: "mono" }, x.g.ids.join(", "), "", { v: r2(x.g.avg), s: "numRed" }, { v: r2(x.g.total), s: "num" }, x.g.execs]); });
+    K.better.forEach(function(x) { cm.push([{ v: "Faster", s: "green" }, { v: laMask(x.g.text), s: "mono" }, x.g.ids.join(", "), { v: r2(x.b.avg), s: "num" }, { v: r2(x.g.avg), s: "num" }, { v: r2(x.g.total), s: "num" }, x.g.execs]); });
+    K.gone.forEach(function(x) { cm.push([{ v: "Gone", s: "green" }, { v: laMask(x.b.text), s: "mono" }, x.b.ids.join(", "), { v: r2(x.b.avg), s: "num" }, "", "", ""]); });
+    sheets.push({ name: "Compare", rows: cm, cols: [10, 80, 16, 14, 14, 13, 10], freeze: 1, filter: true });
+  }
+  xwBook(sheets).then(function(blob) { var name = "slow-query-report-" + xwStamp() + ".xlsx"; dsDownloadBlob(blob, name); showToast("Saved " + name + (logState.mask ? " (masked)" : "")); });
 }
 
 macKeysPage();
