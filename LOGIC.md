@@ -12,10 +12,51 @@ The Operate Help Book is **one HTML page that works with no server, no internet 
 
 **Rules the code follows everywhere**
 - **Offline only.** There are no `fetch`, XHR or network calls. The spreadsheet library (SheetJS) is inside the page.
+- **Locked by the browser.** A Content-Security-Policy at the top of the page makes the browser refuse every connection to a server, every outside script, style, font or image, frames, form posts and background workers. Even if code ever tried, the browser itself would block it (section 1.1).
 - **Your files are never changed.** Logs, dumps and Excel files are read into memory and analysed; results are new downloads.
 - **Masking** hides customer data (cards, accounts, PAN, Aadhaar, mobile, email, passwords) on screen, in copies and in reports when switched on (`laMask`). Reports are masked by default.
 - **Text from files is never run as code.** Everything shown on screen goes through `escapeHtml` / `laEsc` first.
 - **The browser only remembers small preferences** (theme, last Excel loaded, report details). Row IDs, log lines and config values are never stored.
+
+### 1.1 The security lock (fully local)
+
+These three lines are at the top of `<head>`, so they are in force before any code runs:
+
+```
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:;
+      style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none';
+      object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none';
+      form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+```
+
+| Way out of the PC | What the browser does |
+|---|---|
+| fetch, XMLHttpRequest, WebSocket, sendBeacon, EventSource (`connect-src 'none'`) | refused |
+| Scripts from anywhere else (`script-src`): only the page itself and the `.js` files next to it | refused |
+| Styles, fonts, images, audio / video from outside (`style-src`, `font-src`, `img-src`, `media-src`) | refused; only what is inside the page |
+| Embedded pages, plug-ins, background workers (`frame-src`, `object-src`, `worker-src`) | refused |
+| Form posts (`form-action 'none'`), changing the base address (`base-uri 'none'`) | refused |
+| DNS look-ahead for link addresses; sending the page address to another site | switched off |
+
+**What is still allowed, and why it is safe:**
+- Reading the files you choose, on this PC.
+- Downloads you click (Excel, HTML, .sql, .log). These are made in the browser as `blob:` files and saved on this PC.
+- Copying to the clipboard.
+- Storing small preferences in this browser (section 12).
+
+**The only way anything opens outside the page** is a link you click yourself in **DB Queries → Project URLs**: your own UAT / PROD / DR addresses, opened in a new tab without sending this page's address (`rel="noopener noreferrer"`). If those rows are left empty, nothing can be opened at all.
+
+**Save as HTML keeps the lock:** the saved copy is made from the page itself, so it carries the same three lines.
+
+**How it is proven:** the security test opens the page and records every request it makes while every feature is used:
+- replies, all four DB tabs and Excel load / download;
+- the Log Analyser with a zip of logs, dumps and query reports, the incident report and the reader;
+- Formatter, Compare, config compare and the Sanitizer;
+- Save as HTML.
+
+The result must be **0 requests** to any server. The test then deliberately tries fetch, XHR, WebSocket, beacon, an outside image, script, stylesheet, an iframe and a form post. All are refused by the browser's policy, and none reaches the network.
 
 ---
 

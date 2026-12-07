@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Security: this page runs only on this PC. The browser is told to refuse every network connection,
+       every outside script, style, font, image, frame, form post and background worker. Even if any code tried
+       to reach a server, the browser would block it. Downloads you ask for (Excel, HTML) are made on this PC. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="x-dns-prefetch-control" content="off" />
   <title>Operate Help Book</title>
   <style>
     /* ── Reset ───────────────────────────────────────────────────────── */
@@ -2841,7 +2847,7 @@
       <span id="heroBadgeText">TICKET REPLIES</span>
     </div>
     <h1 class="hero__title" id="heroTitle">What can we<br>help you with?</h1>
-    <p class="hero__sub" id="heroSub">Everything you need to know. Can't find an answer? Chat with our team.</p>
+    <p class="hero__sub" id="heroSub">Approved replies for every ticket, ready to copy. Press Ctrl+K to search everything.</p>
 
     <!-- Section nav pill toggle -->
     <nav class="section-nav" role="tablist" aria-label="Switch section" style="margin-bottom:1.75rem">
@@ -2940,21 +2946,8 @@
 
       <div class="cta-section">
         <div class="cta-section__inner">
-          <div class="cta-section__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-          </div>
-          <h2 class="cta-section__title">Still have questions?</h2>
-          <p class="cta-section__sub">Can't find what you're looking for? Our friendly team is here to help.</p>
-          <button class="cta-btn" onclick="showToast('Opening support chat…')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-            Chat with us
-          </button>
+          <h2 class="cta-section__title">Can't find the reply?</h2>
+          <p class="cta-section__sub">Press Ctrl+K to search everything, or add it to the <b>Ticket Replies</b> sheet of the Excel and use <b>Load File</b>. This page works only on this PC: nothing is sent anywhere.</p>
         </div>
       </div>
 
@@ -3598,7 +3591,7 @@ var SECTION_CONFIGS = {
   tickets: {
     badge: "TICKET REPLIES",
     title: "What can we<br>help you with?",
-    sub: "Everything you need to know. Can't find an answer? Chat with our team.",
+    sub: "Approved replies for every ticket, ready to copy. Press Ctrl+K to search everything.",
     placeholder: "Search questions…"
   },
   db: {
