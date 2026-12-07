@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- Security: blocks every network request and any script/style other than the
+       inline blocks below. If you edit the <style> or <script> contents, regenerate
+       their sha256 hashes here or the browser will refuse to run them. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sM7+YHgw7LgsGOUGM7RghtivYjNGph7mW3pF5rD3Jpg='; style-src 'sha256-OhU02twkljaSlkx4WV8Uo17SDBW5CTUGOz4fCh3n/30='; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAQ – Help Center</title>
   <style>
@@ -857,7 +862,7 @@
         </div>
         <h2 class="cta-section__title">Still have questions?</h2>
         <p class="cta-section__sub">Can't find what you're looking for? Our friendly team is here to help.</p>
-        <button class="cta-btn" onclick="showToast('Opening support chat…')">
+        <button class="cta-btn" id="ctaBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
@@ -1290,6 +1295,11 @@ document.addEventListener("keydown", function(e) {
     e.preventDefault();
     triggers[idx].focus();
   }
+});
+
+/* ─── CTA ─────────────────────────────────────────────────────────────── */
+document.getElementById("ctaBtn").addEventListener("click", function() {
+  showToast("Opening support chat…");
 });
 
 /* ─── Back to top ────────────────────────────────────────────────────── */
