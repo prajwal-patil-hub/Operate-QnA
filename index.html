@@ -5,8 +5,11 @@
   <!-- Security: blocks every network request and any script/style other than the
        inline blocks below. If you edit the <style> or <script> contents, regenerate
        their sha256 hashes here or the browser will refuse to run them. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sM7+YHgw7LgsGOUGM7RghtivYjNGph7mW3pF5rD3Jpg='; style-src 'sha256-OhU02twkljaSlkx4WV8Uo17SDBW5CTUGOz4fCh3n/30='; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sM7+YHgw7LgsGOUGM7RghtivYjNGph7mW3pF5rD3Jpg='; style-src 'sha256-OhU02twkljaSlkx4WV8Uo17SDBW5CTUGOz4fCh3n/30='; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'" />
   <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="x-dns-prefetch-control" content="off" />
+  <!-- Empty inline favicon: stops the browser auto-requesting /favicon.ico -->
+  <link rel="icon" href="data:," />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAQ – Help Center</title>
   <style>
@@ -813,6 +816,8 @@
         aria-controls="faqList"
         aria-describedby="resultsMeta"
         autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
         spellcheck="false"
       />
       <button
